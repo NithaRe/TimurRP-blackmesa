@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Marmio64, Half-Life: Episode 13. Frames extracted from https://github.com/Marmio64/halflife-episode13/blob/30c1de9a2fcc83c1d7fc470a200605bc1384ed31/hl13/icons/obj/flora96x96.dmi",
+  "size": {
+    "x": 96,
+    "y": 96
+  },
+  "states": [
+    {
+      "name": "tree_concrete"
+    },
+    {
+      "name": "tree_concrete_2"
+    }
+  ]
+}

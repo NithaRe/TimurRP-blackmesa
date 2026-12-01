@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Marmio64, Half-Life: Episode 13. Frames extracted from https://github.com/Marmio64/halflife-episode13/blob/54b1c6952ab0891319ebcd219c3738a8a9c8dec4/hl13/icons/obj/xenflora.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "leafy"
+    },
+    {
+      "name": "branch"
+    },
+    {
+      "name": "cougher"
+    }
+  ]
+}

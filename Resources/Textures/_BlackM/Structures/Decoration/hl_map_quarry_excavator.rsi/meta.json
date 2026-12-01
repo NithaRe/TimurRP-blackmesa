@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from cmss13 at https://github.com/cmss13-devs/cmss13/blob/97778e1a0582a9f967d5a150f01daad31cb377d4/icons/obj/structures/props/digger.dmi, edited by SharkSnake98 on GitHub. Directional frames centered for Black Mesa. https://github.com/RMC-14/RMC-14/blob/959251459f5ae5bf2df0aef2b3cd21da3ebae578/Resources/Textures/_RMC14/Structures/Vehicles/digger.rsi/digger_orange.png",
+  "size": {
+    "x": 226,
+    "y": 226
+  },
+  "states": [
+    {
+      "name": "digger_orange",
+      "directions": 4
+    }
+  ]
+}

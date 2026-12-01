@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "CM-SS13 development team. Frames extracted from https://github.com/cmss13-devs/cmss13/blob/2280578a460fb29dddae6446afd62e9a632cf3d1/icons/obj/structures/props/furniture/misc.dmi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "tallcabinet"
+    },
+    {
+      "name": "filingcabinet"
+    },
+    {
+      "name": "filingcabinet-open"
+    }
+  ]
+}

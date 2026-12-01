@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Shiptest contributors, urban props contribution by rye-rice. Frames extracted from https://github.com/shiptest-ss13/Shiptest/blob/010b5830f737308737d11005cd26b29a39b5edf3/icons/obj/city/city_props_32x64.dmi",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "streetlight-on",
+      "directions": 4
+    },
+    {
+      "name": "streetlight-broken",
+      "directions": 4
+    }
+  ]
+}
