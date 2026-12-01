@@ -586,8 +586,11 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         SetTTSVoice(uid, profile.Voice, humanoid); // CorvaxGoob-TTS
         // BlackM Barks-Start
         var speechBarks = EnsureComp<SpeechBarksComponent>(uid);
-        speechBarks.Data = profile.Bark.Clone();
-        Dirty(uid, speechBarks);
+        if (speechBarks.UseProfile)
+        {
+            speechBarks.Data = profile.Bark.Clone();
+            Dirty(uid, speechBarks);
+        }
         // BlackM Barks-End
         // BlackM speech color start
         var speechColor = EnsureComp<SpeechBubbleColorComponent>(uid);

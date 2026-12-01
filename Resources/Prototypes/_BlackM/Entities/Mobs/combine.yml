@@ -1,0 +1,87 @@
+- type: entity
+  parent: MobHuman
+  id: MobCombineSoldierBlackM
+  name: солдат Надзора
+  suffix: BlackMesa, Антагонист
+  description: >-
+    Трансчеловеческий солдат армии Альянса. Чёрно-синяя броня, вросшая в тело, голубой визор,
+    рация, которая щёлкает перед каждым словом. Он не должен существовать ещё двадцать лет.
+  components:
+  - type: CombineSoldier
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      120: Critical
+      240: Dead
+  - type: DamageProtectionBuff
+    modifiers:
+      CombineArmorBlackM:
+        id: CombineArmorBlackM
+        coefficients:
+          Blunt: 0.85
+          Slash: 0.80
+          Piercing: 0.80
+          Heat: 0.90
+  - type: StaminaRicochetArmor
+    innate: true
+    protectedParts: Chest, Groin
+    maxRicochetChance: 0.15
+    minRicochetChance: 0.02
+  - type: Loadout
+    prototypes: [ CombineSoldierGearBlackM ]
+  - type: ActionGrant
+    actions: [ ActionCombineDoorOverride ]
+  - type: HumanoidAppearance
+    species: CombineSoldierBlackM
+    hideLayersOnEquip:
+    - Hair
+    - Snout
+  - type: NpcFactionMember
+    factions:
+    - BlackMCombine
+  - type: Speech
+    speechSounds: CombineRadioBlackM
+  - type: SpeechBarks
+    useProfile: false
+    data:
+      proto: CombineOverwatchBark
+      pitch: 1.0
+      variation: 0.1
+      speed: 1.0
+  - type: PhraseWheel
+    allowedCategories:
+    - Combine
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: CombineFootstepsBlackM
+      params:
+        variation: 0.08
+        volume: -7
+  - type: DeathSound
+    sound:
+      collection: CombineDeathBlackM
+  - type: DamageHitSound
+    sound:
+      collection: CombineHitBlackM
+      params:
+        variation: 0.05
+    minDamage: 3
+    cooldown: 0.9
+  - type: MobSpawnZap
+  - type: EmitSoundOnSpawn
+    sound:
+      collection: CombineArrivalBlackM
+  - type: GhostRole
+    name: ghost-role-name-combine-blackm
+    description: ghost-role-description-combine-blackm
+    rules: ghost-role-rules-combine-blackm
+    mindRoles:
+    - MindRoleGhostRoleSoloAntagonist
+    raffle:
+      settings: short
+  - type: GhostTakeoverAvailable
+
+- type: startingGear
+  id: CombineSoldierGearBlackM
+  equipment:
+    head: ClothingHeadHelmetCombineBlackM

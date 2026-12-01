@@ -1,0 +1,15 @@
+- type: speechBark
+  id: CombineOverwatchBark
+  name: bark-combine-overwatch
+  category: Standard_barks
+  roundStart: false
+  sound:
+    collection: CombineBarkVoiceBlackM
+
+- type: speechBark
+  id: CombineCipherBark
+  name: bark-combine-cipher
+  category: Standard_barks
+  roundStart: false
+  sound:
+    collection: CombineBarkHeavyBlackM

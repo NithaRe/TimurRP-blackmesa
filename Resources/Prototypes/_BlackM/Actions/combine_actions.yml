@@ -1,0 +1,20 @@
+- type: entity
+  parent: BaseAction
+  id: ActionCombineDoorOverride
+  name: Door override
+  description: Bypass the access reader to open a nearby door.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 2
+    icon:
+      sprite: Interface/Actions/actions_ai.rsi
+      state: unbolt_door
+    itemIconStyle: NoItem
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - Door
+    event: !type:CombineDoorOverrideEvent
