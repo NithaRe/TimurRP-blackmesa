@@ -58,6 +58,7 @@ using Content.Shared.GameTicking;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared._BlackM.SpeechBarks; // BlackM bark
+using Content.Shared._BlackM.SpeechColor; // BlackM speech color
 using Content.Shared._BlackM.CivilianClothing; // blackm civilian
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Random.Helpers;
@@ -137,6 +138,9 @@ namespace Content.Shared.Preferences
         // CorvaxGoob-TTS-End
         [DataField]
         public BarkData Bark { get; set; } = new(); // BlackM bark
+
+        [DataField]
+        public Color? SpeechColor { get; set; } // BlackM speech color
 
         [DataField]
         public ProtoId<CivilianClothingSetPrototype>? CivilianClothing { get; private set; } = "CivilianClothingCasual"; // blackm civilian
@@ -262,6 +266,7 @@ namespace Content.Shared.Preferences
         // other.BarkVoice) // Goob Station - Barks // CorvaxGoob-Revert : DB conflicts
         {
             Bark = other.Bark.Clone(); // BlackM bark
+            SpeechColor = other.SpeechColor; // BlackM speech color
             CivilianClothing = other.CivilianClothing; // blackm civilian
             CivilianClothingSeed = other.CivilianClothingSeed; // blackm civilian
         }
@@ -410,7 +415,13 @@ namespace Content.Shared.Preferences
             return new(this) { Bark = bark };
         }
         // BlackM bark end
-        
+
+        // BlackM speech color
+        public HumanoidCharacterProfile WithSpeechColor(Color? color)
+        {
+            return new(this) { SpeechColor = color };
+        }
+
         public HumanoidCharacterProfile WithCharacterAppearance(HumanoidCharacterAppearance appearance)
         {
             return new(this) { Appearance = appearance };
@@ -601,6 +612,7 @@ namespace Content.Shared.Preferences
             if (CivilianClothingSeed != other.CivilianClothingSeed) return false; // blackm civilian
             if (FlavorText != other.FlavorText) return false;
             if (!Bark.Equals(other.Bark)) return false; // BlackM bark
+            if (SpeechColor != other.SpeechColor) return false; // BlackM speech color
             return Appearance.MemberwiseEquals(other.Appearance);
         }
 
@@ -770,6 +782,7 @@ namespace Content.Shared.Preferences
             // CorvaxGoob-TTS-End
 
             Bark = BarkData.Sanitize(Bark, prototypeManager, configManager); // BlackM bark
+            SpeechColor = SpeechBubbleColors.Sanitize(SpeechColor); // BlackM speech color
 
             // Checks prototypes exist for all loadouts and dump / set to default if not.
             var toRemove = new ValueList<string>();
@@ -883,6 +896,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(Appearance);
             hashCode.Add(CivilianClothing); // BlackM  civilian
             hashCode.Add(CivilianClothingSeed); // BlackM civilian
+            hashCode.Add(SpeechColor); // BlackM speech color
             // hashCode.Add(BarkVoice); // Goob Station - Barks // CorvaxGoob-Revert : DB conflicts
             hashCode.Add((int) SpawnPriority);
             hashCode.Add((int) PreferenceUnavailable);

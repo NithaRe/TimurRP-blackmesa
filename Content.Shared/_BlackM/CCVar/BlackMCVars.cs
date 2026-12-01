@@ -105,9 +105,6 @@ public sealed class BlackMCVars
     public static readonly CVarDef<bool> GunCrosshairEnabled =
         CVarDef.Create("blackm.gun_crosshair", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
-    public static readonly CVarDef<bool> GunAimLineEnabled =
-        CVarDef.Create("blackm.gun_aim_line", true, CVar.CLIENTONLY | CVar.ARCHIVE);
-
     public static readonly CVarDef<bool> GunCameraFollow =
         CVarDef.Create("blackm.gun_camera_follow", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 

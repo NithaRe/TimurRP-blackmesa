@@ -186,6 +186,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                 </BoxContainer>
                                 <!-- BlackM barks end -->
                                 <!-- Corvax-Frontier-Barks-End -->
+                                <!-- BlackM speech color start -->
+                                <BoxContainer Name="SpeechColorSection" Orientation="Vertical" HorizontalExpand="True" Margin="0 8 0 0">
+                                    <BoxContainer HorizontalExpand="True">
+                                        <Label Text="{Loc 'blackm-speech-color-label'}" MinWidth="110" />
+                                        <Control HorizontalExpand="True" />
+                                        <Button Name="SpeechColorAutoButton" Text="{Loc 'blackm-speech-color-auto'}" ToggleMode="True" StyleClasses="OpenRight" />
+                                        <Button Name="SpeechColorCustomButton" Text="{Loc 'blackm-speech-color-custom'}" ToggleMode="True" StyleClasses="OpenLeft" />
+                                    </BoxContainer>
+                                    <BoxContainer Name="SpeechColorPalette" Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="6" Margin="0 6 0 0" />
+                                    <BoxContainer Name="SpeechColorSlidersContainer" Orientation="Vertical" HorizontalExpand="True" Visible="False" Margin="0 6 0 0" />
+                                    <BoxContainer Name="SpeechColorPreviewContainer" Orientation="Vertical" HorizontalExpand="True" Margin="0 6 0 0" />
+                                </BoxContainer>
+                                <!-- BlackM speech color end -->
                             </BoxContainer>
                             <!-- Skin -->
                             <BoxContainer Margin="10" HorizontalExpand="True" Orientation="Vertical">

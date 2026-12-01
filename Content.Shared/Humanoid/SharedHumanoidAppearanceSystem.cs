@@ -47,6 +47,7 @@ using Content.Shared._EinsteinEngines.HeightAdjust;
 using Content.Goobstation.Common.Barks; // Goob Station - Barks
 using Robust.Shared;
 using Content.Shared._BlackM.SpeechBarks; // BlackM - Barks
+using Content.Shared._BlackM.SpeechColor; // BlackM - speech color
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects.Components.Localization;
 using Robust.Shared.Network;
@@ -588,6 +589,11 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         speechBarks.Data = profile.Bark.Clone();
         Dirty(uid, speechBarks);
         // BlackM Barks-End
+        // BlackM speech color start
+        var speechColor = EnsureComp<SpeechBubbleColorComponent>(uid);
+        speechColor.TextColor = profile.SpeechColor;
+        Dirty(uid, speechColor);
+        // BlackM speech color end
         // CorvaxGoob-Revert : DB conflicts
         // SetBarkVoice(uid, profile.BarkVoice, humanoid); // Goob Station - Barks
 

@@ -337,6 +337,7 @@ namespace Content.Server.Database
         public float BarkVariation { get; set; } = 0.1f; // BlackM - Barks
         public float BarkSpeed { get; set; } = 1f; // BlackM - Barks
         public int BarkMode { get; set; } = 1; // BlackM - Barks
+        public string? SpeechColor { get; set; } // BlackM - speech color
         [Column(TypeName = "jsonb")] public JsonDocument? Markings { get; set; } = null!;
         public string HairName { get; set; } = null!;
         public string HairColor { get; set; } = null!;

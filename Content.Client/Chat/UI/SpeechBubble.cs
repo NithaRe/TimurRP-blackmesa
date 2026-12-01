@@ -112,6 +112,7 @@ using Robust.Client.UserInterface.Controls;
 using Content.Client._BlackM.PhraseWheel; // BlackM: Phrase wheel icon registry
 using Content.Client._BlackM.SpeechBarks; // BlackM: typewriter
 using Content.Shared._BlackM.SpeechBarks; // BlackM: barks
+using Content.Shared._BlackM.SpeechColor; // BlackM: custom speech color
 using Content.Shared.IdentityManagement;
 using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
@@ -188,6 +189,9 @@ namespace Content.Client.Chat.UI
 
         private TimeSpan _soundHoldUntil; // BlackM
 
+        private Control? _bubbleRoot;
+        private float _measuredScale = -1f;
+
         public float VerticalOffset { get; set; }
         private float _verticalOffsetAchieved;
 
@@ -253,11 +257,13 @@ namespace Content.Client.Chat.UI
             bubble = BuildBubble(message, speechStyleClass, fontColor, icon); // BlackM: Pass icon to BuildBubble
 
             AddChild(bubble);
+            _bubbleRoot = bubble; // BlackM
 
             ForceRunStyleUpdate();
 
             bubble.Measure(Vector2Helpers.Infinity);
             ContentSize = bubble.DesiredSize;
+            _measuredScale = UIScale; // BlackM
             _verticalOffsetAchieved = VerticalOffset; // BlackM
             _deathTime = _timing.RealTime + TotalTime;
             _spawnTime = _timing.RealTime;
@@ -329,7 +335,19 @@ namespace Content.Client.Chat.UI
             return fontSize * 96f / 72f / DesignPixelsPerEm * OutlineScale;
         }
 
+        public static float DefaultOutlineThickness => GetOutlineThickness(BubbleFontSize);
+
+        public static Font? GetBubbleFont(IResourceCache cache)
+        {
+            return GetBubbleFont(cache, BubbleFontSize);
+        }
+
         private Font? GetBubbleFont(int size)
+        {
+            return GetBubbleFont(_resourceCache, size);
+        }
+
+        private static Font? GetBubbleFont(IResourceCache cache, int size)
         {
             if (BubbleFonts.TryGetValue(size, out var cached))
                 return cached;
@@ -337,7 +355,7 @@ namespace Content.Client.Chat.UI
             Font? font = null;
             try
             {
-                var res = _resourceCache.GetResource<FontResource>(new ResPath(BubbleFontPath));
+                var res = cache.GetResource<FontResource>(new ResPath(BubbleFontPath));
                 font = new VectorFont(res, size);
             }
             catch (Exception e)
@@ -378,7 +396,7 @@ namespace Content.Client.Chat.UI
             else if (emote)
                 color = EmoteColor;
             else
-                color = fontColor ?? GetPlayerSpeechColor(speakerName);
+                color = fontColor ?? GetCustomSpeechColor() ?? GetPlayerSpeechColor(speakerName); // BlackM: custom speech color
 
             var plain = BbTagRegex.Replace(markup, string.Empty)
                 .Replace("\\[", "[")
@@ -413,6 +431,14 @@ namespace Content.Client.Chat.UI
             return WrapWithIcon(_text, icon);
         }
 
+        private Color? GetCustomSpeechColor()
+        {
+            if (_entityManager.TryGetComponent<SpeechBubbleColorComponent>(_senderEntity, out var comp))
+                return comp.TextColor;
+
+            return null;
+        }
+
         private Color GetPlayerSpeechColor(string? speakerName)
         {
             if (!string.IsNullOrWhiteSpace(speakerName))
@@ -424,6 +450,11 @@ namespace Content.Client.Chat.UI
             if (string.IsNullOrWhiteSpace(speakerName))
                 speakerName = _entityManager.GetNetEntity(_senderEntity).Id.ToString();
 
+            return GetAutoSpeechColor(speakerName);
+        }
+
+        public static Color GetAutoSpeechColor(string speakerName)
+        {
             var hash = 2166136261u;
             foreach (var character in speakerName)
             {
@@ -579,6 +610,17 @@ namespace Content.Client.Chat.UI
             var offset = (-_eyeManager.CurrentEye.Rotation).ToWorldVec() * -(EntityVerticalOffset + baseOffset);
             var worldPos = _transformSystem.GetWorldPosition(xform) + offset;
 
+            // BlackM start: keep ContentSize in sync with the real UI scale
+            if (_bubbleRoot != null && MathF.Abs(_measuredScale - UIScale) > 0.001f)
+            {
+                _measuredScale = UIScale;
+                _text?.InvalidateLines();
+                _bubbleRoot.InvalidateMeasure();
+                _bubbleRoot.Measure(Vector2Helpers.Infinity);
+                ContentSize = _bubbleRoot.DesiredSize;
+            }
+            // BlackM end
+
             var lowerCenter = _eyeManager.WorldToScreen(worldPos) / UIScale;
             var screenPos = lowerCenter - new Vector2(ContentSize.X / 2, ContentSize.Y + _verticalOffsetAchieved);
             // Round to nearest 0.5
@@ -713,7 +755,8 @@ namespace Content.Client.Chat.UI
             SeparationOverride = 0;
 
             text = text.Replace('\n', ' ');
-            WrapInto(_lines, text, font, maxWidth);
+            var resolvedFont = font ?? OutlinedTextLine.CreateFallbackFont();
+            WrapInto(_lines, text, resolvedFont, maxWidth);
 
             foreach (var line in _lines)
             {
@@ -722,8 +765,7 @@ namespace Content.Client.Chat.UI
 
                 TotalLength += line.Length;
 
-                var size = MeasureText(line, font);
-                var textLine = new OutlinedTextLine(line, font, color, outline, outlineThickness, size, !revealAll);
+                var textLine = new OutlinedTextLine(line, resolvedFont, color, outline, outlineThickness, !revealAll);
                 AddChild(textLine);
                 _textLines.Add(textLine);
                 _shown.Add(-1);
@@ -733,17 +775,61 @@ namespace Content.Client.Chat.UI
             SetRevealed(revealAll ? TotalLength : 0);
         }
 
-        private static Vector2 MeasureText(string text, Font? font)
+        public void SetColor(Color color)
         {
-            var probe = new Label { Text = text.Length == 0 ? " " : text };
-            if (font != null)
-                probe.FontOverride = font;
-
-            probe.Measure(Vector2Helpers.Infinity);
-            return probe.DesiredSize;
+            foreach (var line in _textLines)
+            {
+                line.SetColor(color);
+            }
         }
 
-        private static void WrapInto(List<string> lines, string text, Font? font, float maxWidth)
+        public void SetLineAlignment(HAlignment alignment)
+        {
+            foreach (var line in _textLines)
+            {
+                line.HorizontalAlignment = alignment;
+            }
+        }
+
+        public void InvalidateLines()
+        {
+            foreach (var line in _textLines)
+            {
+                line.InvalidateMeasure();
+            }
+
+            InvalidateMeasure();
+        }
+
+        private static Vector2 MeasureText(string text, Font font, float scale, out float leftOverhang)
+        {
+            var x = 0f;
+            var left = 0f;
+            var right = 0f;
+
+            foreach (var rune in text.EnumerateRunes())
+            {
+                if (!font.TryGetCharMetrics(rune, scale, out var metrics))
+                    continue;
+
+                left = MathF.Min(left, x + metrics.BearingX);
+                right = MathF.Max(right, x + metrics.BearingX + metrics.Width);
+                x += metrics.Advance;
+            }
+
+            right = MathF.Max(right, x);
+            leftOverhang = -left;
+
+            var height = MathF.Max(font.GetHeight(scale), font.GetLineHeight(scale));
+            return new Vector2(right - left, height);
+        }
+
+        private static float MeasureWidth(string text, Font font)
+        {
+            return MeasureText(text, font, 1f, out _).X;
+        }
+
+        private static void WrapInto(List<string> lines, string text, Font font, float maxWidth)
         {
             var current = string.Empty;
 
@@ -752,7 +838,7 @@ namespace Content.Client.Chat.UI
                 if (current.Length > 0)
                 {
                     var candidate = current + " " + word;
-                    if (MeasureText(candidate, font).X <= maxWidth)
+                    if (MeasureWidth(candidate, font) <= maxWidth)
                     {
                         current = candidate;
                         continue;
@@ -776,7 +862,7 @@ namespace Content.Client.Chat.UI
                             ? 2
                             : 1;
                         var nextEnd = end + charLength;
-                        var width = MeasureText(word.Substring(start, nextEnd - start), font).X;
+                        var width = MeasureWidth(word.Substring(start, nextEnd - start), font);
                         if (width > maxWidth && lastFit > start)
                             break;
 
@@ -806,11 +892,12 @@ namespace Content.Client.Chat.UI
             private const int MaxOutlinePixels = 3;
             private const double AppearSeconds = 0.14;
             private const float RiseDistance = 3f;
+            private const float SafetyPixels = 1f;
 
             private readonly IGameTiming _timing;
             private readonly string _text;
             private readonly Font _font;
-            private readonly Color _color;
+            private Color _color;
             private readonly Color _outline;
             private readonly float _thickness;
             private readonly float _pad;
@@ -820,12 +907,14 @@ namespace Content.Client.Chat.UI
             private int _shown;
             private float _cachedScale = -1f;
             private Vector2[] _offsets = Array.Empty<Vector2>();
+            private float _measuredScale = -1f;
+            private float _leftOverhang;
 
-            public OutlinedTextLine(string text, Font? font, Color color, Color outline, float outlineThickness, Vector2 textSize, bool animate)
+            public OutlinedTextLine(string text, Font font, Color color, Color outline, float outlineThickness, bool animate)
             {
                 _timing = IoCManager.Resolve<IGameTiming>();
                 _text = text;
-                _font = font ?? CreateFallbackFont();
+                _font = font;
                 _color = color;
                 _outline = outline;
                 _thickness = outlineThickness;
@@ -835,8 +924,32 @@ namespace Content.Client.Chat.UI
                 _revealTimes = new double[text.Length];
                 Array.Fill(_revealTimes, double.NegativeInfinity);
 
-                MinSize = textSize + new Vector2(_pad * 2, _pad * 2);
                 HorizontalAlignment = HAlignment.Center;
+            }
+
+            public void SetColor(Color color)
+            {
+                _color = color;
+            }
+
+            private float GetEdgePixels(float scale)
+            {
+                var padPixels = MathF.Round(_pad * scale);
+                var outlinePixels = Math.Clamp((int) MathF.Round(_thickness * scale), 1, MaxOutlinePixels);
+                return MathF.Max(padPixels, outlinePixels);
+            }
+
+            protected override Vector2 MeasureOverride(Vector2 availableSize)
+            {
+                var scale = UIScale;
+                _measuredScale = scale;
+
+                var size = MeasureText(_text.Length == 0 ? " " : _text, _font, scale, out _leftOverhang);
+                var edge = GetEdgePixels(scale);
+
+                var width = MathF.Ceiling(size.X + edge * 2 + SafetyPixels);
+                var height = MathF.Ceiling(size.Y + edge * 2);
+                return new Vector2(width, height) / scale;
             }
 
             public void SetShown(int count)
@@ -869,9 +982,12 @@ namespace Content.Client.Chat.UI
                     _cachedScale = scale;
                 }
 
+                if (MathF.Abs(_measuredScale - scale) > 0.001f)
+                    InvalidateMeasure();
+
                 var now = _timing.RealTime.TotalSeconds;
-                var padPixels = MathF.Round(_pad * scale);
-                var origin = new Vector2(padPixels, padPixels + _font.GetAscent(scale));
+                var edge = GetEdgePixels(scale);
+                var origin = new Vector2(edge + MathF.Ceiling(_leftOverhang), edge + _font.GetAscent(scale));
                 var rise = RiseDistance * scale;
 
                 foreach (var offset in _offsets)
@@ -943,7 +1059,7 @@ namespace Content.Client.Chat.UI
                 _offsets = list.ToArray();
             }
 
-            private static Font CreateFallbackFont()
+            internal static Font CreateFallbackFont()
             {
                 var cache = IoCManager.Resolve<IResourceCache>();
                 var resource = cache.GetResource<FontResource>(new ResPath("/Fonts/NotoSans/NotoSans-Regular.ttf"));

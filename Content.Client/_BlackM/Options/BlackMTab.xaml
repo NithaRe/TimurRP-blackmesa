@@ -22,7 +22,6 @@
 
                 <Label Text="{Loc 'ui-options-blackm-combat-label'}" StyleClasses="LabelKeyText"/>
                 <CheckBox Name="GunCrosshairCheckBox" Text="{Loc 'ui-options-gun-crosshair'}" />
-                <CheckBox Name="GunAimLineCheckBox" Text="{Loc 'ui-options-gun-aim-line'}" />
                 <CheckBox Name="GunCameraFollowCheckBox" Text="{Loc 'ui-options-gun-camera-follow'}" />
                 <ui:OptionSlider Name="GunCameraStrengthSlider" Title="{Loc 'ui-options-gun-camera-strength'}" />
             </BoxContainer>

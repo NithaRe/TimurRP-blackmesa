@@ -1079,6 +1079,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("species");
 
+                    b.Property<string>("SpeechColor")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("speech_color");
+
                     b.Property<string>("Voice")
                         .IsRequired()
                         .HasColumnType("TEXT")
