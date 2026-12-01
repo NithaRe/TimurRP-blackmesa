@@ -70,6 +70,8 @@ public sealed partial class BlackMElevatorSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawningEvent>(OnPlayerSpawning, before: new[] { typeof(SpawnPointSystem) });
         SubscribeLocalEvent<BlackMElevatorLightComponent, MapInitEvent>(OnLightMapInit);
         SubscribeLocalEvent<BlackMElevatorDispatcherComponent, ExaminedEvent>(OnDispatcherExamined);
+
+        InitializeArrivalDrive();
     }
 
     private void OnPlayerSpawning(PlayerSpawningEvent ev)
@@ -87,6 +89,9 @@ public sealed partial class BlackMElevatorSystem : EntitySystem
             return;
 
         if (!EnsureElevator(station, cfg, out var elevator, out var comp))
+            return;
+
+        if (TryBeginArrivalDrive(ev, station, cfg, job))
             return;
 
         if (Transform(elevator).GridUid is not { } grid || !TryPickSpawn(grid, out var coords))
@@ -211,6 +216,7 @@ public sealed partial class BlackMElevatorSystem : EntitySystem
     public override void Update(float frameTime)
     {
         var now = _timing.CurTime;
+        UpdateArrivalDrive(now);
         var q = EntityQueryEnumerator<BlackMElevatorComponent>();
 
         while (q.MoveNext(out var uid, out var comp))
@@ -314,7 +320,6 @@ public sealed partial class BlackMElevatorSystem : EntitySystem
                     if (TerminatingOrDeleted(entity))
                         continue;
 
-                    // A caller must keep the cabin isolated while the trip is running.
                     var entityXform = Transform(entity);
                     if (entityXform.GridUid != Transform(uid).GridUid ||
                         entityXform.ParentUid != Transform(uid).GridUid || entityXform.Anchored || !CanTransport(entity))

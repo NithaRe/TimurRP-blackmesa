@@ -1,0 +1,14 @@
+- type: entity
+  id: BlackMArrivalDriveStreetlight
+  parent: BlackMDecorStreetlight
+  categories: [ HideSpawnMenu ]
+  name: streetlight
+  components:
+  - type: PointLight
+    enabled: true
+    radius: 6.5
+    energy: 1.8
+    softness: 1
+    color: "#FFC77A"
+    offset: 0, 1
+    castShadows: false
