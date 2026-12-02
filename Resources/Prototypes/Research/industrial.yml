@@ -243,28 +243,25 @@
 
 # Tier 2
 
-#- type: technology
-#  id: Shuttlecraft
-#  name: research-technology-shuttlecraft
-#  icon:
-#    sprite: Structures/Shuttles/gyroscope.rsi
-#    state: base
-#  discipline: Industrial
-#  tier: 2
-#  cost: 10000
-#  recipeUnlocks:
-#  - ShuttleRemoteControlSystemCircuitboard # CorvaxGoob-LinkableDrones
-#  - ComputerIFFCircuitboard # CorvaxGoob-IIF-Improves
-#  - ShuttleConsoleCircuitboard
-#  - ThrusterMachineCircuitboard
-#  - GyroscopeMachineCircuitboard
-#  - MiniGravityGeneratorCircuitboard
-#  - MachineFTLDriveCircuitboard # Frontier
-#  # Goobstation R&D Console rework start
-#  position: 2,-4
-#  technologyPrerequisites:
-#  - MechanicalCompression
-#  # Goobstation R&D Console rework end
+# - type: technology
+#   id: Shuttlecraft
+#   name: research-technology-shuttlecraft
+#   icon:
+#     sprite: Structures/Shuttles/gyroscope.rsi
+#     state: base
+#   discipline: Industrial
+#   tier: 2
+#   cost: 10000
+#   recipeUnlocks:
+#   - ShuttleConsoleCircuitboard
+#   - ThrusterMachineCircuitboard
+#   - GyroscopeMachineCircuitboard
+#   - MiniGravityGeneratorCircuitboard
+#   # Goobstation R&D Console rework start
+#   position: 2,-4
+#   technologyPrerequisites:
+#   - MechanicalCompression
+#   # Goobstation R&D Console rework end
 
 #- type: technology
 #  id: AdvancedAtmospherics
