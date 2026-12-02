@@ -219,7 +219,7 @@
     roundMaxTime: 300
     roundEndDelay: 10
 
-# - type: entity
+# - type: entity #blackM off
 #   abstract: true
 #   parent: BaseGameRule
 #   id: BaseNukeopsRule
@@ -247,7 +247,7 @@
 #     - NukeopsDetonateObjective
 
 
-# - type: entity
+# - type: entity #blackM off
 #   parent: BaseNukeopsRule
 #   id: Nukeops
 #   components:

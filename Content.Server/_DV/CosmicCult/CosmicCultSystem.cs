@@ -121,8 +121,8 @@ public sealed partial class CosmicCultSystem : SharedCosmicCultSystem
     /// </summary>
     private void OnRoundStart(RoundStartingEvent ev)
     {
-        if (_mapLoader.TryLoadMap(_mapPath, out var map, out _, new DeserializationOptions { InitializeMaps = true }))
-            _map.SetPaused(map.Value.Comp.MapId, false);
+        // if (_mapLoader.TryLoadMap(_mapPath, out var map, out _, new DeserializationOptions { InitializeMaps = true }))
+        //     _map.SetPaused(map.Value.Comp.MapId, false);
     }
 
     private void OnCosmicCultExamined(Entity<CosmicCultExamineComponent> ent, ref ExaminedEvent args) =>

@@ -502,7 +502,6 @@ entities:
     - type: SpreaderGrid
     - type: GridPathfinding
     - type: ImplicitRoof
-    - type: FTLDrive
     - type: MapAtmosphere
       space: False
     - type: NavMap

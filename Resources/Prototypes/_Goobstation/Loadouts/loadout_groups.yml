@@ -1156,7 +1156,6 @@
   minLimit: 0
   loadouts:
   - Bodycam # Goobstation - Body cameras
-  - ClothingNeckCWPSec
 
 #honkops
 
@@ -1426,9 +1425,9 @@
 #  name: loadout-group-brigmedic-backpack
 #  loadouts:
 #  - BrigmedicBackpack
-#  - BrigmedicSatchel #blackm 
+#  - BrigmedicSatchel #blackm
 #  - BrigmedicDuffel #blackm
-#  - BrigmedicMessenger #blackm   
+#  - BrigmedicMessenger #blackm
 
 - type: loadoutGroup
   id: BrigmedicEnvirohelm
