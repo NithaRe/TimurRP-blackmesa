@@ -34,7 +34,7 @@ namespace Content.Benchmarks;
 [CategoriesColumn]
 public class ComponentQueryBenchmark
 {
-    public const string Map = "Maps/saltern.yml";
+    public const string Map = "/Maps/_BlackM/bmesa_mono.yml"; // BlackM tweak
 
     private TestPair _pair = default!;
     private IEntityManager _entMan = default!;

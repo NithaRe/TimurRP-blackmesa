@@ -124,8 +124,6 @@ using System.Linq;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Maps;
-using Content.Server.Shuttles.Components;
-using Content.Server.Shuttles.Systems;
 using Content.Server.Spawners.Components;
 using Content.Server.Station.Components;
 using Content.Shared.CCVar;
@@ -154,159 +152,29 @@ namespace Content.IntegrationTests.Tests
 
         private static readonly string[] NoSpawnMaps =
         {
-            "CentComm",
-            "Dart"
+            // BlackM tweak: Map Remove
         };
 
         private static readonly string[] Grids =
         {
-            "/Maps/centcomm.yml",
             AdminTestArenaSystem.ArenaMapPath
         };
 
         private static readonly string[] DoNotMapWhitelist =
         {
-            "/Maps/centcomm.yml",
-            "/Maps/bagel.yml", // Contains mime's rubber stamp --> Either fix this, remove the category, or remove this comment if intentional.
-            "/Maps/gate.yml", // Contains positronic brain and LSE-1200c "Perforator"
-            "/Maps/meta.yml", // Contains warden's rubber stamp
-            "/Maps/reach.yml", // Contains handheld crew monitor
-            "/Maps/Shuttles/ShuttleEvent/cruiser.yml", // Contains LSE-1200c "Perforator"
-            "/Maps/Shuttles/ShuttleEvent/honki.yml", // Contains golden honker, clown's rubber stamp
-            "/Maps/Shuttles/ShuttleEvent/instigator.yml", // Contains EXP-320g "Friendship"
-            "/Maps/Shuttles/ShuttleEvent/syndie_evacpod.yml", // Contains syndicate rubber stamp
-            // Goobstation maps/map versions; it's kinda a big TODO rn
-            "/Maps/_Goobstation/bagel.yml",
-            "/Maps/_Goobstation/barratry.yml",
-            "/Maps/_Goobstation/cluster.yml",
-            "/Maps/_Goobstation/amber.yml",
-            "/Maps/_Goobstation/kettle.yml",
-            "/Maps/_Goobstation/lambda.yml",
-            "/Maps/_Goobstation/leonid.yml",
-            "/Maps/_Goobstation/Nonstations/wizden.yml", // Obviously
-            "/Maps/_Lavaland/Lavaland/ruin_toyshop.yml", // I think we might want to glob these, idk
-            "/Maps/_Goobstation/loop.yml",
-            "/Maps/_Goobstation/gate.yml",
-            "/Maps/_Goobstation/Shuttles/consul.yml", // Contains HEINOUS amounts of centcomm contraband. Obviously.
-            "/Maps/_Goobstation/Shuttles/retort_assault.yml", // ERT ships
-            "/Maps/_Goobstation/Shuttles/retort_medical.yml",
-            "/Maps/_Goobstation/Shuttles/retort_engineering.yml",
-            "/Maps/_Goobstation/Shuttles/retort_janitorial.yml",
-            "/Maps/_Goobstation/Shuttles/retort_cburn.yml"
+            // BlackM tweak: Map Remove
         };
 
         private static readonly string[] GameMaps =
         {
-            // Goobstation edit:
-            // order this list alphabetically, mark dev maps
-            // if upstreaming take ours here and edit manually.
-            "Amber",
-            "Atlas",
-            "Bagel",
-            "Barratry",
-            "Box",            // Not in pool
-            "CentComm",       // CentComm
-            "Chloris",
-            "Cluster",
-            "Cog",
-            "Core",           // Not in pool.
-            "Delta",
-            "Dev",            // Dev map
-            "dm01-entryway",  // Deathmatch
-            "Europa",         // Not in pool.
-            "Fland",
-            "FlandHighPop",
-            "Gate",           // Not in pool
-            "Kettle",
-            "Lambda",         // Not in pool
-            "Lavatest",       // Dev map
-            "Leonid",
-            "Loop",
-            "Marathon",
-            "Meta",
-            "MeteorArena",    // Deathmatch
-            "Oasis",
-            "OasisHighPop",
-            "Omega",
-            "Origin",
-            "OriginHighPop",  // Not in pool
-            "Packed",
-            "Reach",
-            "Saltern",
-            "Serpentcrest",
-            "TestTeg",        // Dev map
-            "Train",           // Not in pool
-            // Goob end
-
-            // Corvax-Goob-Maps-start
-            "CorvaxAstra",
-            "CorvaxBox",
-            "CorvaxDelta",
-            "CorvaxGlacier",
-            "CorvaxPilgrim",
-            "CorvaxAmber",
-            "CorvaxBagel",
-            "CorvaxMarathon",
-            "CorvaxMascara",
-            "CorvaxOutpost",
-            "CorvaxPaper",
-            "CorvaxPearl",
-            "CorvaxVoid",
-            "CorvaxMaus",
-            "CorvaxOmega",
-            "CorvaxPacked",
-            "CorvaxTushkan",
-            "CorvaxAvrite",
-            "CorvaxAwesome",
-            "CorvaxChloris",
-            "CorvaxSilly",
-            "CorvaxCluster",
-            "CorvaxAvrite",
-            "Box_CS"
-            // Corvax-Goob-Maps-end
+            // BlackM tweak: Map Remove
         };
-        // Goobstation edit start, yeah i know, but this is easier and less load than loading protoman or something.
+
         private static readonly string[] GameMapsInCurrentPool = // plus dev
         {
-            // order this list alphabetically, mark dev maps
-              "Amber",
-              "Atlas",
-              "Bagel",
-              "Barratry",
-            //"Box",            // Not in pool
-              "CentComm",      // CentComm
-              "Chloris",
-              "Cluster",
-              "Cog",
-            //"Core",           // Not in pool.
-              "Delta",
-              "Dev",            // Dev map
-            //"dm01-entryway",  // Deathmatch
-            //"Europa",         // Not in pool.
-              "Fland",
-              "FlandHighPop",
-            //"Gate",           // Not in pool
-              "Kettle",
-            //"Lambda",         // Not in pool
-              "Lavatest",       //Dev map
-              "Leonid",
-              "Loop",
-              "Marathon",
-              "Meta",
-            //"MeteorArena",    // Deathmatch
-              "Oasis",
-              "OasisHighPop",
-              "Omega",
-              "Origin",
-            //"OriginHighPop",  //Not in pool
-              "TestTeg",        //Dev map
-            //"Train",          //Not in pool
-              "Packed",
-              "Reach",
-              "Saltern",
-              "Serpentcrest",
+              "Dev",
+              "bmesamonorail" // BlackM tweak
         };
-        // Goobstation edit end
 
         private static readonly ProtoId<EntityCategoryPrototype> DoNotMapCategory = "DoNotMap";
 
@@ -339,57 +207,6 @@ namespace Content.IntegrationTests.Tests
                 }
 
                 mapSystem.DeleteMap(mapId);
-            });
-            await server.WaitRunTicks(1);
-
-            await pair.CleanReturnAsync();
-        }
-
-        /// <summary>
-        /// Asserts that shuttles are loadable and have been saved as grids and not maps.
-        /// </summary>
-        [Test]
-        public async Task ShuttlesLoadableTest()
-        {
-            await using var pair = await PoolManager.GetServerClient();
-            var server = pair.Server;
-
-            var entManager = server.ResolveDependency<IEntityManager>();
-            var resMan = server.ResolveDependency<IResourceManager>();
-            var mapLoader = entManager.System<MapLoaderSystem>();
-            var mapSystem = entManager.System<SharedMapSystem>();
-            var cfg = server.ResolveDependency<IConfigurationManager>();
-            Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
-
-            var shuttleFolder = new ResPath("/Maps/Shuttles");
-            var shuttles = resMan
-                .ContentFindFiles(shuttleFolder)
-                .Where(filePath =>
-                    filePath.Extension == "yml" && !filePath.Filename.StartsWith(".", StringComparison.Ordinal))
-                .ToArray();
-
-            await server.WaitPost(() =>
-            {
-                Assert.Multiple(() =>
-                {
-                    foreach (var path in shuttles)
-                    {
-                        mapSystem.CreateMap(out var mapId);
-                        try
-                        {
-                            Assert.That(mapLoader.TryLoadGrid(mapId, path, out _),
-                                $"Failed to load shuttle {path}, was it saved as a map instead of a grid?");
-                        }
-                        catch (Exception ex)
-                        {
-                            throw new Exception(
-                                $"Failed to load shuttle {path}, was it saved as a map instead of a grid?",
-                                ex);
-                        }
-
-                        mapSystem.DeleteMap(mapId);
-                    }
-                });
             });
             await server.WaitRunTicks(1);
 
@@ -571,7 +388,6 @@ namespace Content.IntegrationTests.Tests
             var mapSystem = entManager.System<SharedMapSystem>();
             var protoManager = server.ResolveDependency<IPrototypeManager>();
             var ticker = entManager.EntitySysManager.GetEntitySystem<GameTicker>();
-            var shuttleSystem = entManager.EntitySysManager.GetEntitySystem<ShuttleSystem>();
             var cfg = server.ResolveDependency<IConfigurationManager>();
             Assert.That(cfg.GetCVar(CCVars.GridFill), Is.False);
 
@@ -588,7 +404,6 @@ namespace Content.IntegrationTests.Tests
                     throw new Exception($"Failed to load map {mapProto}", ex);
                 }
 
-                mapSystem.CreateMap(out var shuttleMap);
                 var largest = 0f;
                 EntityUid? targetGrid = null;
                 var memberQuery = entManager.GetEntityQuery<StationMemberComponent>();
@@ -612,24 +427,7 @@ namespace Content.IntegrationTests.Tests
                     }
                 }
 
-                // Test shuttle can dock.
-                // This is done inside gamemap test because loading the map takes ages and we already have it.
                 var station = entManager.GetComponent<StationMemberComponent>(targetGrid!.Value).Station;
-                if (entManager.TryGetComponent<StationEmergencyShuttleComponent>(station, out var stationEvac))
-                {
-                    var shuttlePath = stationEvac.EmergencyShuttlePath;
-                    Assert.That(mapLoader.TryLoadGrid(shuttleMap, shuttlePath, out var shuttle),
-                        $"Failed to load {shuttlePath}");
-
-                    Assert.That(
-                        shuttleSystem.TryFTLDock(shuttle!.Value.Owner,
-                            entManager.GetComponent<ShuttleComponent>(shuttle!.Value.Owner),
-                            targetGrid.Value),
-                        $"Unable to dock {shuttlePath} to {mapProto}");
-                }
-
-                mapSystem.DeleteMap(shuttleMap);
-
                 if (entManager.HasComponent<StationJobsComponent>(station))
                 {
                     // Test that the map has valid latejoin spawn points or container spawn points
