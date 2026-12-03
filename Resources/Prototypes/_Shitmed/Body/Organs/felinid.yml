@@ -24,6 +24,4 @@
   - type: Sprite
     sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_tip
-  - type: MarkingContainer
-    marking: FelinidTailBasic
   - type: Tail
