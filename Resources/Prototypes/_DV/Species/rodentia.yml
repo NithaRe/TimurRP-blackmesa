@@ -74,14 +74,12 @@
     Tail: # the cat tail joke, its real *godo*
       points: 2
       required: false
-      defaultMarkings: [ RodentiaTailDefault ]
     HeadTop:
       points: 8
       required: false
     HeadSide:
       points: 8
-      required: true
-      defaultMarkings: [ RodentiaHeadTopEarDefault ]
+      required: false
     Chest:
       points: 10
       required: false
