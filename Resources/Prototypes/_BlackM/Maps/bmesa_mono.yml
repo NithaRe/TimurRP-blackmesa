@@ -31,8 +31,8 @@
             SecurityCadet: [ 2, 4 ]
             Brigmedic: [ 1, 1 ]
             ResearchDirector: [ 1, 1 ]
-            Scientist: [ 4, 8 ]
-            ResearchAssistant: [ 2, 2 ]
+            Scientist: [ 3, 3 ]
+            ResearchAssistant: [ 3, 3 ]
             ChiefMedicalOfficer: [ 1, 1 ]
             MedicalDoctor: [ 3, 6 ]
             MedicalIntern: [1, 2]
@@ -42,7 +42,7 @@
             ChiefEngineer: [ 1, 1 ]
             StationEngineer: [ 1, 1 ]
             Passenger: [ -1, -1 ]
- 
+
         # Goobstation blob-config-start SMALL+
         - type: StationBlobConfig
           stageBegin: 25

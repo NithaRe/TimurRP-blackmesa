@@ -136,3 +136,34 @@
   - type: Gun
     soundGunshot:
       path: /Audio/_BlackM/Guns/Gunshots/gloc.ogg
+
+- type: entity
+  id: WeaponSubMachineGunBlackMMP5k
+  parent: [WeaponSubMachineGunBlackMMP5]
+  name: MP5k
+  description: Уменьшая версия мп5, идеально подходит для того, чтобы носить ее долгое время.
+  components:
+  - type: Sprite
+    sprite: _BlackM/Objects/Weapons/Guns/SMGs/mp5k.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _BlackM/Objects/Weapons/Guns/SMGs/mp5k.rsi
+    size: Large
+  - type: Clothing
+    sprite: _BlackM/Objects/Weapons/Guns/SMGs/mp5k.rsi
+  - type: Gun
+    minAngle: 14
+    maxAngle: 18
+    angleIncrease: 6
+    angleDecay: 24
+    fireRate: 10
+    selectedMode: FullAuto
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    soundGunshot:
+      path: /Audio/_BlackM/Guns/Gunshots/mp5.ogg
