@@ -39,8 +39,7 @@
       required: false
     Tail:
       points: 1
-      required: true
-      defaultMarkings: [ FelinidTailBasic ]
+      required: false
     HeadTop:
       points: 1
       required: true
