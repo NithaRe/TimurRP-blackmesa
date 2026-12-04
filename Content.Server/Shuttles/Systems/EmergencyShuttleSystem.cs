@@ -658,7 +658,8 @@ public sealed partial class EmergencyShuttleSystem : EntitySystem
 
     private void AddEmergencyShuttle(Entity<StationEmergencyShuttleComponent?, StationCentcommComponent?> ent)
     {
-        if (!Resolve(ent.Owner, ref ent.Comp1, ref ent.Comp2))
+        // blackM: without CentComm
+        if (!Resolve(ent.Owner, ref ent.Comp1, ref ent.Comp2, false))
             return;
 
         if (!_emergencyShuttleEnabled)

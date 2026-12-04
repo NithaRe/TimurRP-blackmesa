@@ -60,6 +60,7 @@ using Content.Shared.Physics;
 using Content.Shared.Procedural;
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Console;
 using Robust.Shared.EntitySerialization;
 using Robust.Shared.EntitySerialization.Systems;
@@ -76,6 +77,7 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private IConsoleHost _console = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IResourceManager _resource = default!; // blackM
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ITileDefinitionManager _tileDefManager = default!;
     [Dependency] private AnchorableSystem _anchorable = default!;
@@ -147,6 +149,13 @@ public sealed partial class DungeonSystem : SharedDungeonSystem
         // Force all templates to be setup.
         foreach (var room in _prototype.EnumeratePrototypes<DungeonRoomPrototype>())
         {
+            // blackM: skip rooms
+            if (!_resource.ContentFileExists(room.AtlasPath))
+            {
+                Log.Error($"Dungeon room {room.ID} references missing atlas {room.AtlasPath}, skipping preload.");
+                continue;
+            }
+
             GetOrCreateTemplate(room);
         }
     }

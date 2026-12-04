@@ -17,4 +17,10 @@ public sealed partial class BloodstreamComponent
 
     [DataField, AutoNetworkedField]
     public float BleedAmountNotFromWounds;
+
+    /// <summary>
+    /// blackM - multiplier for blood loss from wounds. 1 = vanilla Goob, lower = less bleeding.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float WoundBleedMultiplier = 0.4f;
 }
