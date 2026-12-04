@@ -1,3 +1,4 @@
+using Content.Server._BlackM.Cargo.Workshop;
 using Content.Server.Cargo.Components;
 using Content.Shared._BlackM.Cargo;
 using Content.Shared.Cargo;
@@ -14,6 +15,11 @@ public sealed partial class CargoSystem
     public (EntityUid Item, EntityUid Invoice) LiftSpawnDelivery(CargoOrderData order, EntityCoordinates at)
     {
         FulfillOrder(order, order.Account, at, "PaperCargoInvoice", out var item, out var invoice);
+        if (_station.GetOwningStation(item) is { } station)
+        {
+            var ev = new WorkshopImportSpawnedEvent(station, item, order.OrderId);
+            RaiseLocalEvent(ref ev);
+        }
         return (item, invoice);
     }
 
@@ -24,7 +30,9 @@ public sealed partial class CargoSystem
             !TryComp<TransformComponent>(uid, out var xform) || xform.Anchored ||
             xform.ParentUid != xform.GridUid || !LiftExportTreeSafe(uid))
             return false;
-        price = _pricing.GetPrice(uid);
+        var quote = new WorkshopExportQuoteEvent();
+        RaiseLocalEvent(uid, ref quote);
+        price = quote.Handled ? quote.Price : _pricing.GetPrice(uid);
         return double.IsFinite(price) && price > 0 && price <= int.MaxValue;
     }
 
@@ -77,7 +85,7 @@ public sealed partial class CargoSystem
         var current = new HashSet<EntityUid>();
         foreach (var lot in lots)
         {
-            if (TerminatingOrDeleted(lot.Item) || _station.GetOwningStation(lot.Item) != station ||
+            if (sold.Contains(lot.Item) || TerminatingOrDeleted(lot.Item) || _station.GetOwningStation(lot.Item) != station ||
                 !LiftExportTreeSafe(lot.Item, true))
                 continue;
             current.Clear();
@@ -87,12 +95,23 @@ public sealed partial class CargoSystem
                 Log.Warning($"Cargo lift: package {ToPrettyString(lot.Item)} was tampered with during export, sale refused.");
                 continue;
             }
-            var price = _pricing.GetPrice(lot.Item);
+            var quote = new WorkshopExportQuoteEvent();
+            RaiseLocalEvent(lot.Item, ref quote);
+            var price = quote.Handled ? quote.Price : _pricing.GetPrice(lot.Item);
             if (!double.IsFinite(price) || price <= 0)
                 continue;
             price = Math.Min(price, lot.Quoted);
-            if (total + price > int.MaxValue)
+            if (!double.IsFinite(price) || price <= 0 || price > int.MaxValue || total + price > int.MaxValue)
                 continue;
+            if (quote.Handled)
+            {
+                // Approve the payout before the handler consumes contract bookkeeping.
+                var commit = new WorkshopExportCommitEvent(station, price);
+                RaiseLocalEvent(lot.Item, ref commit);
+                if (!commit.Handled || !commit.Accepted || commit.Amount <= 0 || commit.Amount > price)
+                    continue;
+                price = commit.Amount;
+            }
             total += price;
             sold.Add(lot.Item);
         }
@@ -125,6 +144,8 @@ public sealed partial class CargoSystem
             return;
         UpdateBankAccount((station, bank), order.Price * count, order.Account, false);
         Dirty(station, bank);
+        var ev = new WorkshopImportRefundedEvent(station, order.OrderId);
+        RaiseLocalEvent(ref ev);
         Log.Info($"Cargo lift refunded {count} units of order {order.OrderId} at station {station}.");
     }
 }

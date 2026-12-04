@@ -1,4 +1,5 @@
 using Content.Shared._BlackM.Cargo.Delivery;
+using Content.Shared._BlackM.Cargo.Workshop;
 using Content.Server.Administration.Logs;
 using Content.Server.Cargo.Systems;
 using Content.Server.Pinpointer;
@@ -588,8 +589,29 @@ public sealed partial class CargoDeliverySystem : EntitySystem
         return CheckContents(crate.Value, comp.ContentsBlacklist, 0);
     }
 
+    private bool ContainsWorkshopCargo(EntityUid root)
+    {
+        // Workshop cargo cannot earn generic delivery rewards, even through deeply nested packaging.
+        var pending = new Stack<EntityUid>();
+        pending.Push(root);
+        while (pending.TryPop(out var uid))
+        {
+            if (HasComp<CargoIndustrialShipmentComponent>(uid) || HasComp<CargoIndustrialLotComponent>(uid))
+                return true;
+
+            var children = Transform(uid).ChildEnumerator;
+            while (children.MoveNext(out var child))
+                pending.Push(child);
+        }
+
+        return false;
+    }
+
     private CargoDeliveryPadStatus CheckContents(EntityUid uid, EntityWhitelist? blacklist, int depth)
     {
+        if (depth == 0 && ContainsWorkshopCargo(uid))
+            return CargoDeliveryPadStatus.CrateHasForbidden;
+
         if (depth > 8 || !TryComp<ContainerManagerComponent>(uid, out var manager))
             return CargoDeliveryPadStatus.Ready;
 

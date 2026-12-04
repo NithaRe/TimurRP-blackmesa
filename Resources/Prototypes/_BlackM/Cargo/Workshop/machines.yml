@@ -1,0 +1,248 @@
+﻿# Original 32x32 workshop art. Port layers share the physical machine rotation,
+# while the body stays upright, including in the native placement preview.
+- type: entity
+  abstract: true
+  parent: BaseMachinePowered
+  id: CargoWorkshopMachineBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_disassembler.rsi
+    snapCardinals: true
+    noRot: true
+    granularLayersRendering: true
+    layers:
+    - state: icon
+      map: [workshopBody]
+    - state: unlit
+      shader: unshaded
+      map: [workshopStatus]
+    - sprite: _BlackM/Structures/Machines/workshop.rsi
+      state: input
+      shader: unshaded
+      renderingStrategy: Default
+      map: [workshopInput]
+    - sprite: _BlackM/Structures/Machines/workshop.rsi
+      state: output
+      shader: unshaded
+      renderingStrategy: Default
+      map: [workshopOutput]
+  - type: Rotatable
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WorkshopVisuals.State:
+        workshopBody:
+          workshop-status-idle: { state: icon }
+          workshop-status-working: { state: building }
+          workshop-status-no-power: { state: icon }
+          workshop-status-packing: { state: building }
+          workshop-status-select-recipe: { state: icon }
+          workshop-status-missing-input: { state: icon }
+          workshop-status-output-full: { state: icon }
+          workshop-status-invalid-recipe: { state: icon }
+          workshop-status-input-changed: { state: icon }
+          workshop-status-contract-closed: { state: icon }
+          workshop-status-complete: { state: icon }
+        workshopStatus:
+          workshop-status-idle: { state: unlit, color: "#7fc6c3", visible: true }
+          workshop-status-working: { state: unlit, color: "#6fe68b", visible: true }
+          workshop-status-no-power: { state: unlit, color: "#707070", visible: false }
+          workshop-status-packing: { state: unlit, color: "#7fc6c3", visible: true }
+          workshop-status-select-recipe: { state: unlit, color: "#d5bf6b", visible: true }
+          workshop-status-missing-input: { state: unlit, color: "#d5bf6b", visible: true }
+          workshop-status-output-full: { state: unlit, color: "#e69958", visible: true }
+          workshop-status-invalid-recipe: { state: unlit, color: "#e46969", visible: true }
+          workshop-status-input-changed: { state: unlit, color: "#e46969", visible: true }
+          workshop-status-contract-closed: { state: unlit, color: "#e46969", visible: true }
+          workshop-status-complete: { state: unlit, color: "#6fe68b", visible: true }
+  - type: CargoWorkshopMachine
+  - type: AccessReader
+    access: [["Cargo"]]
+  - type: ActivatableUI
+    key: enum.WorkshopUiKey.Machine
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.WorkshopUiKey.Machine:
+        type: CargoWorkshopMachineBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      workshop-input: !type:Container
+      workshop-output: !type:Container
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopDisassembler
+  name: industrial disassembler
+  description: Recovers segregated industrial feedstock from scrap lots.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Disassembler
+    workingPower: 200
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_disassembler.rsi
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopPress
+  name: workshop press
+  description: A stationary press for metal blanks and mounting hardware.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Press
+    workingPower: 250
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_press.rsi
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopExtruder
+  name: workshop extruder
+  description: A stationary extruder for polymer blanks and filter cartridges.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Extruder
+    workingPower: 200
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_extruder.rsi
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopAssemblyBench
+  name: industrial assembly bench
+  description: Assembles cable drums and industrial accumulators.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Assembler
+    workingPower: 150
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_assembler.rsi
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopSeparator
+  name: workshop separator
+  description: Separates silver from station-owned contact blocks.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Separator
+    workingPower: 250
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_separator.rsi
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopPackingStation
+  name: contract packing station
+  description: Seals finished industrial lots into contract shipments.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Packer
+    workingPower: 50
+    inputCapacity: 32
+    outputCapacity: 1
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_packer.rsi
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopSorter
+  name: workshop sorter
+  description: A powered sorting module for the industrial conveyor line.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Sorter
+    workingPower: 15
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_sorter.rsi
+    layers:
+    - state: icon
+      map: [workshopBody]
+    - state: unlit
+      shader: unshaded
+      map: [workshopStatus]
+    - sprite: _BlackM/Structures/Machines/workshop.rsi
+      state: input
+      shader: unshaded
+      renderingStrategy: Default
+      map: [workshopInput]
+    - sprite: _BlackM/Structures/Machines/workshop.rsi
+      state: output
+      shader: unshaded
+      renderingStrategy: Default
+      map: [workshopOutput]
+    - sprite: _BlackM/Structures/Machines/workshop.rsi
+      state: filtered-output
+      shader: unshaded
+      renderingStrategy: Default
+      map: [workshopFilteredOutput]
+
+- type: entity
+  parent: CargoWorkshopMachineBase
+  id: CargoWorkshopBuffer
+  name: workshop buffer
+  description: A powered temporary holding module for industrial lots.
+  components:
+  - type: CargoWorkshopMachine
+    kind: Buffer
+    workingPower: 10
+    inputCapacity: 32
+    outputCapacity: 16
+  - type: ApcPowerReceiver
+    powerLoad: 5
+  - type: Sprite
+    sprite: _BlackM/Structures/Machines/workshop_buffer.rsi
+
+- type: entity
+  parent: BaseComputerAiAccess
+  id: CargoWorkshopTerminal
+  name: workshop terminal
+  description: An industrial procurement and contract dispatch terminal.
+  components:
+  - type: CargoWorkshopTerminal
+  - type: AccessReader
+    access: [["Cargo"]]
+  - type: ActivatableUI
+    key: enum.WorkshopUiKey.Terminal
+  - type: UserInterface
+    interfaces:
+      enum.WorkshopUiKey.Terminal:
+        type: CargoWorkshopTerminalBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: CargoWorkshopTerminalCircuitboard
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: CargoWorkshopTerminalCircuitboard
+  name: workshop terminal board
+  description: A computer circuit board for a workshop terminal.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: CargoWorkshopTerminal

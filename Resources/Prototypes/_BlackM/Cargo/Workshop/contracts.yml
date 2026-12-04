@@ -1,0 +1,86 @@
+﻿- type: cargoWorkshopContract
+  id: WorkshopCableDrumSmall
+  name: workshop-contract-cable-small
+  product: CableDrum
+  quantity: 32
+  unitPrice: 300
+
+- type: cargoWorkshopContract
+  id: WorkshopCableDrumLarge
+  name: workshop-contract-cable-large
+  product: CableDrum
+  quantity: 96
+  unitPrice: 300
+
+- type: cargoWorkshopContract
+  id: WorkshopMountingKitSmall
+  name: workshop-contract-mounting-small
+  product: MountingKit
+  quantity: 32
+  unitPrice: 230
+
+- type: cargoWorkshopContract
+  id: WorkshopMountingKitLarge
+  name: workshop-contract-mounting-large
+  product: MountingKit
+  quantity: 96
+  unitPrice: 230
+
+- type: cargoWorkshopContract
+  id: WorkshopFilterCartridgeSmall
+  name: workshop-contract-filter-small
+  product: FilterCartridge
+  quantity: 32
+  unitPrice: 150
+
+- type: cargoWorkshopContract
+  id: WorkshopFilterCartridgeLarge
+  name: workshop-contract-filter-large
+  product: FilterCartridge
+  quantity: 96
+  unitPrice: 150
+
+- type: cargoWorkshopContract
+  id: WorkshopAccumulatorSmall
+  name: workshop-contract-accumulator-small
+  product: Accumulator
+  quantity: 16
+  unitPrice: 650
+
+- type: cargoWorkshopContract
+  id: WorkshopAccumulatorLarge
+  name: workshop-contract-accumulator-large
+  product: Accumulator
+  quantity: 48
+  unitPrice: 650
+
+- type: cargoWorkshopContract
+  id: WorkshopConsignedCableDrums
+  name: workshop-contract-consigned-cable
+  product: CableDrum
+  quantity: 32
+  unitPrice: 60
+  consigned: true
+  supplied:
+    ElectronicScrap: 32
+
+- type: cargoWorkshopContract
+  id: WorkshopConsignedMountingKits
+  name: workshop-contract-consigned-mounting
+  product: MountingKit
+  quantity: 24
+  unitPrice: 60
+  consigned: true
+  supplied:
+    MechanicalScrap: 12
+    ElectronicScrap: 12
+
+- type: cargoWorkshopContract
+  id: WorkshopConsignedAccumulators
+  name: workshop-contract-consigned-accumulator
+  product: Accumulator
+  quantity: 16
+  unitPrice: 120
+  consigned: true
+  supplied:
+    ElectronicScrap: 32

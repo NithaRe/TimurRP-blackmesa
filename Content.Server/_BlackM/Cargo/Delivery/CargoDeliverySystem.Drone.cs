@@ -349,6 +349,12 @@ public sealed partial class CargoDeliverySystem
 
     private void Deliver(EntityUid uid, CargoDeliveryDroneComponent drone)
     {
+        if (drone.Crate is { } cargo && !TerminatingOrDeleted(cargo) && ContainsWorkshopCargo(cargo))
+        {
+            Abort(uid, drone, "cargo-delivery-pad-status-forbidden");
+            return;
+        }
+
         var point = drone.Point!.Value;
         var pointComp = Comp<CargoDeliveryPointComponent>(point);
         var terminalComp = drone.Terminal is { } terminal ? CompOrNull<CargoDeliveryTerminalComponent>(terminal) : null;

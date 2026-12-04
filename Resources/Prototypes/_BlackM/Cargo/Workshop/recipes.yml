@@ -1,0 +1,135 @@
+﻿- type: cargoWorkshopRecipe
+  id: WorkshopDisassembleMechanical
+  name: workshop-recipe-disassemble-mechanical
+  machine: Disassembler
+  inputs:
+    MechanicalScrap: 1
+  outputs:
+    MetalBlank: 8
+    PolymerBlank: 1
+  duration: 20
+
+- type: cargoWorkshopRecipe
+  id: WorkshopDisassembleElectronics
+  name: workshop-recipe-disassemble-electronics
+  machine: Disassembler
+  inputs:
+    ElectronicScrap: 1
+  outputs:
+    MetalBlank: 1
+    PolymerBlank: 1
+    ContactBlock: 1
+  duration: 25
+
+- type: cargoWorkshopRecipe
+  id: WorkshopDisassembleAccumulator
+  name: workshop-recipe-disassemble-accumulator
+  machine: Disassembler
+  inputs:
+    SpentAccumulator: 1
+  outputs:
+    MetalBlank: 1
+    ContactBlock: 1
+  duration: 20
+
+- type: cargoWorkshopRecipe
+  id: WorkshopPressMountingKit
+  name: workshop-recipe-press-mounting-kit
+  machine: Press
+  inputs:
+    MetalBlank: 4
+    PolymerBlank: 1
+  outputs:
+    MountingKit: 1
+  duration: 12
+
+- type: cargoWorkshopRecipe
+  id: WorkshopExtrudeFilterCartridge
+  name: workshop-recipe-extrude-filter-cartridge
+  machine: Extruder
+  inputs:
+    MetalBlank: 1
+    PolymerBlank: 2
+  outputs:
+    FilterCartridge: 1
+  duration: 12
+
+- type: cargoWorkshopRecipe
+  id: WorkshopAssembleCableDrum
+  name: workshop-recipe-assemble-cable-drum
+  machine: Assembler
+  inputs:
+    MetalBlank: 1
+    PolymerBlank: 1
+    ContactBlock: 1
+  outputs:
+    CableDrum: 1
+  duration: 15
+
+- type: cargoWorkshopRecipe
+  id: WorkshopRestoreAccumulator
+  name: workshop-recipe-restore-accumulator
+  machine: Assembler
+  inputs:
+    SpentAccumulator: 1
+    PolymerBlank: 1
+    ContactBlock: 1
+  outputs:
+    Accumulator: 1
+  duration: 30
+
+- type: cargoWorkshopRecipe
+  id: WorkshopAssembleAccumulator
+  name: workshop-recipe-assemble-accumulator
+  machine: Assembler
+  inputs:
+    MetalBlank: 2
+    PolymerBlank: 2
+    ContactBlock: 2
+  outputs:
+    Accumulator: 1
+  duration: 45
+
+- type: cargoWorkshopRecipe
+  id: WorkshopPressMetalBlank
+  name: workshop-recipe-press-metal-blank
+  machine: Press
+  inputs:
+    Steel: 1
+  outputs:
+    MetalBlank: 1
+  duration: 4
+  ownedOnly: true
+
+- type: cargoWorkshopRecipe
+  id: WorkshopExtrudePolymerBlank
+  name: workshop-recipe-extrude-polymer-blank
+  machine: Extruder
+  inputs:
+    Plastic: 1
+  outputs:
+    PolymerBlank: 1
+  duration: 4
+  ownedOnly: true
+
+- type: cargoWorkshopRecipe
+  id: WorkshopExtrudePlastic
+  name: workshop-recipe-extrude-plastic
+  machine: Extruder
+  inputs:
+    PolymerBlank: 1
+  outputs:
+    Plastic: 1
+  duration: 4
+  ownedOnly: true
+
+- type: cargoWorkshopRecipe
+  id: WorkshopSeparateSilver
+  name: workshop-recipe-separate-silver
+  machine: Separator
+  inputs:
+    ContactBlock: 5
+  outputs:
+    Silver: 4
+  duration: 15
+  ownedOnly: true

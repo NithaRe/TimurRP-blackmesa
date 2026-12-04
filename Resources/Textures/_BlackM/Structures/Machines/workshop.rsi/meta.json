@@ -1,0 +1,11 @@
+﻿{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "TimurRP",
+  "size": { "x": 32, "y": 32 },
+  "states": [
+    { "name": "input" },
+    { "name": "output" },
+    { "name": "filtered-output" }
+  ]
+}
