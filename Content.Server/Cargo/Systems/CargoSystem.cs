@@ -162,7 +162,7 @@ public sealed partial class CargoSystem : SharedCargoSystem
         base.Update(frameTime);
         UpdateConsole();
         UpdateTelepad(frameTime);
-        UpdateBounty();
+        ResetBountyPriceChecks();
     }
 
     public void UpdateBankAccount(
