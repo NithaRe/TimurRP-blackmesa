@@ -1,0 +1,12 @@
+- type: entity
+  id: DotoShowPuppet
+  categories: [ HideSpawnMenu ]
+  name: Meisho Doto
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    noRot: true
+    sprite: _BlackM/Mobs/MeishoDoto/meisho_doto.rsi
+    offset: 0,0.5
+    layers:
+    - state: doto

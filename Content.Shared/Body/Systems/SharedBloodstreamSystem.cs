@@ -174,7 +174,7 @@ public abstract partial class SharedBloodstreamSystem : EntitySystem
 
             var missingBlood = bloodstream.BloodMaxVolume - bloodstream.BloodSolution.Value.Comp.Solution.Volume;
 
-            bloodstream.BleedAmountFromWounds = (float) total; // why was it ever divided by 4? Goobstation
+            bloodstream.BleedAmountFromWounds = (float) total * bloodstream.WoundBleedMultiplier; // blackM - reduced wound bleeding
 
             if (_consciousness.TryGetNerveSystem(uid, out var nerveSys))
             {

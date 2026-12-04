@@ -1,0 +1,193 @@
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoCheer
+  name: "I'll do my best!"
+  description: Pump your fist and cheer. Speeds up you and everyone nearby for a few seconds.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: cheer }
+    itemIconStyle: NoItem
+    useDelay: 45
+    priority: -20
+  - type: InstantAction
+    event: !type:DotoCheerActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoCharge
+  name: Charge
+  description: Throw yourself forward. Knocks down the first person you crash into (and you too, probably). Might faceplant if you miss.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: charge }
+    itemIconStyle: NoItem
+    useDelay: 20
+    priority: -21
+  - type: TargetAction
+    checkCanAccess: false
+    range: 6
+  - type: WorldTargetAction
+    event: !type:DotoChargeActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoHug
+  name: Hug
+  description: Hug someone nearby. Slightly heals bruises.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: hug }
+    itemIconStyle: NoItem
+    useDelay: 30
+    priority: -22
+  - type: TargetAction
+    range: 1.5
+    interactOnMiss: false
+  - type: EntityTargetAction
+    canTargetSelf: false
+    whitelist:
+      components:
+      - MobState
+    event: !type:DotoHugActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoCarrot
+  name: Carrot snack
+  description: Eat a carrot. Heals a little; sometimes there is a spare one to give away.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: carrot }
+    itemIconStyle: NoItem
+    useDelay: 90
+    priority: -23
+  - type: InstantAction
+    event: !type:DotoCarrotActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoCry
+  name: Cry
+  description: Start crying. Whoever pets you soon after comforts you and heals a little too.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: cry }
+    itemIconStyle: NoItem
+    useDelay: 30
+    priority: -24
+  - type: InstantAction
+    event: !type:DotoCryActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoBow
+  name: Apologise
+  description: Bow and apologise. If you recently knocked someone over and they are nearby, they accept the apology.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: bow }
+    itemIconStyle: NoItem
+    useDelay: 8
+    priority: -25
+  - type: InstantAction
+    event: !type:DotoBowActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoLift
+  name: Lift / throw
+  description: Lift someone over your head. Use again to throw them at the target spot, knocking down anyone in the way.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: lift }
+    itemIconStyle: NoItem
+    useDelay: 2
+    priority: -26
+  - type: TargetAction
+    checkCanAccess: false
+    range: 8
+  - type: WorldTargetAction
+    event: !type:DotoLiftActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoSwing
+  name: Spin
+  description: Spin the person you are holding, knocking down everyone around you, then let go. You'll be dizzy afterwards.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: swing }
+    itemIconStyle: NoItem
+    useDelay: 10
+    priority: -27
+  - type: InstantAction
+    event: !type:DotoSwingActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoFlop
+  name: Leap slam
+  description: Jump to a spot and knock down everyone nearby. If you miss, you just fall over.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: flop }
+    itemIconStyle: NoItem
+    useDelay: 25
+    priority: -28
+  - type: TargetAction
+    checkCanAccess: false
+    range: 5
+  - type: WorldTargetAction
+    event: !type:DotoFlopActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoToss
+  name: Victory toss
+  description: Toss someone into the air to celebrate. Helpers nearby toss them higher. Heals and inspires them, as long as you do not drop them.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: toss }
+    itemIconStyle: NoItem
+    useDelay: 40
+    priority: -29
+  - type: TargetAction
+    range: 1.5
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+    event: !type:DotoTossActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoLeap
+  name: Leapfrog
+  description: Vault over someone. Chain leaps quickly for more speed. Sometimes you clip the person you jump over.
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: leap }
+    itemIconStyle: NoItem
+    useDelay: 4
+    priority: -30
+  - type: TargetAction
+    range: 1.6
+  - type: EntityTargetAction
+    whitelist:
+      components:
+      - MobState
+    event: !type:DotoLeapActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: ActionBMDotoUltimate
+  name: Doto Show
+  description: "ULTIMATE."
+  components:
+  - type: Action
+    icon: { sprite: _BlackM/Interface/Actions/meisho_doto_actions.rsi, state: ult }
+    itemIconStyle: NoItem
+    useDelay: 180
+    priority: -40
+  - type: InstantAction
+    event: !type:DotoUltimateActionEvent

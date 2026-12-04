@@ -8,6 +8,9 @@
     contents:
       - id: AccessCardHolder
         amount: 6
+  - type: Storage
+    grid:
+    - 0,0,3,3
   - type: Sprite
     layers:
       - state: box
@@ -23,6 +26,9 @@
     contents:
       - id: PassportBM
         amount: 6
+  - type: Storage
+    grid:
+    - 0,0,3,3
   - type: Sprite
     layers:
       - state: box
