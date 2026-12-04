@@ -58,9 +58,9 @@
     - BaseStationNtrTasks
     - BaseStationArrivals
     - BaseStationGateway
-#    - BaseStationShuttles #blackM off
-    - BaseStationCentcomm
-    - BaseStationEvacuation
+    # - BaseStationShuttles #blackM off
+    # - BaseStationCentcomm #blackM off
+    # - BaseStationEvacuation #blackM off
     - BaseStationAlertLevels
     - BaseStationMagnet
     - BaseStationExpeditions

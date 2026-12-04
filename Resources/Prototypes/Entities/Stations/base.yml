@@ -104,18 +104,6 @@
   components:
     - type: StationRecords
 
-- type: entity
-  id: BaseStationArrivals
-  abstract: true
-  components:
-    - type: StationArrivals
-
-- type: entity
-  id: BaseStationGateway
-  abstract: true
-  components:
-    - type: GatewayGenerator
-
 #- type: entity
 #  id: BaseStationShuttles
 #  abstract: true
@@ -228,18 +216,30 @@
         #  protos:
         #  - VGRoid
 
-- type: entity
-  id: BaseStationCentcomm
-  abstract: true
-  components:
-    - type: StationCentcomm
-      map: "/Maps/_CorvaxGoob/Stations/CentComm/corvax_centcomm.yml" # Corvax-Goob-Maps
+# - type: entity
+#   id: BaseStationCentcomm
+#   abstract: true
+#   components:
+#     - type: StationCentcomm
+#       map: "/Maps/_CorvaxGoob/Stations/CentComm/corvax_centcomm.yml" # Corvax-Goob-Maps
 
 - type: entity
-  id: BaseStationEvacuation
+  id: BaseStationArrivals
   abstract: true
   components:
-    - type: StationEmergencyShuttle
+    - type: StationArrivals
+
+- type: entity
+  id: BaseStationGateway
+  abstract: true
+  components:
+    - type: GatewayGenerator
+
+# - type: entity
+#   id: BaseStationEvacuation
+#   abstract: true
+#   components:
+#     - type: StationEmergencyShuttle
 
 - type: entity
   id: BaseStationAlertLevels

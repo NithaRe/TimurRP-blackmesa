@@ -68,33 +68,33 @@
 #    isSelectable: false
 #    weight: 0 # This will prevent it from being selected - fuck revenants
 
-- type: entity
-  parent: LoneOpsSpawn
-  id: TokenLoneOpsSpawn
-  components:
-  - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointLoneNukeOperativeToken
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: SyndicateLoneOperativeGearFull
-      unequipOldGear: true
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: NukeOperative
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicateNormal
-        nameFormat: name-format-nukie-agent
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleNukeops
-  - type: StationEvent
-    isSelectable: false
+# - type: entity #blackM off
+#   parent: LoneOpsSpawn
+#   id: TokenLoneOpsSpawn
+#   components:
+#   - type: AntagSelection
+#     definitions:
+#     - spawnerPrototype: SpawnPointLoneNukeOperativeToken
+#       min: 1
+#       max: 1
+#       pickPlayer: false
+#       startingGear: SyndicateLoneOperativeGearFull
+#       unequipOldGear: true
+#       roleLoadout:
+#       - RoleSurvivalNukie
+#       components:
+#       - type: NukeOperative
+#       - type: RandomMetadata
+#         nameSegments:
+#         - NamesSyndicateNormal
+#         nameFormat: name-format-nukie-agent
+#       - type: NpcFactionMember
+#         factions:
+#         - Syndicate
+#       mindRoles:
+#       - MindRoleNukeops
+#   - type: StationEvent
+#     isSelectable: false
 
 - type: entity
   parent: DerelictCyborgSyndicateSpawn
@@ -363,38 +363,3 @@
         - NamesSlasherTitle
         - NamesSlasher
         nameFormat: name-format-slasher
-
-- type: entity
-  parent: ContractorSpawn
-  id: TokenContractorSpawn
-  components:
-  - type: AntagSelection
-    definitions:
-    - spawnerPrototype: ContractorTokenSpawner
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: ContractorGear
-      unequipOldGear: true
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicateNormal
-        nameFormat: name-format-nukie-agent
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-  - type: StationEvent
-    isSelectable: false
-    startAnnouncement: null
-    weight: 1
-    duration: null
-    earliestStart: 30
-    minimumPlayers: 30
-    chaos:
-      Hostile: 40
-      Combat: 40
-      Death: 40
-    eventType: HostilesSpawn

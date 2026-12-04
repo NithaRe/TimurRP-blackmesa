@@ -9,8 +9,7 @@
     - BaseStationJobsSpawning
     - BaseStationRecords
     - BaseStationGateway
-    - BaseStationCentcomm
-    - BaseStationEvacuation
+    # - BaseStationEvacuation
     - BaseStationAlertLevels
     - BaseStationMagnet
     - BaseStationExpeditions

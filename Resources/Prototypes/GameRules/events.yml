@@ -193,7 +193,7 @@
     #- id: RevenantSpawn  # GoobStation - removed till rework
     - id: SleeperAgents
     - id: ZombieOutbreak
-    - id: LoneOpsSpawn
+    # - id: LoneOpsSpawn #blackM off
     - id: DerelictCyborgSpawn
     - id: BlobSpawn # Goobstation - Blob
     - id: LoneAbductorSpawn # Shitmed - Starlight Abductors
@@ -887,55 +887,55 @@
       mindRoles:
       - MindRoleInitialInfected
 
-- type: entity
-  parent: BaseNukeopsRule
-  id: LoneOpsSpawn
-  components:
-  - type: StationEvent
-    earliestStart: 35
-    weight: 3 # Goobstation Changes: 5.5 > 2.5 # CorvaxGoob Changes: 2.5 > 3
-    minimumPlayers: 50 # Goobstation - was 20
-    duration: 1
-    chaos: # Goobstation
-      Hostile: 200
-      Medical: 200
-      Death: 200
-    eventType: HostilesSpawn # Goobstation
-  # Goobstation
-  - type: GameRule
-    chaosScore: 700
-  - type: RuleGrids
-  - type: LoadMapRule
-    gridPath: /Maps/Shuttles/ShuttleEvent/striker.yml
-  - type: NukeopsRule
-    roundEndBehavior: Nothing
-  - type: AntagSelection
-    definitions:
-    - spawnerPrototype: SpawnPointLoneNukeOperative
-      min: 1
-      max: 1
-      pickPlayer: false
-      startingGear: SyndicateLoneOperativeGearFull
-      unequipOldGear: true
-      skills: # CorvaxGoob-Skills
-      - All
-      roleLoadout:
-      - RoleSurvivalNukie
-      components:
-      - type: NukeOperative
-      - type: RandomMetadata
-        nameSegments:
-        - NamesSyndicatePrefix
-        - NamesSyndicateNormal
-        nameFormat: name-format-nukie-generic
-      - type: NpcFactionMember
-        factions:
-        - Syndicate
-      mindRoles:
-      - MindRoleNukeops
-  - type: AntagLoadProfileRule # Goobstation
-    speciesOverride: Human
-    alwaysUseSpeciesOverride: true
+# - type: entity
+#   parent: BaseNukeopsRule
+#   id: LoneOpsSpawn
+#   components:
+#   - type: StationEvent
+#     earliestStart: 35
+#     weight: 3 # Goobstation Changes: 5.5 > 2.5 # CorvaxGoob Changes: 2.5 > 3
+#     minimumPlayers: 50 # Goobstation - was 20
+#     duration: 1
+#     chaos: # Goobstation
+#       Hostile: 200
+#       Medical: 200
+#       Death: 200
+#     eventType: HostilesSpawn # Goobstation
+#   # Goobstation
+#   - type: GameRule
+#     chaosScore: 700
+#   - type: RuleGrids
+#   - type: LoadMapRule
+#     gridPath: /Maps/Shuttles/ShuttleEvent/striker.yml
+#   - type: NukeopsRule
+#     roundEndBehavior: Nothing
+#   - type: AntagSelection
+#     definitions:
+#     - spawnerPrototype: SpawnPointLoneNukeOperative
+#       min: 1
+#       max: 1
+#       pickPlayer: false
+#       startingGear: SyndicateLoneOperativeGearFull
+#       unequipOldGear: true
+#       skills: # CorvaxGoob-Skills
+#       - All
+#       roleLoadout:
+#       - RoleSurvivalNukie
+#       components:
+#       - type: NukeOperative
+#       - type: RandomMetadata
+#         nameSegments:
+#         - NamesSyndicatePrefix
+#         - NamesSyndicateNormal
+#         nameFormat: name-format-nukie-generic
+#       - type: NpcFactionMember
+#         factions:
+#         - Syndicate
+#       mindRoles:
+#       - MindRoleNukeops
+#   - type: AntagLoadProfileRule # Goobstation
+#     speciesOverride: Human
+#     alwaysUseSpeciesOverride: true
 
 - type: entity
   parent: BaseTraitorRule

@@ -137,7 +137,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -863,7 +862,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -932,7 +930,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -977,7 +974,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -1038,7 +1034,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -1112,7 +1107,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -1169,7 +1163,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -1228,7 +1221,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier
@@ -1287,7 +1279,6 @@ entities:
         Anchor: 2
         None: 0.25
       dampingModifier: 0.25
-    - type: FTLDrive
     - type: GridPathfinding
     - type: Gravity
       gravityShakeSound: !type:SoundPathSpecifier

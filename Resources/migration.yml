@@ -1120,3 +1120,9 @@ DVSmartFridge: SmartFridge
 
 #2026-11-15 BlackM
 ClosetEmergencyN2FilledRandom: ClosetMaintenanceFilledRandom
+
+#2026-12-2 BlackM
+SlotMachine: null
+SlotMachineHighRoller: null
+ClawMachine: null
+CoinFlipper: null
