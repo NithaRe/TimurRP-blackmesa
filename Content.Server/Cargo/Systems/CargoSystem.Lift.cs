@@ -1,6 +1,7 @@
 using Content.Server._BlackM.Cargo.Workshop;
 using Content.Server.Cargo.Components;
 using Content.Shared._BlackM.Cargo;
+using Content.Shared._BlackM.Cargo.Workshop;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
 using Robust.Shared.Map;
@@ -28,10 +29,15 @@ public sealed partial class CargoSystem
         price = 0;
         if (TerminatingOrDeleted(uid) || HasComp<CargoTransitComponent>(uid) ||
             !TryComp<TransformComponent>(uid, out var xform) || xform.Anchored ||
-            xform.ParentUid != xform.GridUid || !LiftExportTreeSafe(uid))
+            xform.ParentUid != xform.GridUid)
             return false;
         var quote = new WorkshopExportQuoteEvent();
         RaiseLocalEvent(uid, ref quote);
+        Entity<CargoIndustrialShipmentComponent>? shipment = null;
+        if (quote.Handled && quote.Price > 0 && TryComp<CargoIndustrialShipmentComponent>(uid, out var manifest))
+            shipment = (uid, manifest);
+        if (!LiftExportTreeSafe(uid, shipment: shipment))
+            return false;
         price = quote.Handled ? quote.Price : _pricing.GetPrice(uid);
         return double.IsFinite(price) && price > 0 && price <= int.MaxValue;
     }
@@ -52,15 +58,19 @@ public sealed partial class CargoSystem
     }
 
     // Recursive blacklist, including nested containers.
-    private bool LiftExportTreeSafe(EntityUid uid, bool allowReservation = false)
+    private bool LiftExportTreeSafe(EntityUid uid, bool allowReservation = false,
+        Entity<CargoIndustrialShipmentComponent>? shipment = null)
     {
-        if (_mobQuery.HasComponent(uid) || _blacklistQuery.HasComponent(uid) ||
+        // Only a validated contract shipment may export its exact manifested goods.
+        var manifested = shipment is { } approved &&
+                         (approved.Owner == uid || approved.Comp.Contents.ContainsKey(uid));
+        if (_mobQuery.HasComponent(uid) || (_blacklistQuery.HasComponent(uid) && !manifested) ||
             (!allowReservation && HasComp<CargoTransitComponent>(uid)))
             return false;
         var children = Transform(uid).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            if (!LiftExportTreeSafe(child))
+            if (!LiftExportTreeSafe(child, shipment: shipment))
                 return false;
         }
         return true;
@@ -85,8 +95,14 @@ public sealed partial class CargoSystem
         var current = new HashSet<EntityUid>();
         foreach (var lot in lots)
         {
-            if (sold.Contains(lot.Item) || TerminatingOrDeleted(lot.Item) || _station.GetOwningStation(lot.Item) != station ||
-                !LiftExportTreeSafe(lot.Item, true))
+            if (sold.Contains(lot.Item) || TerminatingOrDeleted(lot.Item) || _station.GetOwningStation(lot.Item) != station)
+                continue;
+            var quote = new WorkshopExportQuoteEvent();
+            RaiseLocalEvent(lot.Item, ref quote);
+            Entity<CargoIndustrialShipmentComponent>? shipment = null;
+            if (quote.Handled && quote.Price > 0 && TryComp<CargoIndustrialShipmentComponent>(lot.Item, out var manifest))
+                shipment = (lot.Item, manifest);
+            if (!LiftExportTreeSafe(lot.Item, true, shipment))
                 continue;
             current.Clear();
             LiftCollectTree(lot.Item, current);
@@ -95,8 +111,6 @@ public sealed partial class CargoSystem
                 Log.Warning($"Cargo lift: package {ToPrettyString(lot.Item)} was tampered with during export, sale refused.");
                 continue;
             }
-            var quote = new WorkshopExportQuoteEvent();
-            RaiseLocalEvent(lot.Item, ref quote);
             var price = quote.Handled ? quote.Price : _pricing.GetPrice(lot.Item);
             if (!double.IsFinite(price) || price <= 0)
                 continue;

@@ -9,6 +9,7 @@
   - type: Appearance
   - type: StaticPrice
     price: 0
+  - type: CargoSellBlacklist
 
 - type: cargoWorkshopCommodity
   id: MechanicalScrap

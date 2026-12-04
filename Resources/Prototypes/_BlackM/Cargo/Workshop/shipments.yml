@@ -29,6 +29,7 @@
         - MachineLayer
   - type: InteractionOutline
   - type: CargoIndustrialShipment
+  - type: CargoSellBlacklist
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
