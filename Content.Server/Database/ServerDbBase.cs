@@ -432,6 +432,7 @@ namespace Content.Server.Database
                     Bark = new BarkData(barkProto, barkPitch, profile.BarkVariation, barkSpeed, barkMode), // BlackM - Barks
                     AutomaticAppearance = profile.AutomaticAppearance,
                     GeneralDescription = profile.GeneralDescription,
+                    SpeechColor = string.IsNullOrEmpty(profile.SpeechColor) ? null : Color.TryFromHex(profile.SpeechColor), // BlackM - speech color
                 };
                 }
         private static Profile ConvertProfiles(HumanoidCharacterProfile humanoid, int slot, Profile? profile = null)
@@ -490,6 +491,7 @@ namespace Content.Server.Database
             profile.BarkVariation = humanoid.Bark.Variation;
             profile.BarkSpeed = humanoid.Bark.Speed;
             profile.BarkMode = (int) humanoid.Bark.Mode;
+            profile.SpeechColor = humanoid.SpeechColor?.ToHex(); // BlackM - speech color
 
             profile.Loadouts.Clear();
 

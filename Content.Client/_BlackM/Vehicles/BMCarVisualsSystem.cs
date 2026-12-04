@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._BlackM.Elevator;
 using Content.Shared._BlackM.Vehicles;
 using Content.Shared._BlackM.Vehicles.Components;
 using Robust.Client.GameObjects;
@@ -10,6 +11,7 @@ public sealed partial class BMCarVisualsSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedPointLightSystem _lights = default!;
 
     private const int TireFrames = 3;
     private const float SampleTime = 0.05f;
@@ -55,7 +57,6 @@ public sealed partial class BMCarVisualsSystem : EntitySystem
         if (frameTime <= 0f)
             return;
 
-        // ComponentShutdown is owned by BMCarEngineSoundSystem.
         _stale.Clear();
         foreach (var uid in _states.Keys)
         {
@@ -80,6 +81,8 @@ public sealed partial class BMCarVisualsSystem : EntitySystem
             var rotation = _transform.GetWorldRotation(xform);
             var velocity = TryComp<PhysicsComponent>(uid, out var body) ? body.LinearVelocity : Vector2.Zero;
             var speed = Vector2.Dot(velocity, rotation.ToWorldVec());
+            if (TryComp<BlackMArrivalDriveCarComponent>(uid, out var arrivalDrive))
+                speed = arrivalDrive.FakeSpeed;
 
             if (!state.Initialized)
             {
@@ -131,6 +134,10 @@ public sealed partial class BMCarVisualsSystem : EntitySystem
             state.TireFrame = frame;
 
             var engineOn = car.Engine != BMCarEngineState.Off;
+
+            if (state.Head != car.Headlights && _lights.TryGetLight(uid, out var headlight))
+                _lights.SetEnabled(uid, car.Headlights, headlight);
+
             SetLight(uid, sprite, BMCarVisualLayers.Headlights, car.Headlights, ref state.Head);
             SetLight(uid, sprite, BMCarVisualLayers.Taillights, engineOn || car.Headlights, ref state.Tail);
             SetLight(uid, sprite, BMCarVisualLayers.Brakelights, engineOn && state.BrakeHold > 0f, ref state.Brake);

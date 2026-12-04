@@ -29,7 +29,7 @@ public sealed partial class ElevatorFadeOverlay : Overlay
     {
         IoCManager.InjectDependencies(this);
         ZIndex = 1000;
-        _font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 24);
+        _font = new VectorFont(_cache.GetResource<FontResource>("/Fonts/_BlackM/Bubble/Grand9KPixelCyrillic.ttf"), 24);
     }
 
     public void Fade(bool toBlack, float duration, string? text)

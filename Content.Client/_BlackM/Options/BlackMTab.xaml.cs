@@ -44,7 +44,6 @@ public sealed partial class BlackMTab : Control
         Control.AddOptionCheckBox(BlackMCVars.ShotTrailsEnabled, ShotTrailsCheckBox);
         Control.AddOptionCheckBox(BlackMCVars.ShotImpactsEnabled, ShotImpactsCheckBox);
         Control.AddOptionCheckBox(BlackMCVars.GunCrosshairEnabled, GunCrosshairCheckBox);
-        Control.AddOptionCheckBox(BlackMCVars.GunAimLineEnabled, GunAimLineCheckBox);
         Control.AddOptionCheckBox(BlackMCVars.GunCameraFollow, GunCameraFollowCheckBox);
         Control.AddOptionPercentSlider(BlackMCVars.GunCameraStrength, GunCameraStrengthSlider);
 

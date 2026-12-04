@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Marmio64, Half-Life: Episode 13. Frames extracted from https://github.com/Marmio64/halflife-episode13/blob/0b9023c0b3d523524a90f907e2ed9d2d71ae4711/hl13/icons/obj/street_signs.dmi",
+  "size": {
+    "x": 32,
+    "y": 48
+  },
+  "states": [
+    {
+      "name": "stop",
+      "directions": 4
+    },
+    {
+      "name": "busstop"
+    },
+    {
+      "name": "railcrossing"
+    }
+  ]
+}

@@ -10,10 +10,8 @@ namespace Content.Client._BlackM.Weapons.Crosshair;
 
 public sealed class GunCrosshairOverlay : Overlay
 {
-    private const float MinGap = 3f;
-    private const float MaxGapFraction = 0.4f;
+    private const float Gap = 3f;
     private const float TickLength = 5f;
-    private const float KickPush = 3f;
     private const float ArcGap = 4f;
     private const float TextGap = 5f;
 
@@ -27,7 +25,6 @@ public sealed class GunCrosshairOverlay : Overlay
     private static readonly Color LowAmmoColor = new(1f, 0.76f, 0.36f, 0.9f);
     private static readonly Color NoAmmoColor = new(1f, 0.42f, 0.38f, 0.9f);
 
-    private readonly IEyeManager _eye;
     private readonly IInputManager _input;
     private readonly GunCrosshairSystem _sys;
     private readonly Font _font;
@@ -40,9 +37,8 @@ public sealed class GunCrosshairOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.ScreenSpace;
 
-    public GunCrosshairOverlay(IEyeManager eye, IInputManager input, IResourceCache cache, GunCrosshairSystem sys)
+    public GunCrosshairOverlay(IInputManager input, IResourceCache cache, GunCrosshairSystem sys)
     {
-        _eye = eye;
         _input = input;
         _sys = sys;
         _font = cache.GetFont("/Fonts/_BlackM/Tektur-Regular.ttf", 8);
@@ -73,12 +69,7 @@ public sealed class GunCrosshairOverlay : Overlay
 
         var center = new Vector2(MathF.Round(mouse.Position.X), MathF.Round(mouse.Position.Y));
 
-        var distance = (center - _eye.WorldToScreen(_sys.Origin)).Length();
-        var spread = MathF.Min(_sys.Spread, MathF.PI / 2f - 0.05f);
-        var viewport = args.ViewportBounds.Size;
-        var maxGap = MathF.Max(MinGap * scale, MathF.Min(viewport.X, viewport.Y) * MaxGapFraction);
-
-        var gap = MathF.Round(Math.Clamp(distance * MathF.Tan(spread), MinGap * scale, maxGap) + _sys.Kick * KickPush * scale);
+        var gap = MathF.Round(Gap * scale);
         var length = MathF.Round(TickLength * scale);
         var half = MathF.Floor(px / 2f);
 

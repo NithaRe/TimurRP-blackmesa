@@ -1,0 +1,64 @@
+- type: species
+  id: CombineSoldierBlackM
+  name: species-name-combine-blackm
+  roundStart: false
+  prototype: MobCombineSoldierBlackM
+  sprites: MobCombineSoldierSprites
+  markingLimits: MobHumanMarkingLimits
+  dollPrototype: MobHumanDummy
+  skinColoration: NoColor
+  defaultSkinTone: "#FFFFFF"
+  sexes:
+  - Male
+
+- type: speciesBaseSprites
+  id: MobCombineSoldierSprites
+  sprites:
+    Chest: MobCombineSoldierBody
+    Special: MobHumanoidAnyMarking
+    Head: MobCombineSoldierEmpty
+    Face: MobHumanoidAnyMarking
+    Hair: MobHumanoidAnyMarking
+    FacialHair: MobHumanoidAnyMarking
+    Snout: MobHumanoidAnyMarking
+    Underwear: MobHumanoidAnyMarking
+    Undershirt: MobHumanoidAnyMarking
+    Eyes: MobHumanoidAnyMarking
+    HeadTop: MobHumanoidAnyMarking
+    LArm: MobHumanoidAnyMarking
+    RArm: MobHumanoidAnyMarking
+    LHand: MobHumanoidAnyMarking
+    RHand: MobHumanoidAnyMarking
+    LLeg: MobHumanoidAnyMarking
+    RLeg: MobHumanoidAnyMarking
+    LFoot: MobHumanoidAnyMarking
+    RFoot: MobHumanoidAnyMarking
+    Tail: MobHumanoidAnyMarking
+    HeadSide: MobHumanoidAnyMarking
+
+- type: humanoidBaseSprite
+  id: MobCombineSoldierBody
+  baseSprite:
+    sprite: _BlackM/Mobs/Combine/combine_soldier.rsi
+    state: full
+
+- type: humanoidBaseSprite
+  id: MobCombineSoldierBodyMale
+  baseSprite:
+    sprite: _BlackM/Mobs/Combine/combine_soldier.rsi
+    state: full
+
+- type: humanoidBaseSprite
+  id: MobCombineSoldierBodyFemale
+  baseSprite:
+    sprite: _BlackM/Mobs/Combine/combine_soldier.rsi
+    state: full
+
+- type: humanoidBaseSprite
+  id: MobCombineSoldierEmpty
+
+- type: humanoidBaseSprite
+  id: MobCombineSoldierEmptyMale
+
+- type: humanoidBaseSprite
+  id: MobCombineSoldierEmptyFemale

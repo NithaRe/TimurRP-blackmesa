@@ -98,6 +98,7 @@ public sealed partial class NoSpaceSystem : EntitySystem
             {
                 FillVacuum(map, comp);
                 comp.FillPassesLeft = 2;
+                comp.FillInterval = RefillDelay;
                 comp.NextFill = _timing.CurTime + RefillDelay;
             }
         }
@@ -117,6 +118,17 @@ public sealed partial class NoSpaceSystem : EntitySystem
         }
     }
 
+    public void Refill(EntityUid map, int passes = 8, float intervalSeconds = 1f)
+    {
+        if (!TryComp<NoSpaceComponent>(map, out var comp) || !comp.Breathable || !comp.FillVacuum)
+            return;
+
+        FillVacuum(map, comp);
+        comp.FillPassesLeft = Math.Max(comp.FillPassesLeft, passes);
+        comp.FillInterval = TimeSpan.FromSeconds(intervalSeconds);
+        comp.NextFill = _timing.CurTime + comp.FillInterval;
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -129,7 +141,7 @@ public sealed partial class NoSpaceSystem : EntitySystem
                 continue;
 
             comp.FillPassesLeft--;
-            comp.NextFill = now + RefillDelay;
+            comp.NextFill = now + comp.FillInterval;
             FillVacuum(uid, comp);
         }
     }

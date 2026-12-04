@@ -1,0 +1,14 @@
+- type: soundCollection
+  id: BlackMArrivalDriveRadio
+  files:
+  - /Audio/_BlackM/Radiolist/radio_track_11.ogg
+  - /Audio/_BlackM/Radiolist/radio_track_13.ogg
+  - /Audio/_BlackM/Radiolist/radio_track_14.ogg
+  - /Audio/_BlackM/Radiolist/radio_track_15.ogg
+
+- type: soundCollection
+  id: BlackMArrivalDriveRadioStatic
+  files:
+  - /Audio/_BlackM/Radio/static_1.ogg
+  - /Audio/_BlackM/Radio/static_2.ogg
+  - /Audio/_BlackM/Radio/static_3.ogg

@@ -640,6 +640,7 @@ namespace Content.Client.Lobby.UI
 
             RefreshVoiceTab(); // CorvaxGoob-TTS
             InitializeBarks(); // BlackM bark
+            InitializeSpeechColor(); // BlackM speech color
 
             #region Dummy
 
@@ -1223,6 +1224,7 @@ namespace Content.Client.Lobby.UI
             UpdateMarkings();
             UpdateTTSVoicesControls(); // CorvaxGoob-TTS
             UpdateBarkVoiceControls(); // BlackM bark
+            UpdateSpeechColorControls(); // BlackM speech color
             // CorvaxGoob-Revert : DB conflicts
             // UpdateBarkVoice(); // Goob Station - Barks
             UpdateHairPickers();

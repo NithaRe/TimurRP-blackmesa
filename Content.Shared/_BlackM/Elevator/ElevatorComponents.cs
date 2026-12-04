@@ -1,8 +1,10 @@
+using Content.Shared._BlackM.SpeechBarks;
 using Content.Shared.Roles;
 using Content.Shared.Tag;
 using Robust.Shared.Audio;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager.Attributes;
 using Robust.Shared.Utility;
@@ -23,6 +25,25 @@ public sealed partial class BlackMElevatorStationComponent : Component
     [ViewVariables] public MapId? ElevatorMapId;
     [ViewVariables] public EntityUid? Elevator;
     [ViewVariables] public bool LoadFailed;
+
+    [DataField] public bool ArrivalDrive = true;
+
+    [DataField] public EntProtoId ArrivalDriveCar = "BlackMSecuritySUVDrivable";
+
+    [DataField] public float ArrivalDriveDuration = 60f;
+
+    [DataField] public string ArrivalDriveParallax = "BlackMDesertDrive";
+
+    [DataField] public Color ArrivalDriveLight = Color.FromHex("#262E45");
+
+    [DataField] public float ArrivalDriveGManChance = 0.05f;
+
+    [DataField] public BarkData ArrivalDriveDriverBark = new("DefaultBark", 1f, 0.1f, 1f, BarkMode.Syllables);
+
+    [DataField] public bool ArrivalDriveCheckpoint = true;
+
+    [ViewVariables] public EntityUid? ArrivalDriveMap;
+    [ViewVariables] public HashSet<int> ArrivalDriveSlots = new();
 }
 
 [DataDefinition]

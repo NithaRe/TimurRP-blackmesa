@@ -47,4 +47,7 @@ public sealed partial class NoSpaceComponent : Component
 
     [ViewVariables]
     public TimeSpan NextFill;
+
+    [ViewVariables]
+    public TimeSpan FillInterval = TimeSpan.FromSeconds(3);
 }

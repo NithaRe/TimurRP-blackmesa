@@ -1,3 +1,4 @@
+using Content.Shared._BlackM.Elevator;
 using Content.Shared._BlackM.Vehicles.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -101,7 +102,10 @@ public sealed partial class BMCarEngineSoundSystem : EntitySystem
                 _streams[uid] = streams;
             }
 
-            var t = Math.Clamp(body.LinearVelocity.Length() / Math.Max(car.MaxSpeed, 0.1f), 0f, 1f);
+            var engineSpeed = TryComp<BlackMArrivalDriveCarComponent>(uid, out var arrivalDrive)
+                ? arrivalDrive.FakeSpeed * 0.75f
+                : body.LinearVelocity.Length();
+            var t = Math.Clamp(engineSpeed / Math.Max(car.MaxSpeed, 0.1f), 0f, 1f);
             SetLayer(streams[0], car, 1f - 0.75f * t);
             SetLayer(streams[1], car, Math.Max(0f, 1f - Math.Abs(t - 0.45f) / 0.4f));
             SetLayer(streams[2], car, Math.Clamp((t - 0.5f) / 0.4f, 0f, 1f));
