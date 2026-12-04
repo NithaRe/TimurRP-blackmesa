@@ -85,7 +85,7 @@
   startingGear: ServiceWorkerGear
   icon: "JobIconServiceWorker"
   supervisors: job-supervisors-service
-  setPreference: true
+  setPreference: false
   #goobcoins: 10 #Goob content Corvax-Goob-coins
   guides: [ Service, Chef, FoodRecipes, Bartender, Drinks, Botany, Janitorial ]
   skills:

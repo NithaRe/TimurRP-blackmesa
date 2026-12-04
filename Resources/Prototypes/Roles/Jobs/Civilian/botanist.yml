@@ -63,7 +63,7 @@
 
 - type: job
   id: Botanist
-  setPreference: false
+  setPreference: true
   name: job-name-botanist
   description: job-description-botanist
   playTimeTracker: JobBotanist
