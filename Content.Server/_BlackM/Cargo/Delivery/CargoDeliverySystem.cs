@@ -1,4 +1,5 @@
 using Content.Shared._BlackM.Cargo.Delivery;
+using Content.Server.Cargo.Components;
 using Content.Server.Administration.Logs;
 using Content.Server.Cargo.Systems;
 using Content.Server.Pinpointer;
@@ -590,7 +591,10 @@ public sealed partial class CargoDeliverySystem : EntitySystem
 
     private CargoDeliveryPadStatus CheckContents(EntityUid uid, EntityWhitelist? blacklist, int depth)
     {
-        if (depth > 8 || !TryComp<ContainerManagerComponent>(uid, out var manager))
+        if (depth > 8 || HasComp<CargoSellBlacklistComponent>(uid))
+            return CargoDeliveryPadStatus.CrateHasForbidden;
+
+        if (!TryComp<ContainerManagerComponent>(uid, out var manager))
             return CargoDeliveryPadStatus.Ready;
 
         foreach (var container in manager.Containers.Values)

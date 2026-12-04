@@ -233,6 +233,9 @@ public sealed partial class CargoSystem
 
     private bool CanSell(EntityUid uid, TransformComponent xform)
     {
+        if (_blacklistQuery.HasComponent(uid))
+            return false;
+
         // BlackM edit: start
         // Cargo reserved by a lift must not be sold twice.
         if (HasComp<Content.Shared._BlackM.Cargo.CargoTransitComponent>(uid))
@@ -249,6 +252,9 @@ public sealed partial class CargoSystem
         var children = xform.ChildEnumerator;
         while (children.MoveNext(out var child))
         {
+            if (_blacklistQuery.HasComponent(child))
+                return false;
+
             if (complete && bountyEntities.Contains(child))
                 continue;
 

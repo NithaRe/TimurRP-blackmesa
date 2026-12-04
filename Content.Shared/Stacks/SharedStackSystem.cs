@@ -143,10 +143,23 @@ namespace Content.Shared.Stacks
             if (string.IsNullOrEmpty(recipientStack.StackTypeId) || !recipientStack.StackTypeId.Equals(donorStack.StackTypeId))
                 return false;
 
+            if (!CanMergeStacks(donor, recipient))
+                return false;
+
             transferred = Math.Min(donorStack.Count, GetAvailableSpace(recipientStack));
             SetCount(donor, donorStack.Count - transferred, donorStack);
             SetCount(recipient, recipientStack.Count + transferred, recipientStack);
             return transferred > 0;
+        }
+
+        private bool CanMergeStacks(EntityUid donor, EntityUid recipient)
+        {
+            var attempt = new StackMergeAttemptEvent(donor, recipient);
+            RaiseLocalEvent(donor, ref attempt);
+            if (attempt.Cancelled)
+                return false;
+            RaiseLocalEvent(recipient, ref attempt);
+            return !attempt.Cancelled;
         }
 
         /// <summary>
@@ -369,6 +382,9 @@ namespace Content.Shared.Stacks
                 return false;
 
             if (insertStack.StackTypeId != targetStack.StackTypeId)
+                return false;
+
+            if (!CanMergeStacks(insertEnt, targetEnt))
                 return false;
 
             var available = GetAvailableSpace(targetStack);

@@ -1,0 +1,192 @@
+﻿# Contract contents are not accessible through ordinary crate storage.
+- type: entity
+  parent: BaseStructureDynamic
+  id: CargoWorkshopShipment
+  name: sealed industrial shipment
+  description: A sealed consignment of finished industrial products.
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/Crates/generic.rsi
+    noRot: true
+    layers:
+    - state: base
+    - state: closed
+  - type: Icon
+    sprite: Structures/Storage/Crates/generic.rsi
+    state: icon
+  - type: Transform
+    noRot: true
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 50
+        mask:
+        - CrateMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: CargoIndustrialShipment
+  - type: CargoSellBlacklist
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: ContainerContainer
+    containers:
+      workshop-shipment: !type:Container
+  - type: StaticPrice
+    price: 0
+  - type: Tag
+    tags:
+    - Crate
+
+# Delivery contents are inserted by CargoWorkshopSystem after arrival.
+- type: entity
+  parent: CrateGeneric
+  id: CargoWorkshopSupplyCrate
+  name: workshop supply crate
+  description: A delivery crate for industrial workshop supplies.
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: CargoWorkshopSupplyCrate
+  id: CargoWorkshopStarter
+  name: workshop starter resource crate
+  description: Two mechanical scrap lots, two electronic scrap lots and one spent accumulator.
+  components:
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - CargoWorkshopMechanicalScrap
+      - CargoWorkshopMechanicalScrap
+      - CargoWorkshopElectronicScrap
+      - CargoWorkshopElectronicScrap
+      - CargoWorkshopSpentAccumulator
+
+- type: entity
+  abstract: true
+  parent: BaseFlatpack
+  id: CargoWorkshopFlatpackBase
+  components:
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopDisassemblerFlatpack
+  name: industrial disassembler flatpack
+  description: A flatpack containing an industrial disassembler.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopDisassembler
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopPressFlatpack
+  name: workshop press flatpack
+  description: A flatpack containing a workshop press.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopPress
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopExtruderFlatpack
+  name: workshop extruder flatpack
+  description: A flatpack containing a workshop extruder.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopExtruder
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopAssemblyBenchFlatpack
+  name: industrial assembly bench flatpack
+  description: A flatpack containing an industrial assembly bench.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopAssemblyBench
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopSeparatorFlatpack
+  name: workshop separator flatpack
+  description: A flatpack containing a workshop separator.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopSeparator
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopPackingStationFlatpack
+  name: contract packing station flatpack
+  description: A flatpack containing a contract packing station.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopPackingStation
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopSorterFlatpack
+  name: workshop sorter flatpack
+  description: A flatpack containing a workshop sorter.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopSorter
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopBufferFlatpack
+  name: workshop buffer flatpack
+  description: A flatpack containing a workshop buffer.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopBuffer
+
+- type: entity
+  parent: CargoWorkshopFlatpackBase
+  id: CargoWorkshopTerminalFlatpack
+  name: workshop terminal flatpack
+  description: A flatpack containing a workshop terminal.
+  components:
+  - type: Flatpack
+    entity: CargoWorkshopTerminal
+
+- type: entity
+  parent: CargoWorkshopSupplyCrate
+  id: CargoWorkshopMachineBundle
+  name: workshop machine bundle
+  description: Packed workshop machinery, a control lever and six conveyor assemblies.
+  components:
+  - type: ContainerFill
+    containers:
+      entity_storage:
+      - CargoWorkshopDisassemblerFlatpack
+      - CargoWorkshopPressFlatpack
+      - CargoWorkshopExtruderFlatpack
+      - CargoWorkshopAssemblyBenchFlatpack
+      - CargoWorkshopSeparatorFlatpack
+      - CargoWorkshopPackingStationFlatpack
+      - CargoWorkshopSorterFlatpack
+      - CargoWorkshopBufferFlatpack
+      - TwoWayLever
+      - ConveyorBeltAssembly
+      - ConveyorBeltAssembly
+      - ConveyorBeltAssembly
+      - ConveyorBeltAssembly
+      - ConveyorBeltAssembly
+      - ConveyorBeltAssembly

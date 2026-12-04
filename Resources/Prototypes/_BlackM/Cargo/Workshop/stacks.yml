@@ -1,0 +1,59 @@
+﻿- type: stack
+  id: CargoWorkshopMechanicalScrap
+  name: ent-CargoWorkshopMechanicalScrap
+  spawn: CargoWorkshopMechanicalScrap
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopElectronicScrap
+  name: ent-CargoWorkshopElectronicScrap
+  spawn: CargoWorkshopElectronicScrap
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopSpentAccumulator
+  name: ent-CargoWorkshopSpentAccumulator
+  spawn: CargoWorkshopSpentAccumulator
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopMetalBlank
+  name: ent-CargoWorkshopMetalBlank
+  spawn: CargoWorkshopMetalBlank
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopPolymerBlank
+  name: ent-CargoWorkshopPolymerBlank
+  spawn: CargoWorkshopPolymerBlank
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopContactBlock
+  name: ent-CargoWorkshopContactBlock
+  spawn: CargoWorkshopContactBlock
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopCableDrum
+  name: ent-CargoWorkshopCableDrum
+  spawn: CargoWorkshopCableDrum
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopMountingKit
+  name: ent-CargoWorkshopMountingKit
+  spawn: CargoWorkshopMountingKit
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopFilterCartridge
+  name: ent-CargoWorkshopFilterCartridge
+  spawn: CargoWorkshopFilterCartridge
+  maxCount: 50
+
+- type: stack
+  id: CargoWorkshopAccumulator
+  name: ent-CargoWorkshopAccumulator
+  spawn: CargoWorkshopAccumulator
+  maxCount: 50

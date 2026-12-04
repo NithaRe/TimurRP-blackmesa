@@ -1,0 +1,332 @@
+﻿# Industrial lots intentionally have no native material, recycling or generic sale value.
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: CargoWorkshopLot
+  components:
+  - type: Item
+    size: Normal
+  - type: Appearance
+  - type: StaticPrice
+    price: 0
+  - type: CargoSellBlacklist
+
+- type: cargoWorkshopCommodity
+  id: MechanicalScrap
+  entity: CargoWorkshopMechanicalScrap
+  purchasePrice: 140
+  stock: 20
+  product: false
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopMechanicalScrap
+  name: mechanical scrap lot
+  description: Sorted mechanical salvage for industrial recovery.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Scrap/generic.rsi
+    state: metal-2
+  - type: Stack
+    stackType: CargoWorkshopMechanicalScrap
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: MechanicalScrap
+
+- type: cargoWorkshopCommodity
+  id: ElectronicScrap
+  entity: CargoWorkshopElectronicScrap
+  purchasePrice: 250
+  stock: 20
+  product: false
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopElectronicScrap
+  name: electronic scrap lot
+  description: Discarded electronics containing metal, polymer and recoverable contacts.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Scrap/generic.rsi
+    state: junk-pai
+  - type: Stack
+    stackType: CargoWorkshopElectronicScrap
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: ElectronicScrap
+
+- type: cargoWorkshopCommodity
+  id: SpentAccumulator
+  entity: CargoWorkshopSpentAccumulator
+  purchasePrice: 190
+  stock: 20
+  product: false
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopSpentAccumulator
+  name: spent industrial accumulator
+  description: A depleted industrial accumulator awaiting restoration or disassembly.
+  components:
+  - type: Sprite
+    sprite: Objects/Power/power_cells.rsi
+    state: medium
+    color: "#858585"
+  - type: Stack
+    stackType: CargoWorkshopSpentAccumulator
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: SpentAccumulator
+
+- type: cargoWorkshopCommodity
+  id: MetalBlank
+  entity: CargoWorkshopMetalBlank
+  purchasePrice: 0
+  stock: 0
+  product: false
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopMetalBlank
+  name: metal blank lot
+  description: Prepared metal blanks reserved for workshop production.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/metal.rsi
+    state: steel
+  - type: Stack
+    stackType: CargoWorkshopMetalBlank
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: MetalBlank
+
+- type: cargoWorkshopCommodity
+  id: PolymerBlank
+  entity: CargoWorkshopPolymerBlank
+  purchasePrice: 0
+  stock: 0
+  product: false
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopPolymerBlank
+  name: polymer blank lot
+  description: Prepared polymer blanks reserved for workshop production.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Sheets/other.rsi
+    state: plastic
+    color: "#a3d8d0"
+  - type: Stack
+    stackType: CargoWorkshopPolymerBlank
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: PolymerBlank
+
+- type: cargoWorkshopCommodity
+  id: ContactBlock
+  entity: CargoWorkshopContactBlock
+  purchasePrice: 0
+  stock: 0
+  product: false
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopContactBlock
+  name: contact block lot
+  description: Recovered conductive contacts for industrial assembly.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: cart_connector
+  - type: Stack
+    stackType: CargoWorkshopContactBlock
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: ContactBlock
+
+- type: cargoWorkshopCommodity
+  id: CableDrum
+  entity: CargoWorkshopCableDrum
+  purchasePrice: 0
+  stock: 0
+  product: true
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopCableDrum
+  name: industrial cable drum
+  description: A finished, inspected cable lot packed for a workshop contract.
+  components:
+  - type: Sprite
+    sprite: _BlackM/Objects/Materials/workshop_products.rsi
+    state: cable-drum
+  - type: Stack
+    stackType: CargoWorkshopCableDrum
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: CableDrum
+
+- type: cargoWorkshopCommodity
+  id: MountingKit
+  entity: CargoWorkshopMountingKit
+  purchasePrice: 0
+  stock: 0
+  product: true
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopMountingKit
+  name: industrial mounting kit
+  description: A finished kit of mounting hardware and polymer fittings.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/parts.rsi
+    state: rods_4
+  - type: Stack
+    stackType: CargoWorkshopMountingKit
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: MountingKit
+
+- type: cargoWorkshopCommodity
+  id: FilterCartridge
+  entity: CargoWorkshopFilterCartridge
+  purchasePrice: 0
+  stock: 0
+  product: true
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopFilterCartridge
+  name: industrial filter cartridge
+  description: A finished metal-cased polymer filter cartridge.
+  components:
+  - type: Sprite
+    sprite: Objects/Materials/Scrap/generic.rsi
+    state: tube-g
+  - type: Stack
+    stackType: CargoWorkshopFilterCartridge
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: FilterCartridge
+
+- type: cargoWorkshopCommodity
+  id: Accumulator
+  entity: CargoWorkshopAccumulator
+  purchasePrice: 0
+  stock: 0
+  product: true
+
+- type: entity
+  parent: CargoWorkshopLot
+  id: CargoWorkshopAccumulator
+  name: industrial accumulator
+  description: A tested industrial accumulator packaged as a contract product.
+  components:
+  - type: Sprite
+    sprite: Objects/Power/power_cells.rsi
+    state: high
+  - type: Stack
+    stackType: CargoWorkshopAccumulator
+    count: 1
+  - type: CargoIndustrialLot
+    commodity: Accumulator
+
+- type: cargoWorkshopCommodity
+  id: Steel
+  entity: SheetSteel1
+  native: true
+  inputStack: Steel
+  stock: 0
+
+- type: cargoWorkshopCommodity
+  id: Plastic
+  entity: SheetPlastic1
+  native: true
+  inputStack: Plastic
+  stock: 0
+
+- type: cargoWorkshopCommodity
+  id: Silver
+  entity: IngotSilver1
+  native: true
+  stock: 0
+
+# Native supplies spawn actual equipment directly, not industrial lots.
+- type: cargoWorkshopCommodity
+  id: ConveyorAssembly
+  entity: ConveyorBeltAssembly
+  native: true
+  purchasePrice: 100
+  stock: 20
+
+- type: cargoWorkshopCommodity
+  id: ConveyorControl
+  entity: TwoWayLever
+  native: true
+  purchasePrice: 150
+  stock: 4
+
+- type: cargoWorkshopCommodity
+  id: MachineDisassembler
+  entity: CargoWorkshopDisassemblerFlatpack
+  native: true
+  purchasePrice: 1800
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachinePress
+  entity: CargoWorkshopPressFlatpack
+  native: true
+  purchasePrice: 2000
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachineExtruder
+  entity: CargoWorkshopExtruderFlatpack
+  native: true
+  purchasePrice: 1800
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachineAssemblyBench
+  entity: CargoWorkshopAssemblyBenchFlatpack
+  native: true
+  purchasePrice: 2200
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachineSeparator
+  entity: CargoWorkshopSeparatorFlatpack
+  native: true
+  purchasePrice: 2500
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachinePackingStation
+  entity: CargoWorkshopPackingStationFlatpack
+  native: true
+  purchasePrice: 1400
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachineSorter
+  entity: CargoWorkshopSorterFlatpack
+  native: true
+  purchasePrice: 800
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachineBuffer
+  entity: CargoWorkshopBufferFlatpack
+  native: true
+  purchasePrice: 700
+  stock: 2
+
+- type: cargoWorkshopCommodity
+  id: MachineTerminal
+  entity: CargoWorkshopTerminalFlatpack
+  native: true
+  purchasePrice: 900
+  stock: 2
