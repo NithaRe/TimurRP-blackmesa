@@ -1,0 +1,21 @@
+- type: entity
+  parent: [ClothingHeadHelmetArmoredBase, BaseSecurityContraband]
+  id: ClothingHeadHelmetCombineBlackM
+  name: шлем солдата Надзора
+  description: Герметичный шлем с голубым визором.
+  components:
+  - type: Sprite
+    sprite: _BlackM/Clothing/Head/Helmets/combine_helmet.rsi
+    layers:
+    - state: icon
+    - state: icon-glow
+      shader: unshaded
+  - type: Clothing
+    sprite: _BlackM/Clothing/Head/Helmets/combine_helmet.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+      - state: equipped-HELMET-glow
+        shader: unshaded
+  - type: IdentityBlocker
+  - type: CombineVisor

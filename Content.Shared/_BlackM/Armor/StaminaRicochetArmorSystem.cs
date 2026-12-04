@@ -34,8 +34,8 @@ public sealed partial class StaminaRicochetArmorSystem : EntitySystem
     {
         base.Initialize();
 
-        Subs.SubscribeWithRelay<StaminaRicochetArmorComponent, ProjectileReflectAttemptEvent>(OnProjectileReflectAttempt, baseEvent: false, held: false);
-        Subs.SubscribeWithRelay<StaminaRicochetArmorComponent, HitScanReflectAttemptEvent>(OnHitscanReflectAttempt, baseEvent: false, held: false);
+        Subs.SubscribeWithRelay<StaminaRicochetArmorComponent, ProjectileReflectAttemptEvent>(OnProjectileReflectAttempt, held: false);
+        Subs.SubscribeWithRelay<StaminaRicochetArmorComponent, HitScanReflectAttemptEvent>(OnHitscanReflectAttempt, held: false);
         SubscribeLocalEvent<StaminaRicochetArmorComponent, ExaminedEvent>(OnExamined);
     }
 
@@ -64,6 +64,12 @@ public sealed partial class StaminaRicochetArmorSystem : EntitySystem
 
     private bool TryGetWearer(Entity<StaminaRicochetArmorComponent> armor, out EntityUid wearer)
     {
+        if (armor.Comp.Innate)
+        {
+            wearer = armor.Owner;
+            return true;
+        }
+
         wearer = default;
 
         if (!_inventory.TryGetContainingSlot(armor.Owner, out var slot)

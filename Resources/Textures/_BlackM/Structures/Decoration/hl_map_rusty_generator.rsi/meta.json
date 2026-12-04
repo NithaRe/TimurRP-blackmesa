@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Mojave Sun 13, contributed by ProfessorPopoff. Frames extracted from https://github.com/Mojave-Sun/mojave-sun-13/blob/d09e0f9f7c5abc9f3e78299c925de540843586b2/mojave/icons/structure/32x48_machinery.dmi",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "generator_rust"
+    },
+    {
+      "name": "generator_rust_destroyed"
+    }
+  ]
+}

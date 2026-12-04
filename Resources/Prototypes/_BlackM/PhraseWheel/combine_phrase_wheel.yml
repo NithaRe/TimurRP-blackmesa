@@ -1,0 +1,66 @@
+- type: phraseWheelCategory
+  id: Combine
+  name: Альянс
+  icon: /Textures/_BlackM/Interface/PhraseWheel/combine.png
+  color: "#3fb6ff"
+  order: 5
+
+- type: phraseWheelEntry
+  id: PhraseCombineMoveIn
+  text: "*неразборчиво *"
+  chatType: Speak
+  label: "*неразборчиво *"
+  category: Combine
+  order: 0
+  icon: /Textures/_BlackM/Interface/PhraseWheel/combine.png
+  sound: /Audio/_BlackM/Combine/Lines/move_in.ogg
+
+- type: phraseWheelEntry
+  id: PhraseCombineOutbreak
+  text: "*неразборчиво *"
+  chatType: Speak
+  label: "*неразборчиво *"
+  category: Combine
+  order: 1
+  icon: /Textures/_BlackM/Interface/PhraseWheel/combine.png
+  sound: /Audio/_BlackM/Combine/Lines/outbreak.ogg
+
+- type: phraseWheelEntry
+  id: PhraseCombineSectorOverrun
+  text: "*неразборчиво *"
+  chatType: Speak
+  label: "*неразборчиво *"
+  category: Combine
+  order: 2
+  icon: /Textures/_BlackM/Interface/PhraseWheel/combine.png
+  sound: /Audio/_BlackM/Combine/Lines/sector_overrun.ogg
+
+- type: phraseWheelEntry
+  id: PhraseCombineTargetCompromised
+  text: "*неразборчиво *"
+  chatType: Speak
+  label: "*неразборчиво *"
+  category: Combine
+  order: 3
+  icon: /Textures/_BlackM/Interface/PhraseWheel/combine.png
+  sound: /Audio/_BlackM/Combine/Lines/target_compromised.ogg
+
+- type: phraseWheelEntry
+  id: PhraseCombineTeamDown
+  text: "*неразборчиво *"
+  chatType: Speak
+  label: "*неразборчиво *"
+  category: Combine
+  order: 4
+  icon: /Textures/_BlackM/Interface/PhraseWheel/combine.png
+  sound: /Audio/_BlackM/Combine/Lines/team_down.ogg
+
+- type: phraseWheelEntry
+  id: PhraseCombineRadio
+  text: "*неразборчиво *"
+  chatType: Speak
+  label: "*неразборчиво *"
+  category: Combine
+  order: 5
+  icon: /Textures/_BlackM/Interface/PhraseWheel/combine.png
+  sound: /Audio/_BlackM/Combine/Lines/radio_chatter.ogg

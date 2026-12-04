@@ -16,6 +16,9 @@ public sealed partial class StaminaRicochetArmorComponent : Component
     public SlotFlags SlotFlags = SlotFlags.OUTERCLOTHING;
 
     [DataField]
+    public bool Innate;
+
+    [DataField]
     public TargetBodyPart? ProtectedParts;
 
     [DataField, AutoNetworkedField]

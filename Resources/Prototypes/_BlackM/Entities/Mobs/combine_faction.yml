@@ -1,0 +1,7 @@
+- type: npcFaction
+  id: BlackMCombine
+  friendly:
+  - BlackMCombine
+  hostile:
+  - NanoTrasen
+  - BlackMXen

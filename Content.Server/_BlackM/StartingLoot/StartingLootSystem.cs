@@ -1,4 +1,6 @@
 using System.Linq;
+using Content.Server._BlackM.Elevator;
+using Content.Shared._BlackM.Elevator;
 using Content.Shared._BlackM.StartingLoot;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
@@ -6,6 +8,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Network;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 
@@ -29,6 +32,7 @@ public sealed partial class StartingLootSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnSpawnComplete);
+        SubscribeLocalEvent<StartingLootPendingComponent, BlackMArrivalDriveFinishedEvent>(OnArrivalDriveFinished);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
     }
 
@@ -51,6 +55,25 @@ public sealed partial class StartingLootSystem : EntitySystem
         if (!_givenThisRound.Add(ev.Player.UserId))
             return;
 
+        if (HasComp<BlackMArrivalDriveRiderComponent>(ev.Mob))
+        {
+            EnsureComp<StartingLootPendingComponent>(ev.Mob);
+            return;
+        }
+
+        RollLoot(ev.Mob, ev.Player);
+    }
+
+    private void OnArrivalDriveFinished(Entity<StartingLootPendingComponent> ent, ref BlackMArrivalDriveFinishedEvent args)
+    {
+        RemComp<StartingLootPendingComponent>(ent);
+
+        TryComp(ent, out ActorComponent? actor);
+        RollLoot(ent, actor?.PlayerSession);
+    }
+
+    private void RollLoot(EntityUid mob, ICommonSession? session)
+    {
         if (!_proto.TryIndex<StartingLootPoolPrototype>(PoolId, out var pool))
             return;
 
@@ -67,10 +90,11 @@ public sealed partial class StartingLootSystem : EntitySystem
             var pick = PickWeighted(bag);
             bag.Remove(pick);
             results.Add(pick.Id);
-            GiveItem(ev.Mob, pick.Id);
+            GiveItem(mob, pick.Id);
         }
 
-        RaiseNetworkEvent(new StartingLootRolledEvent(results), ev.Player);
+        if (session != null)
+            RaiseNetworkEvent(new StartingLootRolledEvent(results), session);
     }
 
     private StartingLootEntry PickWeighted(List<StartingLootEntry> list)
@@ -102,3 +126,6 @@ public sealed partial class StartingLootSystem : EntitySystem
         _hands.PickupOrDrop(mob, item);
     }
 }
+
+[RegisterComponent]
+public sealed partial class StartingLootPendingComponent : Component;

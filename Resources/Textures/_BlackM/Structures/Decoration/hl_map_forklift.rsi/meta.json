@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Made by MaxxOrion for Nuclear 14: https://github.com/Vault-Overseers/nuclear-14/blob/6f5af58557587770d1c3a5e34a928a2cb19e4796/Resources/Textures/_Nuclear14/Structures/Misc/forklifts.rsi/yellowforklift.png",
+  "size": {
+    "x": 101,
+    "y": 56
+  },
+  "states": [
+    {
+      "name": "yellowforklift",
+      "directions": 4
+    }
+  ]
+}

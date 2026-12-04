@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Artwork from tgstation13, modified by ErhardSteinhauer for Frontier Station 14. Selected notice layers composited for Black Mesa. https://github.com/new-frontiers-14/frontier-station-14/tree/093f80a13a27ee5b9be109459593a47a649d82a3/Resources/Textures/_NF/Structures/Wallmounts/notice_board.rsi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base",
+      "directions": 4
+    },
+    {
+      "name": "posted",
+      "directions": 4
+    }
+  ]
+}

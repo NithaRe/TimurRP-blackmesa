@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "CM-SS13 development team. Frame extracted and trimmed to visible pixels from https://github.com/cmss13-devs/cmss13/blob/dd8f07ea105d5cd0d3297ea556678cda6caf4657/icons/obj/structures/props/natural/huge_canyon.dmi",
+  "size": {
+    "x": 192,
+    "y": 103
+  },
+  "states": [
+    {
+      "name": "canyon_wall_short"
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 using System.Numerics;
+using Robust.Shared.GameStates;
 using Robust.Shared.Maths;
 
 namespace Content.Shared._BlackM.WalkBob;
 
-// Tiles (1 px = 0.03125), degrees.
-[RegisterComponent]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class WalkBobComponent : Component
 {
     [DataField]
@@ -109,6 +109,7 @@ public sealed partial class WalkBobComponent : Component
     [DataField]
     public float ThrowDuration = 0.4f;
 
+    [AutoNetworkedField]
     public float? VisualSpeedOverride;
 
     public float Phase;

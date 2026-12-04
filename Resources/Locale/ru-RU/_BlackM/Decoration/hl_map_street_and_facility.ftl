@@ -1,0 +1,14 @@
+ent-BlackMDecorTreePlanter = дерево в бетонной клумбе
+ent-BlackMDecorTreePlanterNarrow = узкое дерево в бетонной клумбе
+ent-BlackMDecorStreetlight = уличный фонарь
+ent-BlackMDecorStreetlightBroken = разбитый уличный фонарь
+ent-BlackMDecorFilingCabinet = архивный шкаф
+ent-BlackMDecorFilingCabinetOpen = открытый архивный шкаф
+ent-BlackMDecorTallCabinet = высокий шкаф
+ent-BlackMDecorNoticeBoard = пустая доска объявлений
+ent-BlackMDecorNoticeBoardPosted = доска с объявлениями
+ent-BlackMDecorRoadStop = дорожный знак «Стоп»
+ent-BlackMDecorRoadRailCrossing = знак железнодорожного переезда
+ent-BlackMDecorRoadBusStop = знак автобусной остановки
+ent-BlackMDecorSpecimenPod = настенные капсулы с образцами
+ent-BlackMDecorSpecimenPodEmpty = пустые настенные капсулы

@@ -1,0 +1,89 @@
+- type: soundCollection
+  id: CombineFootstepsBlackM
+  files:
+  - /Audio/_BlackM/Combine/Footsteps/step1.ogg
+  - /Audio/_BlackM/Combine/Footsteps/step2.ogg
+  - /Audio/_BlackM/Combine/Footsteps/step3.ogg
+  - /Audio/_BlackM/Combine/Footsteps/step4.ogg
+  - /Audio/_BlackM/Combine/Footsteps/step5.ogg
+
+- type: soundCollection
+  id: CombineHitBlackM
+  files:
+  - /Audio/_BlackM/Combine/Hit/hit1.ogg
+  - /Audio/_BlackM/Combine/Hit/hit2.ogg
+  - /Audio/_BlackM/Combine/Hit/hit3.ogg
+  - /Audio/_BlackM/Combine/Hit/hit4.ogg
+
+- type: soundCollection
+  id: CombineDeathBlackM
+  files:
+  - /Audio/_BlackM/Combine/Death/death1.ogg
+  - /Audio/_BlackM/Combine/Death/death2.ogg
+
+- type: soundCollection
+  id: CombineArrivalBlackM
+  files:
+  - /Audio/_BlackM/Combine/Lines/outbreak.ogg
+  - /Audio/_BlackM/Combine/Lines/sector_overrun.ogg
+  - /Audio/_BlackM/Combine/Lines/move_in.ogg
+
+- type: soundCollection
+  id: CombineBarkVoiceBlackM
+  files:
+  - /Audio/_BlackM/Barks/Combine/syl_01.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_02.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_03.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_04.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_05.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_06.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_07.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_08.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_09.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_10.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_11.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_12.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_13.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_14.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_15.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_16.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_17.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_18.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_19.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_20.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_21.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_22.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_23.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_24.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_25.ogg
+  - /Audio/_BlackM/Barks/Combine/syl_26.ogg
+
+- type: soundCollection
+  id: CombineBarkHeavyBlackM
+  files:
+  - /Audio/_BlackM/Barks/Combine/heavy_01.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_02.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_03.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_04.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_05.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_06.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_07.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_08.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_09.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_10.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_11.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_12.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_13.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_14.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_15.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_16.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_17.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_18.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_19.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_20.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_21.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_22.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_23.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_24.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_25.ogg
+  - /Audio/_BlackM/Barks/Combine/heavy_26.ogg

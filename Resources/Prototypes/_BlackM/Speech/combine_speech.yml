@@ -1,0 +1,9 @@
+- type: speechSounds
+  id: CombineRadioBlackM
+  saySound:
+    path: /Audio/_BlackM/Combine/Radio/click.ogg
+  askSound:
+    path: /Audio/_BlackM/Combine/Radio/click.ogg
+  exclaimSound:
+    path: /Audio/_BlackM/Combine/Radio/click.ogg
+  variation: 0.08
