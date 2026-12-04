@@ -125,6 +125,12 @@ namespace Content.Shared.Preferences
         [DataField]
         public string FlavorText { get; set; } = string.Empty;
 
+        [DataField]
+        public bool AutomaticAppearance { get; set; } = true;
+
+        [DataField]
+        public string GeneralDescription { get; set; } = string.Empty;
+
         /// <summary>
         /// Associated <see cref="SpeciesPrototype"/> for this profile.
         /// </summary>
@@ -262,6 +268,8 @@ namespace Content.Shared.Preferences
         // other.BarkVoice) // Goob Station - Barks // CorvaxGoob-Revert : DB conflicts
         {
             Bark = other.Bark.Clone(); // BlackM bark
+            AutomaticAppearance = other.AutomaticAppearance;
+            GeneralDescription = other.GeneralDescription;
             CivilianClothing = other.CivilianClothing; // blackm civilian
             CivilianClothingSeed = other.CivilianClothingSeed; // blackm civilian
         }
@@ -375,6 +383,16 @@ namespace Content.Shared.Preferences
         public HumanoidCharacterProfile WithFlavorText(string flavorText)
         {
             return new(this) { FlavorText = flavorText };
+        }
+
+        public HumanoidCharacterProfile WithAutomaticAppearance(bool automatic)
+        {
+            return new(this) { AutomaticAppearance = automatic };
+        }
+
+        public HumanoidCharacterProfile WithGeneralDescription(string description)
+        {
+            return new(this) { GeneralDescription = description };
         }
 
         public HumanoidCharacterProfile WithAge(int age)
@@ -600,6 +618,8 @@ namespace Content.Shared.Preferences
             if (CivilianClothing != other.CivilianClothing) return false; // blackm civilian
             if (CivilianClothingSeed != other.CivilianClothingSeed) return false; // blackm civilian
             if (FlavorText != other.FlavorText) return false;
+            if (AutomaticAppearance != other.AutomaticAppearance) return false;
+            if (GeneralDescription != other.GeneralDescription) return false;
             if (!Bark.Equals(other.Bark)) return false; // BlackM bark
             return Appearance.MemberwiseEquals(other.Appearance);
         }
@@ -681,16 +701,10 @@ namespace Content.Shared.Preferences
             }
 
 
-            string flavortext;
-            var maxFlavorTextLength = configManager.GetCVar(CCVars.MaxFlavorTextLength);
-            if (FlavorText.Length > maxFlavorTextLength)
-            {
-                flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText)[..maxFlavorTextLength];
-            }
-            else
-            {
-                flavortext = FormattedMessage.RemoveMarkupOrThrow(FlavorText);
-            }
+            var maxFlavorTextLength = Math.Max(0, Math.Min(configManager.GetCVar(CCVars.MaxFlavorTextLength),
+                Content.Shared._BlackM.CharacterDescription.AppearanceDescriptionSystem.MaximumTextLength));
+            var flavortext = Content.Shared._BlackM.CharacterDescription.AppearanceDescriptionSystem.SanitizeText(FlavorText, maxFlavorTextLength);
+            var generalDescription = Content.Shared._BlackM.CharacterDescription.AppearanceDescriptionSystem.SanitizeText(GeneralDescription, maxFlavorTextLength);
 
             var appearance = HumanoidCharacterAppearance.EnsureValid(Appearance, Species, Sex, sponsorPrototypes); // CorvaxGoob-Sponsors
 
@@ -740,6 +754,7 @@ namespace Content.Shared.Preferences
 
             Name = name;
             FlavorText = flavortext;
+            GeneralDescription = generalDescription;
             Age = age;
             // Height = height; // Goobstation: port EE height/width sliders // CorvaxGoob-Clearing
             // Width = width; // Goobstation: port EE height/width sliders // CorvaxGoob-Clearing
@@ -874,6 +889,8 @@ namespace Content.Shared.Preferences
             hashCode.Add(_loadouts);
             hashCode.Add(Name);
             hashCode.Add(FlavorText);
+            hashCode.Add(AutomaticAppearance);
+            hashCode.Add(GeneralDescription);
             hashCode.Add(Species);
             // hashCode.Add(Height); // Goobstation: port EE height/width sliders // CorvaxGoob-Clearing
             // hashCode.Add(Width); // Goobstation: port EE height/width sliders // CorvaxGoob-Clearing

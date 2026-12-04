@@ -1029,10 +1029,19 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("flavor_text");
 
+                    b.Property<bool>("AutomaticAppearance")
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("automatic_appearance");
+
                     b.Property<string>("Gender")
                         .IsRequired()
                         .HasColumnType("TEXT")
                         .HasColumnName("gender");
+
+                    b.Property<string>("GeneralDescription")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("general_description");
 
                     b.Property<string>("HairColor")
                         .IsRequired()
