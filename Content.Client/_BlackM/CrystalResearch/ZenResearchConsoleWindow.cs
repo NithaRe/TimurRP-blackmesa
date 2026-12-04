@@ -286,7 +286,7 @@ public sealed class ZenResearchConsoleWindow : DefaultWindow
                 ("seconds", supply.Seconds)));
             _confirm.Text = Loc.GetString("zen-research-ui-order", ("cost", supply.Cost));
             _confirm.Disabled = !ready || supply.Stock <= 0 || _state.Points < supply.Cost ||
-                                _state.Deliveries.Count(d => !d.Delivered) >= 5;
+                                _state.Deliveries.Count(d => !d.Delivered) >= ZenResearchConsoleComponent.MaximumPendingOrders;
         }
         else
         {

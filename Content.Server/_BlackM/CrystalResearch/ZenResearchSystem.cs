@@ -135,7 +135,8 @@ public sealed class ZenResearchSystem : EntitySystem
         else
         {
             if (!_prototypes.TryIndex<ZenResearchSupplyPrototype>(args.Id, out var supply) || supply.Cost <= 0 ||
-                serverComp.Points < supply.Cost || research.Deliveries.Count(d => !d.Delivered) >= 5 ||
+                serverComp.Points < supply.Cost ||
+                research.Deliveries.Count(d => !d.Delivered) >= ZenResearchConsoleComponent.MaximumPendingOrders ||
                 research.Purchased.GetValueOrDefault(supply.ID) >= supply.Stock)
                 return;
             _research.ModifyServerPoints(server.Value, -supply.Cost, serverComp);

@@ -4,7 +4,10 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._BlackM.CrystalResearch;
 
 [RegisterComponent, NetworkedComponent]
-public sealed partial class ZenResearchConsoleComponent : Component;
+public sealed partial class ZenResearchConsoleComponent : Component
+{
+    public const int MaximumPendingOrders = 10;
+}
 
 [Prototype("zenResearchPerk")]
 public sealed partial class ZenResearchPerkPrototype : IPrototype

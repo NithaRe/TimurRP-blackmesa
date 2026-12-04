@@ -45,21 +45,21 @@
   name: zen-research-supply-steel
   product: SheetSteel
   cost: 4000
-  stock: 5
+  stock: 10
 
 - type: zenResearchSupply
   id: ZenSupplyGlass
   name: zen-research-supply-glass
   product: SheetGlass
   cost: 3500
-  stock: 5
+  stock: 10
 
 - type: zenResearchSupply
   id: ZenSupplyPlastic
   name: zen-research-supply-plastic
   product: SheetPlastic
   cost: 5000
-  stock: 4
+  stock: 8
 
 - type: zenResearchSupply
   id: ZenSupplyMedicine
@@ -67,7 +67,7 @@
   name: zen-research-supply-medicine
   product: MedkitFilled
   cost: 3000
-  stock: 5
+  stock: 10
 
 - type: zenResearchSupply
   id: ZenSupplySerum
@@ -75,7 +75,7 @@
   name: zen-research-supply-serum
   product: XenInfectionSerumAutoInjector
   cost: 2500
-  stock: 4
+  stock: 8
 
 - type: zenResearchSupply
   id: ZenSupplyAmmunition
@@ -83,14 +83,72 @@
   name: zen-research-supply-ammunition
   product: BoxMagazineRifle
   cost: 9000
+  stock: 4
+  deliveryTime: 60
+
+- type: zenResearchSupply
+  id: ZenSupplyGlock
+  category: Armory
+  name: zen-research-supply-glock
+  product: WeaponPistolBlackMGlock17
+  cost: 9000
   stock: 2
   deliveryTime: 60
 
 - type: zenResearchSupply
-  id: ZenSupplyWeapon
+  id: ZenSupplyM16
   category: Armory
-  name: zen-research-supply-weapon
-  product: WeaponLaserGun
+  name: zen-research-supply-m16
+  product: WeaponRifleBlackMM16
   cost: 18000
   stock: 2
   deliveryTime: 90
+
+- type: zenResearchSupply
+  id: ZenSupplyReinforcedGlass
+  name: zen-research-supply-reinforced-glass
+  product: SheetRGlass
+  cost: 6000
+  stock: 6
+
+- type: zenResearchSupply
+  id: ZenSupplyPlasteel
+  name: zen-research-supply-plasteel
+  product: SheetPlasteel
+  cost: 9000
+  stock: 4
+
+- type: zenResearchSupply
+  id: ZenSupplyGold
+  name: zen-research-supply-gold
+  product: IngotGold
+  cost: 12000
+  stock: 4
+
+- type: zenResearchSupply
+  id: ZenSupplySilver
+  name: zen-research-supply-silver
+  product: IngotSilver
+  cost: 10000
+  stock: 6
+
+- type: zenResearchSupply
+  id: ZenSupplyPlasma
+  name: zen-research-supply-plasma
+  product: SheetPlasma
+  cost: 8000
+  stock: 4
+
+- type: zenResearchSupply
+  id: ZenSupplyUranium
+  name: zen-research-supply-uranium
+  product: SheetUranium
+  cost: 10000
+  stock: 4
+
+- type: zenResearchSupply
+  id: ZenSupplyCloth
+  name: zen-research-supply-cloth
+  product: MaterialCloth
+  cost: 2500
+  stock: 6
