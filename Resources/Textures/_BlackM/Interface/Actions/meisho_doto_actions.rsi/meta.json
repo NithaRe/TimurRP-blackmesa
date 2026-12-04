@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "blackm.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cheer"
+    },
+    {
+      "name": "charge"
+    },
+    {
+      "name": "hug"
+    },
+    {
+      "name": "carrot"
+    },
+    {
+      "name": "cry"
+    },
+    {
+      "name": "bow"
+    },
+    {
+      "name": "lift"
+    },
+    {
+      "name": "swing"
+    },
+    {
+      "name": "flop"
+    },
+    {
+      "name": "toss"
+    },
+    {
+      "name": "leap"
+    },
+    {
+      "name": "ult"
+    }
+  ]
+}

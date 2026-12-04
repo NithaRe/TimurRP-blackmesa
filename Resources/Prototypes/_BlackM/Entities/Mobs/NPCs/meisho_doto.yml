@@ -1,0 +1,92 @@
+- type: entity
+  name: Meisho Doto
+  parent: [SimpleMobBase, StripableInventoryBase]
+  id: BMMeishoDoto
+  description: A short, clumsy, but very hard-working horse girl.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _BlackM/Mobs/MeishoDoto/meisho_doto.rsi
+    offset: 0,0.5
+    layers:
+    - map: ["doto_body"]
+      state: doto
+  - type: DotoVisuals
+  - type: ActionGrant
+    actions:
+    - ActionBMDotoCheer
+    - ActionBMDotoCharge
+    - ActionBMDotoHug
+    - ActionBMDotoCarrot
+    - ActionBMDotoCry
+    - ActionBMDotoBow
+    - ActionBMDotoLift
+    - ActionBMDotoSwing
+    - ActionBMDotoFlop
+    - ActionBMDotoToss
+    - ActionBMDotoLeap
+    - ActionBMDotoUltimate
+  - type: RotationVisuals
+    defaultRotation: 0
+    horizontalRotation: 0
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 60
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5
+  - type: Inventory
+    speciesId: cat
+    templateId: pet
+  - type: MeleeWeapon
+    angle: 0
+    attackRate: 1.2
+    range: 1.3
+    animation: WeaponArcKick
+    wideAnimation: WeaponArcKick
+    soundHit:
+      path: /Audio/Effects/hit_kick.ogg
+    damage:
+      types:
+        Blunt: 5
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Critical
+      120: Dead
+  - type: InteractionPopup
+    successChance: 1
+    interactSuccessString: petting-success-doto
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+  - type: Grammar
+    attributes:
+      proper: true
+      gender: female
+  - type: GhostRole
+    makeSentient: true
+    allowSpeech: true
+    allowMovement: true
+    name: ghost-role-information-doto-name
+    description: ghost-role-information-doto-description
+    rules: ghost-role-information-sentientanimal-rules
+  - type: GhostTakeoverAvailable
+  - type: Tag
+    tags:
+    - CannotSuicide
+    - DoorBumpOpener
+    - FootstepSound
+  - type: LanguageKnowledge
+    speaks:
+    - TauCetiBasic
+    understands:
+    - TauCetiBasic
