@@ -1092,10 +1092,19 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("flavor_text");
 
+                    b.Property<bool>("AutomaticAppearance")
+                        .HasColumnType("boolean")
+                        .HasColumnName("automatic_appearance");
+
                     b.Property<string>("Gender")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("gender");
+
+                    b.Property<string>("GeneralDescription")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("general_description");
 
                     b.Property<string>("HairColor")
                         .IsRequired()

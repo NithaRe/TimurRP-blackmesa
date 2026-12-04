@@ -430,6 +430,8 @@ namespace Content.Server.Database
                 )  
                 {
                     Bark = new BarkData(barkProto, barkPitch, profile.BarkVariation, barkSpeed, barkMode), // BlackM - Barks
+                    AutomaticAppearance = profile.AutomaticAppearance,
+                    GeneralDescription = profile.GeneralDescription,
                     SpeechColor = string.IsNullOrEmpty(profile.SpeechColor) ? null : Color.TryFromHex(profile.SpeechColor), // BlackM - speech color
                 };
                 }
@@ -446,6 +448,8 @@ namespace Content.Server.Database
 
             profile.CharacterName = humanoid.Name;
             profile.FlavorText = humanoid.FlavorText;
+            profile.AutomaticAppearance = humanoid.AutomaticAppearance;
+            profile.GeneralDescription = humanoid.GeneralDescription;
             profile.Species = humanoid.Species;
             profile.Voice = humanoid.Voice; // CorvaxGoob-TTS
             profile.Age = humanoid.Age;

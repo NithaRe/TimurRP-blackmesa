@@ -31,7 +31,7 @@
   materials:
     AmsCoilComponent: 100
     Steel: 18000
-    Silver: 10000
+    Silver: 5000
 
 - type: latheRecipe
   id: AmsPartLens #BlackM
@@ -41,8 +41,8 @@
   materials:
     AmsLensComponent: 100
     Glass: 18000
-    Silver: 10000
-    Gold: 4500
+    Silver: 5000
+    Gold: 2500
 
 - type: latheRecipe
   id: AmsPartCell #BlackM
@@ -64,7 +64,7 @@
     AmsStabilizerComponent: 100
     Steel: 18000
     Glass: 18000
-    Silver: 10000
+    Silver: 5000
 
 - type: latheRecipe
   id: AmsPartCasing #BlackM

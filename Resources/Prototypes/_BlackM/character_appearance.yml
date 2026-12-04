@@ -1,0 +1,29 @@
+﻿- type: appearanceDescription
+  id: HumanAppearance
+  hairLengths:
+    Shaved: [HumanHairShaved, HumanHairSkinhead, HumanHairBaldfade]
+    Short: [HumanHairAntenna, HumanHairBalding, HumanHairBedhead, HumanHairBedheadv2, HumanHairPulato, HumanHairBoddicker, HumanHairBowlcut, HumanHairBowlcut2, HumanHairBusiness, HumanHairBusiness2, HumanHairBusiness3, HumanHairBusiness4, HumanHairBuzzcut, HumanHairCia, HumanHairClassicBusiness, HumanHairClassicCia, HumanHairClassicCornrows2, HumanHairClassicModern, HumanHairClassicMulder, HumanHairClassicWisp, HumanHairCoffeehouse, HumanHairCombover, HumanHairCornrows, HumanHairCornrows2, HumanHairCrewcut, HumanHairCrewcut2, HumanHairC, HumanHairDandypompadour, HumanHairEmo, HumanHairEmofringe, HumanHairNofade, HumanHairHighfade, HumanHairMedfade, HumanHairLowfade, HumanHairFather, HumanHairSargeant, HumanHairBigflattop, HumanHairGelled, HumanHairGentle, HumanHairHedgehog, HumanHairShorthime, HumanHairHitop, HumanHairJensen, HumanHairJoestar, HumanHairKusanagi, HumanHairMegaeyebrows, HumanHairMessy, HumanHairModern, HumanHairMohawk, HumanHairReversemohawk, HumanHairUnshavenMohawk, HumanHairMulder, HumanHairShortovereye, HumanHairOxton, HumanHairPixie, HumanHairPompadour, HumanHairBigpompadour, HumanHairQuiff, HumanHairShavedpart, HumanHairShortbangs, HumanHairA, HumanHairShorthair2, HumanHairShorthair3, HumanHairD, HumanHairE, HumanHairF, HumanHairShorthairg, HumanHairB, HumanHairSidecut, HumanHairSpikey, HumanHairSpiky, HumanHairSpiky2, HumanHairSwept, HumanHairSwept2, HumanHairBAlt, HumanHairThinning, HumanHairThinningfront, HumanHairThinningrear, HumanHairTrimmed, HumanHairTrimflat, HumanHairUndercut, HumanHairUndercutleft, HumanHairUndercutright, HumanHairVeryshortovereyealternate, HumanHairWisp, HumanHairUneven, HumanHairShaped]
+    Medium: [HumanHairAfro, HumanHairAfro2, HumanHairBigafro, HumanHairBedheadv3, HumanHairBob, HumanHairBob2, HumanHairBobcut, HumanHairBob4, HumanHairBob5, HumanHairBobcurl, HumanHairClassicAfro, HumanHairClassicBigAfro, HumanHairCurls, HumanHairDevilock, HumanHairFeather, HumanHairFlair, HumanHairFlow, HumanHairHalfbang, HumanHairHalfbang2, HumanHairHalfshaved, HumanHairJade, HumanHairKeanu, HumanHairLbangs, HumanHairLongfringe, HumanHairNitori, HumanHairParted, HumanHairPart, HumanHairPoofy, HumanHair80s, HumanHairRosa, HumanHairProtagonist, HumanHairTressshoulder, HumanHairTwoStrands, HumanHairUnkept, HumanHairVolaju]
+    Long: [HumanHairLongBedhead, HumanHairLongBedhead2, HumanHairDreads, HumanHairDrillruru, HumanHairHimecut, HumanHairHimecut2, HumanHairLong, HumanHairLong2, HumanHairLong3, HumanHairLongWithBundles, HumanHairLongovereye, HumanHairLongemo, HumanHairLongsidepart, HumanHairOmbre, HumanHairOneshoulder, HumanHairSpookyLong, HumanHairClassicLong2, HumanHairClassicLong3, HumanHairLongBow, HumanHairLongWithBangs]
+    VeryLong: [HumanHairFloorlengthBedhead, HumanHairClassicFloorlengthBedhead, HumanHairDrillhairextended, HumanHairVlong, HumanHairLongest, HumanHairLongest2, HumanHairVlongfringe]
+    Tied: [HumanHairBeehive, HumanHairBeehivev2, HumanHairBraid, HumanHairBraided, HumanHairBraidfront, HumanHairBraid2, HumanHairHbraid, HumanHairShortbraid, HumanHairBraidtail, HumanHairBun, HumanHairBunhead2, HumanHairBun3, HumanHairLargebun, HumanHairManbun, HumanHairTightbun, HumanHairCornrowbun, HumanHairCornrowbraid, HumanHairCornrowtail, HumanHairDoublebun, HumanHairDoublebunLong, HumanHairHimeup, HumanHairOdango, HumanHairKagami, HumanHairPigtails, HumanHairPigtails2, HumanHairPonytail, HumanHairPonytail2, HumanHairPonytail3, HumanHairPonytail4, HumanHairPonytail5, HumanHairPonytail6, HumanHairPonytail7, HumanHairHighponytail, HumanHairStail, HumanHairLongstraightponytail, HumanHairCountry, HumanHairFringetail, HumanHairSidetail, HumanHairSidetail2, HumanHairSidetail3, HumanHairSidetail4, HumanHairSpikyponytail, HumanHairRonin, HumanHairTopknot, HumanHairTwintail, HumanHairUpdo, HumanHairTailed]
+  additionalMarkings:
+  - ScarEyeRight
+  - ScarEyeLeft
+  - ScarTopSurgeryShort
+  - ScarTopSurgeryLong
+  - ScarChest
+  - ScarNeck
+  - ScarChestBullets
+  - ScarStomachBullets
+  - ScarFace1
+  - ScarFace2
+  - BodyScarr
+  - SmileScars
+  - GauzeBlindfold
+  - ProstheticShoulderL
+  - ProstheticShoulderR
+  - ArmProstheticLeft
+  - ArmProstheticRight
+  - HandProstheticLeft
+  - HandProstheticRight

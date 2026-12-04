@@ -612,7 +612,8 @@ public sealed partial class CargoSystem
         }
     }
 
-    private void UpdateBounty()
+    /// <summary>Starts a new valuation batch while retaining duplicate-bounty protection within that batch.</summary>
+    public void ResetBountyPriceChecks()
     {
         var query = EntityQueryEnumerator<StationCargoBountyDatabaseComponent>();
         while (query.MoveNext(out var bountyDatabase))

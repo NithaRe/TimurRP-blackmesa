@@ -34,6 +34,7 @@
 using System.IO;
 using System.Linq;
 using System.Numerics;
+using Content.Shared._BlackM.CharacterDescription;
 using Content.Shared.CCVar;
 using Content.Shared.Decals;
 using Content.Shared.Examine;
@@ -160,8 +161,10 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
         LoadProfile(uid, startingSet.Profile, humanoid);
     }
 
-    private void OnExamined(EntityUid uid, HumanoidAppearanceComponent component, ExaminedEvent args)
+    protected virtual void OnExamined(EntityUid uid, HumanoidAppearanceComponent component, ExaminedEvent args)
     {
+        if (_cfgManager.GetCVar(CCVars.FlavorText))
+            return;
 		// CorvaxGoob 
 		// Fix for incorrect pronouns PR #564
         var identity = ("user", Identity.Entity(uid, EntityManager));
@@ -616,6 +619,14 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 
         _heightAdjust.SetScale(uid, new Vector2(humanoid.Width, humanoid.Height));
         // end Goobstation: port EE height/width sliders
+
+        if (_netManager.IsServer)
+        {
+            var description = EnsureComp<CharacterDescriptionComponent>(uid);
+            description.Face = profile.FlavorText;
+            description.General = profile.GeneralDescription;
+            description.Automatic = profile.AutomaticAppearance;
+        }
 
         RaiseLocalEvent(uid, new ProfileLoadFinishedEvent()); // Shitmed Change
         Dirty(uid, humanoid);

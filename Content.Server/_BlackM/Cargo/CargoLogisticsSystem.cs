@@ -340,6 +340,7 @@ public sealed partial class CargoLogisticsSystem : EntitySystem
 
     public bool GetExportQuote(EntityUid grid, out int value, out int count, out bool ready)
     {
+        _cargo.ResetBountyPriceChecks();
         value = 0;
         count = 0;
         ready = false;
@@ -369,6 +370,7 @@ public sealed partial class CargoLogisticsSystem : EntitySystem
         error = Loc.GetString("cargo-lift-export-empty");
         if (!GetExportQuote(grid, out _, out _, out _))
             return false;
+        _cargo.ResetBountyPriceChecks();
         var started = 0;
         EntityUid? blocker = null;
         EntityUid? rejected = null;

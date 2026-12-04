@@ -75,7 +75,7 @@
 
 - type: job
   id: Janitor
-  setPreference: false
+  setPreference: true
   name: job-name-janitor
   description: job-description-janitor
   playTimeTracker: JobJanitor

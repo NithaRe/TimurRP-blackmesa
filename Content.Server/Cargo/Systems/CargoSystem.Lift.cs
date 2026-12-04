@@ -73,6 +73,7 @@ public sealed partial class CargoSystem
         sold.Clear();
         if (TerminatingOrDeleted(station) || !TryComp<StationBankAccountComponent>(station, out var bank))
             return 0;
+        ResetBountyPriceChecks();
         double total = 0;
         var current = new HashSet<EntityUid>();
         foreach (var lot in lots)

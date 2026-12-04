@@ -8,7 +8,26 @@ SPDX-License-Identifier: MIT
 -->
 
 <Control Name="CFlavorText" xmlns="https://spacestation14.io">
-    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
-        <TextEdit Name="CFlavorTextInput" Access="Public" MinSize="220 100" Margin="10" HorizontalExpand="True" VerticalExpand="True" />
-    </BoxContainer>
+    <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="10" HorizontalExpand="True">
+            <Label Text="{Loc 'appearance-editor-heading'}" StyleClasses="LabelHeading" />
+            <CheckBox Name="AutomaticAppearance" Text="{Loc 'appearance-editor-automatic'}" />
+            <Label Name="FaceInputLabel" Text="{Loc 'appearance-editor-face-detail'}" />
+            <TextEdit Name="CFlavorTextInput" Access="Public" MinSize="220 120" HorizontalExpand="True" />
+            <Label Name="LengthCounter" HorizontalExpand="True" />
+            <RichTextLabel Name="InputHint" HorizontalExpand="True" />
+            <Label Text="{Loc 'appearance-editor-general'}" Margin="0 6 0 0" />
+            <TextEdit Name="GeneralDescriptionInput" MinSize="220 120" HorizontalExpand="True" />
+            <Label Name="GeneralLengthCounter" HorizontalExpand="True" />
+            <RichTextLabel Name="GeneralInputHint" HorizontalExpand="True" />
+            <PanelContainer StyleClasses="LowDivider" Margin="0 6" />
+            <Label Text="{Loc 'appearance-editor-preview'}" StyleClasses="LabelHeading" />
+            <Label Text="{Loc 'appearance-editor-face'}" />
+            <RichTextLabel Name="FacePreview" HorizontalExpand="True" />
+            <Label Text="{Loc 'appearance-editor-general'}" Margin="0 6 0 0" />
+            <RichTextLabel Name="GeneralPreview" HorizontalExpand="True" />
+            <Label Text="{Loc 'appearance-editor-additional'}" Margin="0 6 0 0" />
+            <RichTextLabel Name="AdditionalPreview" HorizontalExpand="True" />
+        </BoxContainer>
+    </ScrollContainer>
 </Control>

@@ -222,7 +222,6 @@ namespace Content.Client.Lobby.UI
         private bool _allowFlavorText;
 
         private FlavorText.FlavorText? _flavorText;
-        private TextEdit? _flavorTextEdit;
 
         // One at a time.
         private LoadoutWindow? _loadoutWindow;
@@ -679,17 +678,22 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void RefreshFlavorText()
         {
+            _allowFlavorText = _cfgManager.GetCVar(CCVars.FlavorText);
             if (_allowFlavorText)
             {
                 if (_flavorText != null)
+                {
+                    _flavorText.UpdateProfile(Profile);
                     return;
+                }
 
                 _flavorText = new FlavorText.FlavorText();
                 TabContainer.AddChild(_flavorText);
                 TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("humanoid-profile-editor-flavortext-tab"));
-                _flavorTextEdit = _flavorText.CFlavorTextInput;
-
                 _flavorText.OnFlavorTextChanged += OnFlavorTextChange;
+                _flavorText.OnGeneralDescriptionChanged += OnGeneralDescriptionChange;
+                _flavorText.OnAutomaticAppearanceChanged += OnAutomaticAppearanceChange;
+                _flavorText.UpdateProfile(Profile);
             }
             else
             {
@@ -698,9 +702,9 @@ namespace Content.Client.Lobby.UI
 
                 TabContainer.RemoveChild(_flavorText);
                 _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
+                _flavorText.OnGeneralDescriptionChanged -= OnGeneralDescriptionChange;
+                _flavorText.OnAutomaticAppearanceChanged -= OnAutomaticAppearanceChange;
                 _flavorText.Dispose();
-                _flavorTextEdit?.Dispose();
-                _flavorTextEdit = null;
                 _flavorText = null;
             }
         }
@@ -1142,6 +1146,7 @@ namespace Content.Client.Lobby.UI
 
         private void SetDirty()
         {
+            _flavorText?.UpdateProfile(Profile, updateInput: false);
             // If it equals default then reset the button.
             if (Profile == null || _preferencesManager.Preferences?.SelectedCharacter.MemberwiseEquals(Profile) == true)
             {
@@ -1587,6 +1592,25 @@ namespace Content.Client.Lobby.UI
 
             Profile = Profile.WithFlavorText(content);
             SetDirty();
+            UpdateSaveButton();
+        }
+
+        private void OnGeneralDescriptionChange(string content)
+        {
+            if (Profile == null)
+                return;
+
+            Profile = Profile.WithGeneralDescription(content);
+            SetDirty();
+            UpdateSaveButton();
+        }
+
+        private void OnAutomaticAppearanceChange(bool automatic)
+        {
+            if (Profile == null)
+                return;
+            Profile = Profile.WithAutomaticAppearance(automatic);
+            SetDirty();
         }
 
         private void OnMarkingChange(MarkingSet markings)
@@ -1849,10 +1873,7 @@ namespace Content.Client.Lobby.UI
 
         private void UpdateFlavorTextEdit()
         {
-            if (_flavorTextEdit != null)
-            {
-                _flavorTextEdit.TextRope = new Rope.Leaf(Profile?.FlavorText ?? "");
-            }
+            _flavorText?.UpdateProfile(Profile);
         }
 
         private void UpdateAgeEdit()
@@ -2250,7 +2271,7 @@ namespace Content.Client.Lobby.UI
 
         private void UpdateSaveButton()
         {
-            SaveButton.Disabled = Profile is null || !IsDirty;
+            SaveButton.Disabled = Profile is null || !IsDirty || _flavorText is { IsValid: false };
             ResetButton.Disabled = Profile is null || !IsDirty;
         }
 

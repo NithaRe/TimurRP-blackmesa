@@ -69,7 +69,7 @@
 
 - type: job
   id: Bartender
-  setPreference: false
+  setPreference: true
   name: job-name-bartender
   description: job-description-bartender
   playTimeTracker: JobBartender

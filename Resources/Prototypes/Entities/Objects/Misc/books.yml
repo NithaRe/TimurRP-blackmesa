@@ -158,12 +158,6 @@
     damage:
       types:
         Blunt: 1
-  # Goobstation Edit Start - Moth food
-  - type: Food
-    requiresSpecialDigestion: true
-    delay: 15
-    forceFeedDelay: 15
-  - type: BadFood
   - type: SolutionContainerManager
     solutions:
       food:
@@ -176,7 +170,6 @@
     - paper
     ignoreReagents:
     - Fiber
-  # Goobstation Edit End
 
 - type: entity
   parent: BaseItem
@@ -203,12 +196,6 @@
   - type: DamageOtherOnHit
     damage:
       types:
-  # Goobstation Edit Start - Moth food
-  - type: Food
-    requiresSpecialDigestion: true
-    delay: 15
-    forceFeedDelay: 15
-  - type: BadFood
   - type: SolutionContainerManager
     solutions:
       food:
@@ -221,7 +208,6 @@
     - paper
     ignoreReagents:
     - Fiber
-  # Goobstation Edit End
 
 - type: entity
   id: BookSpaceEncyclopedia
