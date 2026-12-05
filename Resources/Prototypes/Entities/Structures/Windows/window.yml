@@ -122,6 +122,8 @@
   - type: Airtight
   - type: IconSmooth
     key: walls
+    mode: ExtendedCorners
+    cornerGroup: glass
     base: window
   - type: InteractionPopup
     interactSuccessString: comp-window-knock
@@ -154,6 +156,8 @@
   - type: Icon
     sprite: Structures/Windows/tinted_window.rsi
   - type: IconSmooth
+    mode: Corners
+    cornerGroup: otherWindows
     base: twindow
   - type: Construction
     graph: Window
@@ -183,6 +187,9 @@
   parent: Window
   abstract: true
   components:
+  - type: IconSmooth
+    mode: Corners
+    cornerGroup: otherWindows
   - type: RCDDeconstructable
     deconstructable: false
 

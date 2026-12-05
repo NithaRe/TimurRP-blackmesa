@@ -84,7 +84,8 @@ namespace Content.Client.IconSmoothing
                 DirtyNeighbours(uid, component);
             }
 
-            if (component.Mode != IconSmoothingMode.Corners || !TryComp(uid, out SpriteComponent? sprite))
+            if (component.Mode is not (IconSmoothingMode.Corners or IconSmoothingMode.ExtendedCorners)
+                || !TryComp(uid, out SpriteComponent? sprite))
                 return;
 
             SetCornerLayers((uid, sprite), component);
@@ -211,7 +212,8 @@ namespace Content.Client.IconSmoothing
             DirtyEntities(_mapSystem.GetAnchoredEntitiesEnumerator(entityUid, grid, pos + new Vector2i(0, 1)));
             DirtyEntities(_mapSystem.GetAnchoredEntitiesEnumerator(entityUid, grid, pos + new Vector2i(0, -1)));
 
-            if (comp.Mode is IconSmoothingMode.Corners or IconSmoothingMode.NoSprite or IconSmoothingMode.Diagonal)
+            if (comp.Mode is IconSmoothingMode.Corners or IconSmoothingMode.ExtendedCorners
+                or IconSmoothingMode.NoSprite or IconSmoothingMode.Diagonal)
             {
                 DirtyEntities(_mapSystem.GetAnchoredEntitiesEnumerator(entityUid, grid, pos + new Vector2i(1, 1)));
                 DirtyEntities(_mapSystem.GetAnchoredEntitiesEnumerator(entityUid, grid, pos + new Vector2i(-1, -1)));
@@ -312,6 +314,7 @@ namespace Content.Client.IconSmoothing
             switch (smooth.Mode)
             {
                 case IconSmoothingMode.Corners:
+                case IconSmoothingMode.ExtendedCorners:
                     CalculateNewSpriteCorners(gridEntity, smooth, spriteEnt, xform, smoothQuery);
                     break;
                 case IconSmoothingMode.CardinalFlags:
@@ -405,6 +408,13 @@ namespace Content.Client.IconSmoothing
 
         private bool MatchingEntity(IconSmoothComponent smooth, AnchoredEntitiesEnumerator candidates, EntityQuery<IconSmoothComponent> smoothQuery)
         {
+            return GetConnection(smooth, candidates, smoothQuery) != CornerConnection.None;
+        }
+
+        private CornerConnection GetConnection(IconSmoothComponent smooth, AnchoredEntitiesEnumerator candidates,
+            EntityQuery<IconSmoothComponent> smoothQuery, bool compareCornerGroups = false)
+        {
+            var connection = CornerConnection.None;
             while (candidates.MoveNext(out var entity))
             {
                 if (smoothQuery.TryGetComponent(entity, out var other) &&
@@ -412,18 +422,22 @@ namespace Content.Client.IconSmoothing
                     (other.SmoothKey == smooth.SmoothKey || smooth.AdditionalKeys.Contains(other.SmoothKey)) &&
                     other.Enabled)
                 {
-                    return true;
+                    if (!compareCornerGroups || (other.CornerGroup ?? other.SmoothKey) == (smooth.CornerGroup ?? smooth.SmoothKey))
+                        return CornerConnection.Primary;
+
+                    connection = CornerConnection.Alternate;
                 }
             }
 
-            return false;
+            return connection;
         }
 
         private void CalculateNewSpriteCorners(Entity<MapGridComponent>? gridEntity, IconSmoothComponent smooth, Entity<SpriteComponent> spriteEnt, TransformComponent xform, EntityQuery<IconSmoothComponent> smoothQuery)
         {
+            var extended = smooth.Mode == IconSmoothingMode.ExtendedCorners;
             var (cornerNE, cornerNW, cornerSW, cornerSE) = gridEntity == null
-                ? (CornerFill.None, CornerFill.None, CornerFill.None, CornerFill.None)
-                : CalculateCornerFill(gridEntity.Value, smooth, xform, smoothQuery);
+                ? default
+                : CalculateCornerFill(gridEntity.Value, smooth, xform, smoothQuery, extended);
 
             // TODO figure out a better way to set multiple sprite layers.
             // This will currently re-calculate the sprite bounding box 4 times.
@@ -431,93 +445,49 @@ namespace Content.Client.IconSmoothing
             // At the very least each event currently only queues a sprite for updating.
             // Oh god sprite component is a mess.
             var sprite = spriteEnt.Comp;
-            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.NE, $"{smooth.StateBase}{(int)cornerNE}");
-            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.SE, $"{smooth.StateBase}{(int)cornerSE}");
-            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.SW, $"{smooth.StateBase}{(int)cornerSW}");
-            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.NW, $"{smooth.StateBase}{(int)cornerNW}");
+            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.NE, $"{smooth.StateBase}{GetCornerState(cornerNE, extended)}");
+            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.SE, $"{smooth.StateBase}{GetCornerState(cornerSE, extended)}");
+            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.SW, $"{smooth.StateBase}{GetCornerState(cornerSW, extended)}");
+            _sprite.LayerSetRsiState(spriteEnt.AsNullable(), CornerLayers.NW, $"{smooth.StateBase}{GetCornerState(cornerNW, extended)}");
 
             var directions = DirectionFlag.None;
 
-            if ((cornerSE & cornerSW) != CornerFill.None)
+            if ((cornerSE.Connected & cornerSW.Connected) != CornerFill.None)
                 directions |= DirectionFlag.South;
 
-            if ((cornerSE & cornerNE) != CornerFill.None)
+            if ((cornerSE.Connected & cornerNE.Connected) != CornerFill.None)
                 directions |= DirectionFlag.East;
 
-            if ((cornerNE & cornerNW) != CornerFill.None)
+            if ((cornerNE.Connected & cornerNW.Connected) != CornerFill.None)
                 directions |= DirectionFlag.North;
 
-            if ((cornerNW & cornerSW) != CornerFill.None)
+            if ((cornerNW.Connected & cornerSW.Connected) != CornerFill.None)
                 directions |= DirectionFlag.West;
 
             CalculateEdge(spriteEnt, directions, sprite);
         }
 
-        private (CornerFill ne, CornerFill nw, CornerFill sw, CornerFill se) CalculateCornerFill(Entity<MapGridComponent> gridEntity, IconSmoothComponent smooth, TransformComponent xform, EntityQuery<IconSmoothComponent> smoothQuery)
+        private (CornerConnections ne, CornerConnections nw, CornerConnections sw, CornerConnections se) CalculateCornerFill(
+            Entity<MapGridComponent> gridEntity, IconSmoothComponent smooth, TransformComponent xform,
+            EntityQuery<IconSmoothComponent> smoothQuery, bool compareCornerGroups)
         {
             var gridUid = gridEntity.Owner;
             var grid = gridEntity.Comp;
 
             var pos = _mapSystem.TileIndicesFor(gridUid, grid, xform.Coordinates);
-            var n = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.North)), smoothQuery);
-            var ne = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.NorthEast)), smoothQuery);
-            var e = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.East)), smoothQuery);
-            var se = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.SouthEast)), smoothQuery);
-            var s = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.South)), smoothQuery);
-            var sw = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.SouthWest)), smoothQuery);
-            var w = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.West)), smoothQuery);
-            var nw = MatchingEntity(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(Direction.NorthWest)), smoothQuery);
+            var n = At(Direction.North);
+            var ne = At(Direction.NorthEast);
+            var e = At(Direction.East);
+            var se = At(Direction.SouthEast);
+            var s = At(Direction.South);
+            var sw = At(Direction.SouthWest);
+            var w = At(Direction.West);
+            var nw = At(Direction.NorthWest);
 
-            // ReSharper disable InconsistentNaming
-            var cornerNE = CornerFill.None;
-            var cornerSE = CornerFill.None;
-            var cornerSW = CornerFill.None;
-            var cornerNW = CornerFill.None;
-            // ReSharper restore InconsistentNaming
-
-            if (n)
-            {
-                cornerNE |= CornerFill.CounterClockwise;
-                cornerNW |= CornerFill.Clockwise;
-            }
-
-            if (ne)
-            {
-                cornerNE |= CornerFill.Diagonal;
-            }
-
-            if (e)
-            {
-                cornerNE |= CornerFill.Clockwise;
-                cornerSE |= CornerFill.CounterClockwise;
-            }
-
-            if (se)
-            {
-                cornerSE |= CornerFill.Diagonal;
-            }
-
-            if (s)
-            {
-                cornerSE |= CornerFill.Clockwise;
-                cornerSW |= CornerFill.CounterClockwise;
-            }
-
-            if (sw)
-            {
-                cornerSW |= CornerFill.Diagonal;
-            }
-
-            if (w)
-            {
-                cornerSW |= CornerFill.Clockwise;
-                cornerNW |= CornerFill.CounterClockwise;
-            }
-
-            if (nw)
-            {
-                cornerNW |= CornerFill.Diagonal;
-            }
+            var cornerNE = GetCornerConnections(n, ne, e);
+            var cornerSE = GetCornerConnections(e, se, s);
+            var cornerSW = GetCornerConnections(s, sw, w);
+            var cornerNW = GetCornerConnections(w, nw, n);
 
             // Local is fine as we already know it's parented to the grid (due to the way anchoring works).
             switch (xform.LocalRotation.GetCardinalDir())
@@ -531,6 +501,55 @@ namespace Content.Client.IconSmoothing
                 default:
                     return (cornerNW, cornerSW, cornerSE, cornerNE);
             }
+
+            CornerConnection At(Direction direction)
+            {
+                return GetConnection(smooth, _mapSystem.GetAnchoredEntitiesEnumerator(gridUid, grid, pos.Offset(direction)),
+                    smoothQuery, compareCornerGroups);
+            }
+        }
+
+        private static CornerConnections GetCornerConnections(CornerConnection counterClockwise, CornerConnection diagonal, CornerConnection clockwise)
+        {
+            var connected = (counterClockwise != CornerConnection.None ? CornerFill.CounterClockwise : CornerFill.None)
+                | (diagonal != CornerConnection.None ? CornerFill.Diagonal : CornerFill.None)
+                | (clockwise != CornerConnection.None ? CornerFill.Clockwise : CornerFill.None);
+            var primary = (counterClockwise == CornerConnection.Primary ? CornerFill.CounterClockwise : CornerFill.None)
+                | (diagonal == CornerConnection.Primary ? CornerFill.Diagonal : CornerFill.None)
+                | (clockwise == CornerConnection.Primary ? CornerFill.Clockwise : CornerFill.None);
+            return new CornerConnections(connected, primary);
+        }
+
+        private static int GetCornerState(CornerConnections corner, bool extended)
+        {
+            if (!extended)
+                return (int)corner.Connected;
+
+            // The extended RSI format numbers clockwise and counter-clockwise as 1 and 2.
+            const CornerFill sides = CornerFill.Clockwise | CornerFill.CounterClockwise;
+            var connectedSides = corner.Connected & sides;
+            var primarySides = corner.Primary & sides;
+            var primaryState = primarySides switch
+            {
+                CornerFill.Clockwise => 1,
+                CornerFill.CounterClockwise => 2,
+                _ => 0,
+            };
+
+            if (connectedSides != sides)
+            {
+                return connectedSides == primarySides ? primaryState :
+                    connectedSides == CornerFill.Clockwise ? 3 : 4;
+            }
+
+            var hasDiagonal = (corner.Connected & CornerFill.Diagonal) != 0;
+            if (primarySides != sides)
+                return primaryState + (hasDiagonal ? 11 : 8);
+
+            if ((corner.Primary & CornerFill.Diagonal) != 0)
+                return 6;
+
+            return hasDiagonal ? 7 : 5;
         }
 
         // TODO consider changing this to use DirectionFlags?
@@ -570,5 +589,14 @@ namespace Content.Client.IconSmoothing
             NW,
             SW,
         }
+
+        private enum CornerConnection : byte
+        {
+            None,
+            Primary,
+            Alternate,
+        }
+
+        private readonly record struct CornerConnections(CornerFill Connected, CornerFill Primary);
     }
 }

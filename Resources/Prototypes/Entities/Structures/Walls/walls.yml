@@ -813,10 +813,10 @@
   name: reinforced wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid.rsi
+    sprite: Structures/Walls/solid-reinforced.rsi
   - type: Icon
-    sprite: Structures/Walls/solid.rsi
-    state: rgeneric
+    sprite: Structures/Walls/solid-reinforced.rsi
+    state: full
   - type: Construction
     graph: Girder
     node: reinforcedWall
@@ -847,7 +847,8 @@
         acts: ["Destruction"]
   - type: IconSmooth
     key: walls
-    base: reinf_over
+    mode: ExtendedCorners
+    base: wall
   - type: Appearance
   - type: GenericVisualizer
     visuals:
@@ -910,6 +911,7 @@
     node: reinforcedWallRust
   - type: IconSmooth
     key: walls
+    mode: Corners
     base: reinf_over
   - type: RustedWall # Goobstation
   - type: Destructible
@@ -1297,7 +1299,8 @@
         acts: ["Destruction"]
   - type: IconSmooth
     key: walls
-    base: solid
+    mode: ExtendedCorners
+    base: wall
   - type: CosmicCorruptible # DeltaV - Cosmic Cult
     convertTo: WallCosmicCult
   - type: SolutionContainerManager # Goobstation
@@ -1365,6 +1368,7 @@
     node: wallrust
   - type: IconSmooth
     key: walls
+    mode: Corners
     base: solid
   - type: RustedWall # Goobstation
   - type: Destructible

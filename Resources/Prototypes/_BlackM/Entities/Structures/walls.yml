@@ -30,13 +30,14 @@
   components:
   - type: Godmode
   - type: Sprite
-    sprite: Structures/Walls/solid.rsi
+    sprite: Structures/Walls/solid-reinforced.rsi
   - type: Icon
-    sprite: Structures/Walls/solid.rsi
-    state: rgeneric
+    sprite: Structures/Walls/solid-reinforced.rsi
+    state: full
   - type: IconSmooth
     key: walls
-    base: reinf_over
+    mode: ExtendedCorners
+    base: wall
   - type: Fixtures
     fixtures:
       fix1:

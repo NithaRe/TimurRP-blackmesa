@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 using Content.Client.Gameplay;
 using Content.Client.Weapons.Ranged.Systems;
 using Content.Goobstation.Common.Weapons.Ranged;
@@ -43,6 +44,9 @@ public sealed partial class GunCrosshairSystem : EntitySystem
     private const float FadeSpeed = 9f;
     private const float ColorSharpness = 14f;
 
+    private const float SpreadExpandSharpness = 30f;
+    private const float SpreadRecoverSharpness = 10f;
+
     public static readonly Color NormalColor = new(0.96f, 0.97f, 0.98f, 0.92f);
     public static readonly Color TargetColor = new(1f, 0.38f, 0.34f, 0.95f);
     public static readonly Color BlockedColor = new(1f, 0.76f, 0.32f, 0.9f);
@@ -54,6 +58,8 @@ public sealed partial class GunCrosshairSystem : EntitySystem
     private TimeSpan _lastNextFire;
     private int _lastAmmo;
     private float _cooldownTotal;
+    private float _spreadTarget;
+    private bool _snapSpread = true;
 
     public bool Active { get; private set; }
     public float Alpha { get; private set; }
@@ -69,6 +75,12 @@ public sealed partial class GunCrosshairSystem : EntitySystem
     public bool Blocked { get; private set; }
     public bool Empty => Capacity > 0 && Ammo <= 0;
     public Color CurrentColor { get; private set; } = NormalColor;
+
+    public float SpreadAngle { get; private set; }
+
+    public Vector2 OriginScreen { get; private set; }
+
+    public float PixelsPerTile { get; private set; } = 32f;
 
     private Color TargetStateColor =>
         Empty ? EmptyColor :
@@ -100,7 +112,6 @@ public sealed partial class GunCrosshairSystem : EntitySystem
             _overlay.RemoveOverlay<GunCrosshairOverlay>();
     }
 
-    // Same gun lookup as client GunSystem.Update, mech aware.
     public bool TryGetAiming(EntityUid user, out EntityUid shooter, out EntityUid gunUid, [NotNullWhen(true)] out GunComponent? gun)
     {
         shooter = user;
@@ -126,7 +137,20 @@ public sealed partial class GunCrosshairSystem : EntitySystem
         Active = _crosshairEnabled && TryUpdate();
 
         if (!Active)
+        {
             _lastGun = null;
+            _snapSpread = true;
+        }
+        else if (_snapSpread)
+        {
+            SpreadAngle = _spreadTarget;
+            _snapSpread = false;
+        }
+        else
+        {
+            var sharpness = _spreadTarget > SpreadAngle ? SpreadExpandSharpness : SpreadRecoverSharpness;
+            SpreadAngle += (_spreadTarget - SpreadAngle) * (1f - MathF.Exp(-sharpness * frameTime));
+        }
 
         var fade = frameTime * FadeSpeed;
         Alpha = Active ? MathF.Min(1f, Alpha + fade) : MathF.Max(0f, Alpha - fade);
@@ -157,15 +181,24 @@ public sealed partial class GunCrosshairSystem : EntitySystem
         Ammo = ammoEv.Count;
         Capacity = ammoEv.Capacity;
 
+        _spreadTarget = GetSpreadTheta(gun, curTime);
+
+        var originScreen = _eye.MapToScreen(origin).Position;
+        var tileScreen = _eye.MapToScreen(new MapCoordinates(origin.Position + Vector2.UnitX, origin.MapId)).Position;
+        OriginScreen = originScreen;
+        var ppt = Vector2.Distance(originScreen, tileScreen);
+        if (float.IsFinite(ppt) && ppt > 0.01f)
+            PixelsPerTile = ppt;
+
         if (_lastGun != gunUid)
         {
             _lastGun = gunUid;
+            _snapSpread = true;
             _lastNextFire = gun.NextFire;
             _cooldownTotal = 0f;
         }
         else if (gun.NextFire > _lastNextFire)
         {
-            // NextFire also moves on empty clicks and melee, so require spent ammo.
             if (Capacity == 0 || Ammo < _lastAmmo)
                 _cooldownTotal = (float) (gun.NextFire - curTime).TotalSeconds;
 
@@ -185,6 +218,15 @@ public sealed partial class GunCrosshairSystem : EntitySystem
 
         OnTarget = IsAimingAtMob(user, shooter, mouse);
         return true;
+    }
+
+    private static float GetSpreadTheta(GunComponent gun, TimeSpan curTime)
+    {
+        var min = Math.Min(gun.MinAngleModified.Theta, gun.MaxAngleModified.Theta);
+        var max = Math.Max(gun.MinAngleModified.Theta, gun.MaxAngleModified.Theta);
+        var elapsed = Math.Max(0d, (curTime - gun.LastFire).TotalSeconds);
+        var theta = (float) Math.Clamp(gun.CurrentAngle.Theta - gun.AngleDecayModified.Theta * elapsed, min, max);
+        return float.IsFinite(theta) ? Math.Clamp(theta, 0f, 1.2f) : 0f;
     }
 
     private bool IsAimingAtMob(EntityUid user, EntityUid shooter, MapCoordinates mouse)

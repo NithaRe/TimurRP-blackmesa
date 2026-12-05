@@ -69,6 +69,8 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: IconSmooth
+    mode: Corners
+    cornerGroup: otherWindows
     base: cwindow
   - type: Construction
     graph: Window
