@@ -44,9 +44,6 @@ public static class UndergroundMissions
     {
         UndergroundMission.HeadcrabHunt => "AmsCoilComponent",
         UndergroundMission.HoundeyeHunt => "AmsLensComponent",
-        UndergroundMission.HeadcrabSample or UndergroundMission.FastHeadcrabSample => "AmsCellComponent",
-        UndergroundMission.HoundeyeSample => "AmsStabilizerComponent",
-        UndergroundMission.FastHeadcrabHunt => "AmsCasingComponent",
         _ => null,
     };
 }

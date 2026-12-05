@@ -15,6 +15,14 @@ public sealed class GunCrosshairOverlay : Overlay
     private const float ArcGap = 4f;
     private const float TextGap = 5f;
 
+    private const float ConeStartTiles = 0.6f;
+    private const float ConeEndPadding = 2f;
+    private const float ConeAlpha = 0.38f;
+    private const float ConeShadowAlpha = 0.22f;
+    private const float ConeFadeIn = 0.35f;
+    private const float ConeFadeOut = 0.12f;
+    private const int ConeSegments = 14;
+
     private const int MinSegments = 24;
     private const int MaxSegments = 96;
 
@@ -71,6 +79,8 @@ public sealed class GunCrosshairOverlay : Overlay
 
         var gap = MathF.Round(Gap * scale);
         var length = MathF.Round(TickLength * scale);
+
+        DrawCone(handle, center, gap + length + ConeEndPadding * scale, alpha);
         var half = MathF.Floor(px / 2f);
 
         _boxes[0] = UIBox2.FromDimensions(center.X - half, center.Y - gap - length, px, length);
@@ -99,6 +109,56 @@ public sealed class GunCrosshairOverlay : Overlay
 
         DrawAmmo(handle, center, MathF.Min(outer, 32f * scale) + TextGap * scale, alpha);
     }
+
+    private void DrawCone(DrawingHandleScreen handle, Vector2 cursor, float endPadding, float alpha)
+    {
+        var theta = _sys.SpreadAngle;
+        if (theta <= 0f)
+            return;
+
+        var origin = _sys.OriginScreen;
+        var dir = cursor - origin;
+        var dist = dir.Length();
+
+        var start = ConeStartTiles * _sys.PixelsPerTile;
+        var end = dist - endPadding;
+        if (end - start < 8f)
+            return;
+
+        dir /= dist;
+        var color = _sys.CurrentColor;
+        var shadow = Color.Black;
+
+        for (var side = -1; side <= 1; side += 2)
+        {
+            var (sin, cos) = MathF.SinCos(theta * side);
+            var edge = new Vector2(dir.X * cos - dir.Y * sin, dir.X * sin + dir.Y * cos);
+
+            for (var i = 0; i < ConeSegments; i++)
+            {
+                var t0 = (float) i / ConeSegments;
+                var t1 = (float) (i + 1) / ConeSegments;
+                var fade = ConeFade((t0 + t1) * 0.5f) * alpha;
+                if (fade <= 0.005f)
+                    continue;
+
+                var a = origin + edge * (start + (end - start) * t0);
+                var b = origin + edge * (start + (end - start) * t1);
+
+                handle.DrawLine(a + Vector2.One, b + Vector2.One, shadow.WithAlpha(ConeShadowAlpha * fade));
+                handle.DrawLine(a, b, color.WithAlpha(color.A * ConeAlpha * fade));
+            }
+        }
+    }
+
+    private static float ConeFade(float t)
+    {
+        var fadeIn = Smooth(Math.Clamp(t / ConeFadeIn, 0f, 1f));
+        var fadeOut = Smooth(Math.Clamp((1f - t) / ConeFadeOut, 0f, 1f));
+        return fadeIn * MathF.Max(fadeOut, 0.35f);
+    }
+
+    private static float Smooth(float x) => x * x * (3f - 2f * x);
 
     private void DrawArc(DrawingHandleScreen handle, Vector2 center, float radius, float thickness, float progress, Color color)
     {

@@ -64,6 +64,13 @@ namespace Content.Client.IconSmoothing
         [ViewVariables(VVAccess.ReadWrite), DataField("base")]
         public string StateBase { get; set; } = string.Empty;
 
+        /// <summary>
+        ///     Distinguishes primary and alternate neighbors for extended corner sprites.
+        ///     Defaults to the smoothing key.
+        /// </summary>
+        [DataField]
+        public string? CornerGroup;
+
         [DataField("shader", customTypeSerializer:typeof(PrototypeIdSerializer<ShaderPrototype>))]
         public string? Shader;
 
@@ -106,5 +113,10 @@ namespace Content.Client.IconSmoothing
         ///     Where this component contributes to our neighbors being calculated but we do not update our own sprite.
         /// </summary>
         NoSprite,
+
+        /// <summary>
+        ///     Uses four corner sprites with separate states for primary and alternate connections.
+        /// </summary>
+        ExtendedCorners,
     }
 }

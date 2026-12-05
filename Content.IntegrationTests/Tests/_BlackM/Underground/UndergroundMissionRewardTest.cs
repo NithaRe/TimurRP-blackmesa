@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Numerics;
 using Content.Server._BlackM.Underground;
@@ -12,7 +13,22 @@ namespace Content.IntegrationTests.Tests._BlackM.Underground;
 public sealed class UndergroundMissionRewardTest
 {
     [Test]
-    public async Task ManualTurnInDeliversOneAmsComponentAtTheConsole()
+    public void OnlyStandardHuntsAwardAmsComponents()
+    {
+        foreach (var mission in Enum.GetValues<UndergroundMission>())
+        {
+            var expected = mission switch
+            {
+                UndergroundMission.HeadcrabHunt => "AmsCoilComponent",
+                UndergroundMission.HoundeyeHunt => "AmsLensComponent",
+                _ => null,
+            };
+            Assert.That(UndergroundMissions.AmsReward(mission)?.Id, Is.EqualTo(expected), mission.ToString());
+        }
+    }
+
+    [Test]
+    public async Task ManualSampleTurnInUnlocksPaymentWithoutSpawningAnAmsComponent()
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -41,12 +57,9 @@ public sealed class UndergroundMissionRewardTest
             entities.EventBus.RaiseLocalEvent(console, repeatedTurnIn);
             Assert.That(repeatedTurnIn.Handled, Is.False);
 
-            var rewards = entities.EntityQuery<MetaDataComponent, TransformComponent>()
-                .Where(reward => reward.Item1.EntityPrototype?.ID == "AmsCellComponent")
-                .Select(reward => reward.Item2.Coordinates)
-                .ToArray();
-            var consoleCoordinates = entities.GetComponent<TransformComponent>(console).Coordinates;
-            Assert.That(rewards, Is.EqualTo(new[] { consoleCoordinates }));
+            Assert.That(entities.EntityQuery<MetaDataComponent>().Any(meta => meta.EntityPrototype?.ID is
+                "AmsCellComponent" or "AmsStabilizerComponent" or "AmsCasingComponent" or
+                "AmsCoilComponent" or "AmsLensComponent"), Is.False);
         });
         await pair.CleanReturnAsync();
     }

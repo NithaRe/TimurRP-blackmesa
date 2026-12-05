@@ -86,6 +86,16 @@
     minCount: 3
     maxCount: 5
     contents: BlackMUndergroundXenElites
+  - !type:EntityTableDunGen
+    minCount: 12
+    maxCount: 18
+    table:
+      id: CargoWorkshopElectronicScrap
+  - !type:EntityTableDunGen
+    minCount: 12
+    maxCount: 18
+    table:
+      id: CargoWorkshopMechanicalScrap
 
 - type: entityTable
   id: BlackMUndergroundXenMobs

@@ -388,8 +388,8 @@
   components:
   - type: Objective
     icon:
-      sprite: Structures/Walls/solid.rsi
-      state: rgeneric
+      sprite: Structures/Walls/solid-reinforced.rsi
+      state: full
 
 - type: entity
   parent: BaseAbductorVictimObjective

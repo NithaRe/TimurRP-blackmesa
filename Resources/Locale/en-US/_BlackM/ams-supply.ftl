@@ -6,11 +6,11 @@ ams-parts-console-heading = BLACK MESA / AMS COMPONENTS
 ams-parts-acquisition-tab = Acquisition
 ams-parts-acquisition-title = Component acquisition
 ams-parts-acquisition-AmsPartCore = Researching AMS Components ({ $points } research points) delivers one core at the research console and announces the reward. The core cannot be crafted.
-ams-parts-acquisition-AmsPartCoil = Use the AMS coil fabricator. Requires a superconducting core ({ $amscoilcomponent }), { $steel } steel sheets and { $silver } silver bars. The core is intended as expedition loot.
-ams-parts-acquisition-AmsPartLens = Use the AMS focusing lens fabricator. Requires an optical matrix ({ $amslenscomponent }), { $glass } glass sheets, { $silver } silver bars and { $gold } gold bars. The matrix is intended as expedition loot.
-ams-parts-acquisition-AmsPartCell = Use the AMS power cell fabricator. Requires an energy module ({ $amscellcomponent }), { $steel } steel sheets, { $plastic } plastic sheets and { $uranium } uranium sheets. The module is intended as expedition loot.
-ams-parts-acquisition-AmsPartStabilizer = Use the AMS stabilizer fabricator. Requires a resonance controller ({ $amsstabilizercomponent }), { $steel } steel sheets, { $glass } glass sheets and { $silver } silver bars. The controller is intended as expedition loot. A finished stabilizer can also be found in maintenance near the Xen catalyst.
-ams-parts-acquisition-AmsPartCasing = Use the AMS casing fabricator. Requires a structural frame ({ $amscasingcomponent }), { $steel } steel sheets and { $plastic } plastic sheets. The frame is intended as expedition loot.
+ams-parts-acquisition-AmsPartCoil = Use the AMS coil fabricator. Requires a superconducting core ({ $amscoilcomponent }), { $steel } steel sheets and { $silver } silver bars. The headcrab hunt contract awards the core.
+ams-parts-acquisition-AmsPartLens = Use the AMS focusing lens fabricator. Requires an optical matrix ({ $amslenscomponent }), { $glass } glass sheets, { $silver } silver bars and { $gold } gold bars. The houndeye hunt contract awards the matrix.
+ams-parts-acquisition-AmsPartCell = Use the AMS power cell fabricator. Requires an energy module ({ $amscellcomponent }), { $steel } steel sheets, { $plastic } plastic sheets and { $uranium } uranium sheets.
+ams-parts-acquisition-AmsPartStabilizer = Use the AMS stabilizer fabricator. Requires a resonance controller ({ $amsstabilizercomponent }), { $steel } steel sheets, { $glass } glass sheets and { $silver } silver bars. A finished stabilizer can also be found in maintenance near the Xen catalyst.
+ams-parts-acquisition-AmsPartCasing = Use the AMS casing fabricator. Requires a structural frame ({ $amscasingcomponent }), { $steel } steel sheets and { $plastic } plastic sheets.
 ams-parts-research-reward-description = Delivers one AMS core at the research console and announces the reward.
 ams-parts-research-reward-announcement = Anti-mass spectrometer component research complete. An AMS core has been delivered at the science department research console.
 
