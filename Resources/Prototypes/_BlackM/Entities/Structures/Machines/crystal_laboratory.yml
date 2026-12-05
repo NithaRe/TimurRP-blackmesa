@@ -260,8 +260,8 @@
   name: crystal sample scraper
   components:
   - type: Sprite
-    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
-    state: scalpel
+    sprite: _BlackM/Objects/Zen/research_crystal.rsi
+    state: scraper
   - type: ZenCrystalLabTool
     tool: Scraper
     delay: 5
