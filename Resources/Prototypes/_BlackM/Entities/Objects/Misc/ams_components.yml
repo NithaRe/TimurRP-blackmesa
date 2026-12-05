@@ -39,7 +39,7 @@
   parent: BaseAmsFabricationComponent
   id: AmsCellComponent
   name: AMS energy module
-  description: An energy module required to manufacture an AMS power cell.
+  description: A spare AMS energy module. Not required to manufacture a power cell in the fabricator.
   components:
   - type: Sprite
     state: super_capacitor
@@ -51,7 +51,7 @@
   parent: BaseAmsFabricationComponent
   id: AmsStabilizerComponent
   name: AMS resonance controller
-  description: A resonance controller required to manufacture an AMS stabilizer.
+  description: A spare AMS resonance controller. Not required to manufacture a stabilizer in the fabricator.
   components:
   - type: Sprite
     state: hyperwave_filter
@@ -63,7 +63,7 @@
   parent: BaseAmsFabricationComponent
   id: AmsCasingComponent
   name: AMS structural frame
-  description: A structural frame required to manufacture an AMS casing.
+  description: A spare AMS structural frame. Not required to manufacture a casing in the fabricator.
   components:
   - type: Sprite
     state: super_matter_bin

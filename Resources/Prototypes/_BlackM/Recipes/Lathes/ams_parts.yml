@@ -50,7 +50,6 @@
   completetime: 3
   applyMaterialDiscount: false
   materials:
-    AmsCellComponent: 100
     Steel: 18000
     Plastic: 18000
     Uranium: 4500
@@ -61,7 +60,6 @@
   completetime: 3
   applyMaterialDiscount: false
   materials:
-    AmsStabilizerComponent: 100
     Steel: 18000
     Glass: 18000
     Silver: 5000
@@ -72,6 +70,5 @@
   completetime: 3
   applyMaterialDiscount: false
   materials:
-    AmsCasingComponent: 100
     Steel: 18000
     Plastic: 18000

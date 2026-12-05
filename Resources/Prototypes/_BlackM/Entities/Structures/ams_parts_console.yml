@@ -24,7 +24,7 @@
   parent: BaseComputer
   id: BaseAmsPartFabricator
   name: AMS part fabricator
-  description: A specialized fabricator. Uses a dedicated component and raw materials to manufacture one type of AMS part.
+  description: A specialized fabricator that manufactures one type of AMS part from its required inputs.
   components:
   - type: CargoSellBlacklist
   - type: Construction
