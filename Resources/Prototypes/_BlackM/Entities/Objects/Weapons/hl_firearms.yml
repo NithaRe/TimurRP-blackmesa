@@ -87,6 +87,7 @@
     minAngle: 1
     maxAngle: 1
     fireRate: 5
+    angleDecay: 10
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
@@ -156,9 +157,9 @@
   - type: Clothing
     sprite: _BlackM/Objects/Weapons/Guns/SMGs/mp5k.rsi
   - type: Gun
-    minAngle: 14
-    maxAngle: 18
-    angleIncrease: 6
+    minAngle: 2
+    maxAngle: 20
+    angleIncrease: 5
     angleDecay: 24
     fireRate: 10
     selectedMode: FullAuto

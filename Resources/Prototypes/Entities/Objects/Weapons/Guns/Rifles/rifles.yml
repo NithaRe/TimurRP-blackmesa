@@ -103,7 +103,7 @@
   - type: AmmoCounter
   - type: Gun
     # BlackM weapon
-    minAngle: 2
+    minAngle: 1
     maxAngle: 16
     angleIncrease: 3
     angleDecay: 16
