@@ -173,5 +173,5 @@ zen-research-perk-radiation-desc = Radiation damage reduced by 15% / 30% / 45%.
 zen-research-perk-detox = Detoxification
 zen-research-perk-detox-desc = Poison damage reduced by 10% / 20% / 30%. Does not neutralize reagents or cure infection.
 
-ent-BookZenCrystalGuide = R&D crystal cultivation manual
+ent-BookZenCrystalGuide = Lambda Corps crystal cultivation manual
     .desc = A laboratory worker's notes on cultivating Xen crystals without losing the sample or the laboratory.

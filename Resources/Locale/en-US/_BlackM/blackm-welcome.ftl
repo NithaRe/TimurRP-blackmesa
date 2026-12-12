@@ -12,9 +12,9 @@ blackm-welcome-sec-1 = { $name }, take your post. Check badges, hold the perimet
 blackm-welcome-sec-2 = { $name }, shift accepted. Weapons by the book only. Don't rattle the scientists without reason.
 blackm-welcome-sec-3 = { $name }, scheduled tests in the labs today. Stay close and keep your eyes open.
 
-blackm-welcome-sender-science = Research Department
-blackm-welcome-title-science = Science Sector
-blackm-welcome-sci-1 = { $name }, your lab clearance is confirmed. Check the protocol and your protective suit before any experiment.
+blackm-welcome-sender-science = { department-Science }
+blackm-welcome-title-science = Expedition Service
+blackm-welcome-sci-1 = { $name }, check your radio before the descent. Bring back your samples and an answer to one question: where is it safe to send people now?
 blackm-welcome-sci-2 = Good morning, { $name }. Reminder: samples from the test area must not leave the lab.
 blackm-welcome-sci-3 = { $name }, today is an important day for science. Try not to make it the last one.
 

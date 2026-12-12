@@ -1,4 +1,4 @@
-underground-console-title = Лифт подземного комплекса
+underground-console-title = Корпус Лямбда: лифт нижних этажей
 underground-console-destination = НАПРАВЛЕНИЕ: ПОДЗЕМНЫЙ КОМПЛЕКС
 underground-console-time = До отправления: { $time }
 underground-console-time-none = До отправления: --:--
@@ -107,7 +107,7 @@ ent-BlackMUndergroundResearchDisk = контрактный исследоват�
     .desc = Отмеченный диск с данными. Доставьте его к консоли экспедиции.
 
 ent-BlackMUndergroundConsole = экспедиционный терминал подземного комплекса
-.desc = Терминал для выбора контракта и организации экспедиций в подземный комплекс.
+    .desc = С этого терминала Корпус Лямбда выбирает контракт и организует спуск на нижние этажи.
 
 underground-mission-lost-multitool = Инструмент неизвестного инженера
 underground-mission-lost-multitool-desc = Найдите необычный мультитул с экраном и верните его к консоли. Кто-то явно умел открывать закрытые двери.
