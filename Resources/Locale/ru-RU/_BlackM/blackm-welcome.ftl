@@ -16,8 +16,8 @@ blackm-welcome-sec-3 = { $name }, сегодня в лабораториях п�
 
 # Наука
 blackm-welcome-sender-science = { department-Science }
-blackm-welcome-title-science = Экспедиционная служба
-blackm-welcome-sci-1 = { $name }, перед спуском проверьте связь. После подъёма корпус ждёт от вас образцы и ответ на один вопрос: куда уже можно отправлять людей?
+blackm-welcome-title-science = { blackm-welcome-title-default }
+blackm-welcome-sci-1 = { $name }, добро пожаловать в Корпус Лямбда.
 blackm-welcome-sci-2 = Доброе утро, { $name }. Напоминаем: образцы из зоны испытаний выносить за пределы лаборатории запрещено.
 blackm-welcome-sci-3 = { $name }, сегодня важный день для науки. Постарайтесь, чтобы он не стал последним.
 

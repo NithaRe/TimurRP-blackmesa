@@ -148,22 +148,22 @@ loadout-group-atmospheric-technician-outerclothing = Atmospheric Technician oute
 loadout-group-atmospheric-technician-shoes = Atmospheric Technician shoes
 
 # Science
-loadout-group-research-director-head = Research Director head
-loadout-group-research-director-neck = Research Director neck
-loadout-group-research-director-jumpsuit = Research Director jumpsuit
-loadout-group-research-director-outerclothing = Research Director outer clothing
-loadout-group-research-director-shoes = Research Director shoes
+loadout-group-research-director-head = { job-name-rd }, head
+loadout-group-research-director-neck = { job-name-rd }, neck
+loadout-group-research-director-jumpsuit = { job-name-rd }, jumpsuit
+loadout-group-research-director-outerclothing = { job-name-rd }, outer clothing
+loadout-group-research-director-shoes = { job-name-rd }, shoes
 
-loadout-group-scientist-head = Scientist head
-loadout-group-scientist-neck = Scientist neck
-loadout-group-scientist-jumpsuit = Scientist jumpsuit
-loadout-group-scientist-backpack = Scientist backpack
-loadout-group-scientist-outerclothing = Scientist outer clothing
-loadout-group-scientist-gloves = Scientist gloves
-loadout-group-scientist-shoes = Scientist shoes
-loadout-group-scientist-id = Scientist ID
+loadout-group-scientist-head = { job-name-scientist }, head
+loadout-group-scientist-neck = { job-name-scientist }, neck
+loadout-group-scientist-jumpsuit = { job-name-scientist }, jumpsuit
+loadout-group-scientist-backpack = { job-name-scientist }, backpack
+loadout-group-scientist-outerclothing = { job-name-scientist }, outer clothing
+loadout-group-scientist-gloves = { job-name-scientist }, gloves
+loadout-group-scientist-shoes = { job-name-scientist }, shoes
+loadout-group-scientist-id = { job-name-scientist }, ID
 
-loadout-group-research-assistant-jumpsuit = Research Assistant jumpsuit
+loadout-group-research-assistant-jumpsuit = { job-name-research-assistant }, jumpsuit
 
 # Security
 loadout-group-head-of-security-head = Head of Security head
