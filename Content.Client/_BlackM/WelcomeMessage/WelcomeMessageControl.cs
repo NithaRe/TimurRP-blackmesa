@@ -76,15 +76,17 @@ public sealed class WelcomeMessageControl : Control
     private float _sinceTypeSound = MinTypeSoundGap;
     private float _holdLeft;
     private bool _hovered;
+    private readonly bool _pinned;
     private bool _appearPlayed;
     private bool _typeSoundPlayed;
 
     private float _reveal;
     private float _laidOut = -1f;
 
-    public WelcomeMessageControl(HudMessage msg, WelcomeFonts fonts, float viewportWidth, float uiScale)
+    public WelcomeMessageControl(HudMessage msg, WelcomeFonts fonts, float viewportWidth, float uiScale, bool pinned = false)
     {
-        MouseFilter = MouseFilterMode.Stop;
+        _pinned = pinned;
+        MouseFilter = pinned ? MouseFilterMode.Ignore : MouseFilterMode.Stop;
         RectClipContent = true;
         Modulate = Color.White.WithAlpha(0f);
 
@@ -189,7 +191,7 @@ public sealed class WelcomeMessageControl : Control
         }
 
         _fullText = string.Concat(bodyLines);
-        _holdLeft = MathF.Max(MathF.Max(msg.Duration, MinHold), 2f + _fullText.Length / ReadCharsPerSecond);
+        _holdLeft = pinned ? float.PositiveInfinity : MathF.Max(MathF.Max(msg.Duration, MinHold), 2f + _fullText.Length / ReadCharsPerSecond);
     }
 
     public void Skip()
@@ -220,7 +222,7 @@ public sealed class WelcomeMessageControl : Control
     {
         base.KeyBindDown(args);
 
-        if (args.Function != EngineKeyFunctions.UIClick && args.Function != EngineKeyFunctions.UIRightClick)
+        if (_pinned || (args.Function != EngineKeyFunctions.UIClick && args.Function != EngineKeyFunctions.UIRightClick))
             return;
 
         args.Handle();

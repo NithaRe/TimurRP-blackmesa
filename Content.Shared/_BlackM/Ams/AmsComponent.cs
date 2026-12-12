@@ -156,6 +156,12 @@ public sealed partial class AmsComponent : Component
 
     [ViewVariables] public bool HecuSpawned;
 
+    /// <summary>When the complex may confirm its requested emergency launch.</summary>
+    [ViewVariables] public TimeSpan? EmergencyPermitAt;
+
+    /// <summary>Whether the authorization-ready announcement has been sent.</summary>
+    [ViewVariables] public bool EmergencyPermitAnnounced;
+
     [ViewVariables] public bool Launched;
     [ViewVariables] public bool ClosingWarningSent;
     [ViewVariables] public bool SpecialDoorOpened;
@@ -202,6 +208,26 @@ public sealed partial class AmsControlledDoorComponent : Component
 
 public static class AmsHelpers
 {
+    public const int AssemblyParts = 6;
+    public const int SecondsPerMissingPart = 100;
+    public const int CreaturesPerInstalledPart = 5;
+    public static readonly TimeSpan EmergencyRequestOpens = TimeSpan.FromMinutes(40);
+    public static readonly TimeSpan EmergencyPermitDelay = TimeSpan.FromMinutes(5);
+
+    public static bool EmergencyRequestOpen(TimeSpan roundDuration) => roundDuration >= EmergencyRequestOpens;
+
+    public static bool EmergencyPermitReady(TimeSpan now, TimeSpan? permitAt) => permitAt != null && now >= permitAt.Value;
+
+    public static int InstalledParts(int count) => Math.Clamp(count, 0, AssemblyParts);
+
+    public static float PowerDelay(float fullAssemblySeconds, int installed) =>
+        Math.Max(0f, fullAssemblySeconds) + (AssemblyParts - InstalledParts(installed)) * SecondsPerMissingPart;
+
+    public static int AssemblyPercent(int installed) =>
+        (int) Math.Round(100.0 * InstalledParts(installed) / AssemblyParts);
+
+    public static int SurgeSpawnReduction(int installed) => InstalledParts(installed) * CreaturesPerInstalledPart;
+
     public static float GetCharge(AmsStatus status, TimeSpan? syncStart, float chargeTime, TimeSpan now)
     {
         return status switch

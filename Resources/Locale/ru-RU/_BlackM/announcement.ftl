@@ -4,7 +4,7 @@ blackm-announce-channel-security = Ковак
 blackm-announce-channel-medical = Медицина
 blackm-announce-channel-cargo = Карго
 blackm-announce-channel-engineering = Инженерия
-blackm-announce-channel-science = Наука
+blackm-announce-channel-science = { department-Science }
 blackm-announce-channel-service = Сервис
 
 blackm-announce-title-default = ОБЪЯВЛЕНИЕ • {$channel}

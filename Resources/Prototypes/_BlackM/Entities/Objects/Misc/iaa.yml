@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: entity
+  parent: BadgeCommand
+  id: BlackMBadgeIAA
+  name: internal affairs key
+  description: An access key issued to the internal affairs agent.
+  components:
+  - type: Badge
+    accessTags: [ Service, Brig, Maintenance, Command, External, Lawyer ]
+
+- type: entity
+  parent: AccessCardHolder
+  id: BlackMAccessCardHolderIAA
+  name: internal affairs access card
+  description: An access card with an internal affairs key.
+  components:
+  - type: ContainerFill
+    containers:
+      badge_slots:
+      - BlackMBadgeIAA
+
+- type: entity
+  parent: ClothingHeadset
+  id: BlackMInternalAffairsHeadset
+  name: internal affairs headset
+  description: A headset tuned to the command, security and common channels.
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommand
+      - EncryptionKeySecurity
+      - EncryptionKeyCommon
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/security.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/security.rsi

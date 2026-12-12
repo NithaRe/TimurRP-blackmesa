@@ -61,8 +61,6 @@
           workshop-status-contract-closed: { state: unlit, color: "#e46969", visible: true }
           workshop-status-complete: { state: unlit, color: "#6fe68b", visible: true }
   - type: CargoWorkshopMachine
-  - type: AccessReader
-    access: [["Cargo"]]
   - type: ActivatableUI
     key: enum.WorkshopUiKey.Machine
   - type: ActivatableUIRequiresPower
@@ -221,8 +219,6 @@
   description: An industrial procurement and contract dispatch terminal.
   components:
   - type: CargoWorkshopTerminal
-  - type: AccessReader
-    access: [["Cargo"]]
   - type: ActivatableUI
     key: enum.WorkshopUiKey.Terminal
   - type: UserInterface

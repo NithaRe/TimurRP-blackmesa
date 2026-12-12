@@ -44,7 +44,7 @@ station-beacon-psychology = Psychology
 station-beacon-clinic = Clinic
 station-beacon-paramedic = Paramedics
 
-station-beacon-science = Science
+station-beacon-science = { department-Science }
 station-beacon-research-and-development = Research
 station-beacon-research-server = Server
 station-beacon-research-director = RD

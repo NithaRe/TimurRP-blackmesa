@@ -122,6 +122,7 @@ public sealed partial class AmsSystem : EntitySystem
     {
         base.Initialize();
 
+        InitializeEmergencyLaunch();
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<AmsComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<AmsComponent, ComponentShutdown>(OnShutdown);
@@ -137,6 +138,8 @@ public sealed partial class AmsSystem : EntitySystem
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
+        _roundStartDirectors.Clear();
+        _launchCommitted = false;
         _openedRandomDoors.Clear();
         _savedLightState.Clear();
         _savedEmergencyColors.Clear();
@@ -206,6 +209,7 @@ public sealed partial class AmsSystem : EntitySystem
         switch (ams.Status)
         {
             case AmsStatus.Inactive:
+                UpdateEmergencyPermit(uid, ams, now);
                 if (ams.Primed && ams.RequireSample && now >= ams.NextSampleCheck)
                 {
                     ams.NextSampleCheck = now + TimeSpan.FromSeconds(0.5);
@@ -271,8 +275,16 @@ public sealed partial class AmsSystem : EntitySystem
         StartSync(uid, ams, null);
     }
 
-    private void StartSync(EntityUid uid, AmsComponent ams, EntityUid? sample)
+    private void StartSync(EntityUid uid, AmsComponent ams, EntityUid? sample, AmsStartReason reason = AmsStartReason.Standard)
     {
+        if (_launchCommitted || ams.Status != AmsStatus.Inactive)
+            return;
+
+        _launchCommitted = true;
+        var installed = AmsHelpers.InstalledParts(CountFilled(uid, ams));
+        // Snapshot the assembled slots once. ChargeTime is already replicated and used by every effect and console timer.
+        ams.ChargeTime = AmsHelpers.PowerDelay(ams.ChargeTime, installed);
+        ams.EmergencyPermitAt = null;
         ams.SyncStartTime = _timing.CurTime;
         ams.HecuSpawned = false;
         ams.Launched = false;
@@ -282,9 +294,14 @@ public sealed partial class AmsSystem : EntitySystem
 
         SetStatus(uid, ams, AmsStatus.Synchronizing);
 
-        var surgeAnnounced = _zenIntervention.StartAmsSurge();
-        Announce(Loc.GetString("ams-announce-sync-started", ("minutes", Minutes(ams.ChargeTime))),
-            SyncAnnounceSound, Color.Gray, playSound: !surgeAnnounced);
+        _zenIntervention.SetAmsHud(_timing.CurTime + TimeSpan.FromSeconds(ams.ChargeTime), null);
+        var surgeAnnounced = _zenIntervention.StartAmsSurge(AmsHelpers.SurgeSpawnReduction(installed));
+        var notice = reason == AmsStartReason.Standard
+            ? Loc.GetString("ams-announce-sync-started", ("minutes", Minutes(ams.ChargeTime)))
+            : Loc.GetString(reason == AmsStartReason.Intervention ? "ams-intervention-started" : "ams-emergency-started",
+                ("percent", AmsHelpers.AssemblyPercent(installed)), ("parts", installed),
+                ("seconds", (int) Math.Ceiling(ams.ChargeTime)));
+        Announce(notice, SyncAnnounceSound, Color.Gray, playSound: !surgeAnnounced);
         _audio.PlayPvs(PowerUpSound, uid, AudioParams.Default.WithMaxDistance(16f));
         TurnOffAllLights(uid);
         PushUi(uid, ams);
@@ -312,9 +329,10 @@ public sealed partial class AmsSystem : EntitySystem
 
         Try("evacuation", () =>
         {
+            _zenIntervention.SetAmsHud(null, null);
             if (Transform(uid).GridUid is { } grid &&
                 _elevator.TryStartRandomEvacuation(EvacuationElevatorId, grid, out var location))
-                Announce(Loc.GetString("ams-announce-evac-available", ("location", location)), AnnounceSound, Color.Gray);
+                _zenIntervention.SetAmsHud(null, location);
             else
                 Log.Warning($"AMS: лифт эвакуации '{EvacuationElevatorId}' не найден или уже запущен.");
         });
@@ -624,7 +642,7 @@ public sealed partial class AmsSystem : EntitySystem
 
         _ui.SetUiState(uid, AmsUiKey.Key,
             new AmsBuiState(ams.Status, ams.SyncStartTime, ams.ActiveEndTime, ams.DetonationTime,
-                ams.ChargeTime, parts, ams.RequireSample, sampleInPlace, ams.Primed));
+                ams.ChargeTime, parts, ams.RequireSample, sampleInPlace, ams.Primed, ams.EmergencyPermitAt));
     }
 
     #endregion

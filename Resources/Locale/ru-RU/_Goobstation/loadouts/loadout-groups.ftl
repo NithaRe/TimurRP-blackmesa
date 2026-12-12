@@ -1,15 +1,15 @@
 # Research Director
-loadout-group-research-director-envirohelm = Экошлем научного руководителя
-loadout-group-research-director-envirosuit = Экокостюм научного руководителя
-loadout-group-research-director-envirogloves = Экоперчатки научного руководителя
+loadout-group-research-director-envirohelm = { job-name-rd }, экошлем
+loadout-group-research-director-envirosuit = { job-name-rd }, экокостюм
+loadout-group-research-director-envirogloves = { job-name-rd }, экоперчатки
 # Scientist
-loadout-group-scientist-envirohelm = Экошлем ученого
-loadout-group-scientist-envirosuit = Экокостюм ученого
-loadout-group-scientist-envirogloves = Экоперчатки ученого
+loadout-group-scientist-envirohelm = { job-name-scientist }, экошлем
+loadout-group-scientist-envirosuit = { job-name-scientist }, экокостюм
+loadout-group-scientist-envirogloves = { job-name-scientist }, экоперчатки
 # Research Assistant
-loadout-group-research-assistant-envirohelm = Экошлем научного ассистента
-loadout-group-research-assistant-envirosuit = Экокостюм научного ассистента
-loadout-group-research-assistant-envirogloves = Экоперчатки научного ассистента
+loadout-group-research-assistant-envirohelm = { job-name-research-assistant }, экошлем
+loadout-group-research-assistant-envirosuit = { job-name-research-assistant }, экокостюм
+loadout-group-research-assistant-envirogloves = { job-name-research-assistant }, экоперчатки
 # Chief Medical Officer
 loadout-group-chief-medical-officer-envirohelm = Экошлем главного врача
 loadout-group-chief-medical-officer-envirosuit = Экокостюм главного врача

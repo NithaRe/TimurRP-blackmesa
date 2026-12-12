@@ -5,6 +5,6 @@ department-CentralCommand-description = Руководите персонале�
 department-Engineering-description = Поддерживайте наличие электроэнергии и целостность комплекса.
 department-Medical-description = Поддерживайте здоровье персонала.
 department-Security-description = Поддерживайте порядок в комплексе.
-department-Science-description = Изучайте артефакты и аномалии, обеспечивайте членов персонала новыми продвинутыми устройствами.
+department-Science-description = Корпус Лямбда отвечает за спуск на нижние этажи комплекса и их зачистку.
 department-Silicon-description = Соблюдайте свои законы, служите персоналу.
 department-Specific-description = Должности, которые есть не на всех комплексх.

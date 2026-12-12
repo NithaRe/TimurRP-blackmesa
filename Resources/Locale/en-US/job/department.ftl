@@ -18,7 +18,7 @@ department-CentralCommand = Central Command
 department-Engineering = Engineering
 department-Medical = Medical
 department-Security = Security
-department-Science = Science
+department-Science = Lambda Corps
 department-Silicon = Silicon
 department-Specific = Station specific
 

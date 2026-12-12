@@ -1,17 +1,17 @@
 # Research Director
-loadout-group-research-director-envirohelm = Research Director envirohelm
-loadout-group-research-director-envirosuit = Research Director envirosuit
-loadout-group-research-director-envirogloves = Research Director envirogloves
+loadout-group-research-director-envirohelm = { job-name-rd }, envirohelm
+loadout-group-research-director-envirosuit = { job-name-rd }, envirosuit
+loadout-group-research-director-envirogloves = { job-name-rd }, envirogloves
 
 # Scientist
-loadout-group-scientist-envirohelm = Scientist envirohelm
-loadout-group-scientist-envirosuit = Scientist envirosuit
-loadout-group-scientist-envirogloves = Scientist envirogloves
+loadout-group-scientist-envirohelm = { job-name-scientist }, envirohelm
+loadout-group-scientist-envirosuit = { job-name-scientist }, envirosuit
+loadout-group-scientist-envirogloves = { job-name-scientist }, envirogloves
 
 # Research Assistant
-loadout-group-research-assistant-envirohelm = Research Assistant envirohelm
-loadout-group-research-assistant-envirosuit = Research Assistant envirosuit
-loadout-group-research-assistant-envirogloves = Research Assistant envirogloves
+loadout-group-research-assistant-envirohelm = { job-name-research-assistant }, envirohelm
+loadout-group-research-assistant-envirosuit = { job-name-research-assistant }, envirosuit
+loadout-group-research-assistant-envirogloves = { job-name-research-assistant }, envirogloves
 
 # Chief Medical Officer
 loadout-group-chief-medical-officer-envirohelm = Chief Medical Officer envirohelm
