@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: roleLoadout
+  id: JobIAA
+  groups:
+  - BlackMLoadoutGroupIAAKit
+
+- type: loadoutGroup
+  id: BlackMLoadoutGroupIAAKit
+  name: blackm-loadout-group-iaa-kit
+  hidden: true
+  minLimit: 1
+  loadouts:
+  - BlackMLoadoutIAAKit
+
+- type: loadout
+  id: BlackMLoadoutIAAKit
+  dummyEntity: BriefcaseIAAFilled
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlack
+    back: ClothingBackpackSatchelLeather
+    shoes: ClothingShoesColorBlack
+    id: BlackMAccessCardHolderIAA
+    passport: PassportBM
+    eyes: ClothingEyesGlassesSunglasses
+    ears: BlackMInternalAffairsHeadset
+    pocket2: BookSpaceLaw
+  inhand:
+  - BriefcaseIAAFilled

@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+- type: job
+  id: IAA
+  setPreference: true
+  name: job-name-iaa
+  description: job-description-iaa
+  playTimeTracker: JobIAA
+  whitelisted: true
+  requirements:
+  - !type:TraitsRequirement
+    inverted: true
+    traits:
+    - Muted
+  icon: JobIconIAA
+  supervisors: job-supervisors-centcom
+  canBeAntag: false
+  access: [ Service, Brig, Maintenance, Command, External, Lawyer ]
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant ]
+
+- type: playTimeTracker
+  id: JobIAA
+
+- type: jobIcon
+  parent: JobIconLawyer
+  id: JobIconIAA
+  jobName: job-name-iaa
+
+- type: chameleonOutfit
+  id: IAAChameleonOutfit
+  job: IAA
+  hasMindShield: true
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerBlack
+    eyes: ClothingEyesGlassesSunglasses
+    ears: BlackMInternalAffairsHeadset
+    shoes: ClothingShoesColorBlack
