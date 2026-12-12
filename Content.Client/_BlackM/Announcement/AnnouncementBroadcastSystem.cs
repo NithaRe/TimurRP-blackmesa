@@ -43,6 +43,7 @@ public sealed partial class AnnouncementBroadcastSystem : EntitySystem
     {
         base.FrameUpdate(frameTime);
 
+        UpdateAmsHud();
         if (!_welcome.InGameplay)
         {
             Reset();
@@ -92,6 +93,7 @@ public sealed partial class AnnouncementBroadcastSystem : EntitySystem
 
     private void Reset()
     {
+        ClearAmsHud();
         _pending = null;
         _pendingWait = 0f;
         _queue.Clear();

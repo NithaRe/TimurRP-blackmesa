@@ -1,0 +1,15 @@
+ams-intervention-started = Xen intervention has reached 100%. Personnel failed to complete the procedure in time. AMS assembly: { $percent }% ({ $parts } of 6 parts). Emergency synchronization has started. The evacuation lift will receive power in { $seconds } s.
+ams-emergency-started = Emergency AMS startup in progress. Assembly: { $percent }% ({ $parts } of 6 parts). The evacuation lift will receive power in { $seconds } s.
+ams-emergency-requested = The facility director requested emergency AMS startup. Authorization will be granted in 5 minutes.
+ams-emergency-authorized = Emergency AMS startup authorized. Confirm activation at the machine.
+ams-emergency-btn-request = Request emergency startup (facility director)
+ams-emergency-btn-wait = Waiting for authorization: { $seconds } s
+ams-emergency-btn-launch = Activate AMS in emergency mode
+ams-emergency-too-early = Emergency requests open 40 minutes after shift start.
+ams-emergency-no-permit = Emergency startup is not yet authorized.
+ams-emergency-already-requested = An emergency request is already on file.
+ams-emergency-director-only = Only the facility director assigned at shift start may make this request.
+ams-hud-countdown = Evacuation lift power in { $seconds } s
+ams-hud-sender = AMS Control
+ams-hud-title = Facility evacuation
+ams-hud-elevator = Your evacuation lift: { $location }.

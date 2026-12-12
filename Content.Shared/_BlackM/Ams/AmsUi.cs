@@ -17,6 +17,12 @@ public sealed class AmsLaunchButtonMessage : BoundUserInterfaceMessage
 }
 
 [Serializable, NetSerializable]
+public sealed class AmsEmergencyButtonMessage(bool launch) : BoundUserInterfaceMessage
+{
+    public readonly bool Launch = launch;
+}
+
+[Serializable, NetSerializable]
 public sealed class AmsLeverMessage(string slot) : BoundUserInterfaceMessage
 {
     public readonly string Slot = slot;
@@ -40,7 +46,8 @@ public sealed class AmsPartUiData(string slot, bool installed, string? material,
 [Serializable, NetSerializable]
 public sealed class AmsBuiState(
     AmsStatus status, TimeSpan? syncStart, TimeSpan? activeEnd, TimeSpan? detonation,
-    float chargeTime, List<AmsPartUiData> parts, bool requireSample, bool sampleInPlace, bool primed)
+    float chargeTime, List<AmsPartUiData> parts, bool requireSample, bool sampleInPlace, bool primed,
+    TimeSpan? emergencyPermitAt)
     : BoundUserInterfaceState
 {
     public readonly AmsStatus Status = status;
@@ -52,4 +59,5 @@ public sealed class AmsBuiState(
     public readonly bool RequireSample = requireSample;
     public readonly bool SampleInPlace = sampleInPlace;
     public readonly bool Primed = primed;
+    public readonly TimeSpan? EmergencyPermitAt = emergencyPermitAt;
 }

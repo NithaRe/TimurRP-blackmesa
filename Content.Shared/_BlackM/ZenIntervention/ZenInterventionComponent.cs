@@ -9,6 +9,12 @@ namespace Content.Shared._BlackM.ZenIntervention;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ZenInterventionComponent : Component
 {
+    /// <summary>Absolute server game time when the evacuation elevator is expected to receive power.</summary>
+    [AutoNetworkedField] public TimeSpan? AmsPowerAt;
+
+    /// <summary>The selected boarding point; stays available to late joins and reconnecting players.</summary>
+    [AutoNetworkedField] public string? AmsEvacuationLocation;
+
     [DataField, AutoNetworkedField]
     public float Level;
 

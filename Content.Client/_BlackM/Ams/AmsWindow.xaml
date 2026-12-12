@@ -48,5 +48,6 @@
 
         <Control VerticalExpand="True" />
         <Button Name="ActionButton" MinHeight="40" />
+        <Button Name="EmergencyButton" MinHeight="30" />
     </BoxContainer>
 </controls:FancyWindow>

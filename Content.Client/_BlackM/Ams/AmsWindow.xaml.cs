@@ -37,6 +37,7 @@ public sealed partial class AmsWindow : FancyWindow
     private static readonly Color Border = Color.FromHex("#3a3a42");
 
     public event Action? OnLaunch;
+    public event Action<bool>? OnEmergency;
     public event Action<string>? OnLever;
 
     private sealed class PartCard(PanelContainer panel, Label state, ProgressBar progress, Button lever)
@@ -63,6 +64,7 @@ public sealed partial class AmsWindow : FancyWindow
         ChargeBar.BackgroundStyleBoxOverride = Flat(PanelBg, Border, new Thickness(1));
 
         ActionButton.OnPressed += _ => OnLaunch?.Invoke();
+        EmergencyButton.OnPressed += _ => OnEmergency?.Invoke(_state?.EmergencyPermitAt != null);
     }
 
     private static StyleBoxFlat Flat(Color bg, Color? border = null, Thickness? thickness = null)
@@ -228,6 +230,18 @@ public sealed partial class AmsWindow : FancyWindow
         }
 
         SetHint(Loc.GetString(state.Status == AmsStatus.Inactive ? InactiveHint(state) : $"ams-ui-hint-{key}"));
+
+        EmergencyButton.Visible = editable;
+        if (editable)
+        {
+            var seconds = state.EmergencyPermitAt is { } time
+                ? Math.Max(0, (int) Math.Ceiling((time - _timing.CurTime).TotalSeconds))
+                : 0;
+            EmergencyButton.Disabled = seconds > 0;
+            EmergencyButton.Text = seconds > 0
+                ? Loc.GetString("ams-emergency-btn-wait", ("seconds", seconds))
+                : Loc.GetString(state.EmergencyPermitAt == null ? "ams-emergency-btn-request" : "ams-emergency-btn-launch");
+        }
 
         if (state.Status == AmsStatus.Inactive)
         {
